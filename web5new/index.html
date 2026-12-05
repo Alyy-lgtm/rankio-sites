@@ -36,7 +36,7 @@ html,body{background:#FAF6EE}
 *{box-sizing:border-box}
 :root{
   --paper:#FAF6EE; --paper2:#F4EDDC; --white:#FFFFFF;
-  --txt-dark:#2B1D12; --txt-mid:#55432F;
+  --txt-dark:#2B1D12; --txt-mid:#55432F; --txt-muted:#6E5B40;
   --accent:#C9A44C; --accent-bright:#F0DCA8; --accent-dark:#8A5A0B;
   --grad:linear-gradient(120deg,#2B1D12 0%,#332619 48%,#1E1409 100%);
   --accent-deep:#8A5A0B;
@@ -1234,6 +1234,65 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
   .stage-back,.stage-floor,.hero .flow-dash,.hero .float-stat{animation:none!important}
   .dash-wrap,.hero .flow-dash,.hero .float-stat,.stage-back{will-change:auto}
 }
+
+/* === W5L — AI-VERDICT ENHANCEMENT ROUND ==============================
+   Contrast (solid colours instead of opacity-dimmed text, measured
+   with the WCAG ratio formula), type scale and mobile readability,
+   estimator de-emphasis, plan comparability slot, and design-system
+   unification (1200px wraps, 24/18/12 radius tokens). Palette, fonts,
+   hero 3D stage, micro-interactions and all locked copy untouched. == */
+
+/* — A) CONTRAST — text is never produced by sub-AA opacity again — */
+.member .role{opacity:1}                 /* solid #8A5A0B: 5.49:1 on paper */
+.member p{opacity:1}                     /* solid var(--txt-mid) */
+.plan li.off{opacity:1;color:var(--txt-muted)}  /* struck "Not included" lines: solid #6E5B40, line-through and ✕ kept */
+.flow-step,.flow-step.is-done{opacity:1}
+.flow-step .fs-num,.flow-step .fs-label{color:var(--txt-muted)}  /* inactive step names: solid #6E5B40 (6.49:1 on white); active step keeps full var(--txt-dark), done steps keep their accent-dark / txt-mid colours */
+.hero-sub{color:var(--txt-mid)}          /* was rgba(42,29,20,.74) */
+
+/* — B) TYPE SCALE — small body copy up to 15.5px / 16px, line-height 1.6 — */
+.calc p.sub,.svc>p,.res>p,.why-card p,.expect p,.member p,.faq .a p,
+.control-card p,.step p,.legal-card p,.foot-brand p,.news-banner .news-sub,
+.quote-factors .qf-sub,.cta-points div{font-size:15.5px;line-height:1.6}
+.plan ul,.svc-list li,.res ul,.control-card ul{font-size:15.5px}
+@media(min-width:900px){
+  .calc p.sub,.svc>p,.res>p,.why-card p,.expect p,.member p,.faq .a p,
+  .control-card p,.step p,.legal-card p,.foot-brand p,.news-banner .news-sub,
+  .quote-factors .qf-sub,.cta-points div{font-size:16px}
+  .plan ul,.svc-list li,.res ul,.control-card ul{font-size:16px}
+}
+/* informational text floor: 12px (header lockup tagline exempt — locked) */
+.float-card small{font-size:12px}
+.dash-row .plat{font-size:12px}
+/* section headings: 26px mobile floor, inside 26–32 / 30–40 */
+.sec-head h2{font-size:clamp(26px,4vw,40px)}
+.cta-grid h2{font-size:clamp(26px,3.8vw,40px)}
+.calc h3,.calc h2{font-size:clamp(26px,3vw,34px)}
+/* card padding rhythm: 20px mobile / 24px desktop where it was 16/18px */
+.qf-item,.sig,.res{padding:20px}
+@media(min-width:900px){.qf-item,.sig,.res{padding:24px}}
+@media(max-width:480px){.svc{padding:20px}}
+
+/* — G) ESTIMATOR — quieter figure, scenario note chip above it — */
+.calc-out .big-num{font-size:clamp(28px,4vw,36px);font-weight:600}
+.calc-note-chip{align-self:flex-start;margin-top:14px;font-size:13.5px;font-weight:700;color:#F0DCA8;background:rgba(240,220,168,.12);border:1px solid rgba(240,220,168,.55);padding:7px 14px;border-radius:99px;line-height:1.4}
+
+/* — I) FORM — the "How this works" line under the form heading — */
+form.audit .form-how{font-size:13.5px;color:var(--txt-mid);font-weight:500;line-height:1.55;margin-top:-8px}
+
+/* — J) PLANS — one reporting-cadence line in the same slot on every card — */
+.plan ul{margin-bottom:14px}
+.plan-report{font-size:14px;font-weight:700;color:var(--txt-dark);background:#F7EFDA;border:1px solid #F0DCA8;border-radius:12px;padding:11px 14px;margin:0 0 26px;line-height:1.45}
+.plan.pop .plan-report{background:rgba(255,255,255,.65);border-color:rgba(201,164,76,.4)}
+
+/* — K) DESIGN SYSTEM — one wrap width, one radius token set — */
+.wrap{max-width:1200px}
+.audit-banner{max-width:1200px}
+.flow-dash,.res,.plan,.control-card,.quote-factors,.legal-card,.calc-zone,.foot-card,.news-banner,.mobile-menu{border-radius:24px}
+.calc-out{border-radius:24px}
+.sig,.faq{border-radius:18px}
+.qf-item,.kpi,.chart-box,.form-ok,.form-summary,.float-stat{border-radius:12px}
+.btn .arr svg{display:block}
 </style>
 </head>
 <body>
@@ -1248,8 +1307,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
       <a href="#services">Services</a><a href="#signals">Signals we track</a><a href="#results">Focus Areas</a><a href="#process">Process</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-green magnetic" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <a class="btn btn-green magnetic" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -1269,7 +1328,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
         <h1 class="hero-title"><span class="h-line"><span class="h-inner">Be seen.</span></span><span class="h-line"><span class="h-inner"><em>Be chosen.</em></span></span></h1>
         <p class="hero-sub rv rv-d1">Specialist-led SEO and Meta Ads, with every task and result in a dashboard you can open any time.</p>
         <div class="hero-actions rv rv-d2">
-          <a class="btn btn-dark hero-cta" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-dark hero-cta" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
           <a class="hero-textlink" href="#process">See how we work <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-trust rv rv-d3"><span class="trust-label">Our commitments:</span><span>Free audit within 48 hours</span><span class="sep" aria-hidden="true">|</span><span>No lock-in after 90 days</span><span class="sep" aria-hidden="true">|</span><span>You own your accounts</span></p>
@@ -1284,7 +1343,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
         <div class="flow-dash" id="dash" role="region" aria-label="Animated example of the RANKIO five-step process: measure, find the gap, plan, create and re-measure. Illustrative example only.">
           <p class="sr-only">Illustrative animation: Step 1 measures rankings and ad campaigns for a query, counting to 5 of 5 checks. Step 2 highlights a competitor gap. Step 3 lists prioritised tasks. Step 4 shows a campaign and content studio with a progress bar. Step 5 shows all tasks complete and re-measured. The sequence loops.</p>
           <div class="flow-head">
-            <div class="dash-label-row"><span class="dash-title">Your RANKIO dashboard</span><span class="dash-ill">Illustrative</span></div>
+            <div class="dash-label-row"><span class="dash-title">Your RANKIO dashboard</span><span class="dash-ill">Illustrative demo</span></div>
             <div class="flow-steps" id="flowSteps" aria-hidden="true">
               <div class="flow-step is-active" data-step="1"><span class="fs-num">1</span><span class="fs-label">Measure</span></div>
               <div class="flow-step" data-step="2"><span class="fs-num">2</span><span class="fs-label">Find the gap</span></div>
@@ -1301,7 +1360,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
                  every row visible in the static HTML, so the card never renders
                  blank (no-JS, screenshot, print, or the loop's first paint). -->
             <div class="flow-panel is-show" data-panel="1">
-              <div class="flow-search" aria-hidden="true"><span class="mag">⌕</span><span class="typed" id="flowTyped">best seo &amp; meta ads for online stores</span><span class="caret" id="flowCaret"></span></div>
+              <div class="flow-search" aria-hidden="true"><span class="mag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="typed" id="flowTyped">best seo &amp; meta ads for online stores</span><span class="caret" id="flowCaret"></span></div>
               <div class="flow-count"><span>CHECKS COMPLETE</span><b><span id="flowCounter">5</span>/5</b></div>
               <div class="flow-rows" id="flowMeasureRows">
                 <div class="flow-row show"><span class="plat" style="background:#F0DCA8;color:#8A5A0B">G</span><span class="r-main">“ecommerce seo services” — your ranking</span><span class="r-val">#8</span></div>
@@ -1342,7 +1401,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
                   <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Comparison page drafted &amp; optimised</li>
                   <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Video ad script &amp; hook ready</li>
                   <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Landing page built &amp; tracking checked</li>
-                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Campaign set live in your ad account</li>
+                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Campaign set up in your ad account</li>
                 </ul>
                 <div class="studio-progress" aria-hidden="true"><i id="studioBar" style="width:100%"></i></div>
                 <div class="studio-pct">Production progress — <b id="studioPct">100%</b></div>
@@ -1350,11 +1409,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
             </div>
             <!-- STEP 5 -->
             <div class="flow-panel" data-panel="5">
-              <div class="done-banner"><span class="big-ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>All 5 fixes shipped — re-measured</b><span>Rankings, spend and conversions checked again. Next cycle starts from fresh data.</span></span></div>
-              <div class="flow-count"><span>RE-MEASURE COMPLETE</span><b>5/5</b></div>
+              <div class="done-banner"><span class="big-ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>All 5 fixes applied — re-measured</b><span>Rankings, spend and conversions checked again. Next cycle starts from fresh data.</span></span></div>
+              <div class="flow-count"><span>RE-MEASURE · 5 OF 5</span></div>
               <div class="flow-rows" id="flowDoneRows">
                 <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Comparison page — published</span><span class="r-val good">Done</span></div>
-                <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Video retargeting — live on Meta</span><span class="r-val good">Done</span></div>
+                <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Video retargeting — set up on Meta</span><span class="r-val good">Done</span></div>
                 <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Product pages — speed fixed</span><span class="r-val good">Done</span></div>
                 <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Content cluster — published</span><span class="r-val good">Done</span></div>
                 <div class="flow-row show"><span class="plat" style="background:var(--accent-deep);color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span class="r-main">Creatives refreshed — in rotation</span><span class="r-val good">Done</span></div>
@@ -1364,7 +1423,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
           <div class="flow-foot"><button type="button" class="flow-pause" id="flowPause" aria-pressed="false" aria-label="Pause the animated example"><svg id="flowPauseIcon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><span id="flowPauseText">Pause</span></button><span class="flow-live-note">Illustrative example — loops automatically</span><span class="flow-dots" id="flowDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
         </div>
        </div>
-        <p style="font-size:12px;color:#55432F;margin-top:12px;font-weight:500;text-align:center">Illustrative demo — sample data, not live figures. Clients get dashboard access and a monthly report; Growth and Scale plans also get a short written update every week.</p>
+        <p style="font-size:12px;color:#55432F;margin-top:12px;font-weight:500;text-align:center">Illustrative demo — sample data, not live figures.</p>
       </div>
     </div>
 
@@ -1443,7 +1502,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
           <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Authority link building<small>Real editorial placements — no private blog networks, no spam</small></span></li>
           <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Local and e-commerce SEO<small>Google Business Profile, product pages and category pages</small></span></li>
         </ul>
-        <div class="svc-foot"><a class="btn btn-green magnetic" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a><span class="svc-note">Free audit delivered within 48 hours</span></div>
+        <div class="svc-foot"><a class="btn btn-green magnetic" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a><span class="svc-note">Free audit delivered within 48 hours</span></div>
       </article>
 
       <article class="svc svc-meta rv rv-d1 spotlight">
@@ -1459,7 +1518,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
           <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Tracking set up and verified<small>Meta Pixel and Conversions API checked before spend begins</small></span></li>
           <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Weekly optimisation<small>Budgets moved toward what performs; weak ads paused early</small></span></li>
         </ul>
-        <div class="svc-foot"><a class="btn btn-dark" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a><span class="svc-note">Free audit delivered within 48 hours</span></div>
+        <div class="svc-foot"><a class="btn btn-dark" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a><span class="svc-note">Free audit delivered within 48 hours</span></div>
       </article>
     </div>
     <div class="control-grid rv">
@@ -1564,7 +1623,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
       <p class="why-expect-note rv">What you can expect from us — no testimonials on this page; instead, these are the standards we hold ourselves to, which you can judge from the first week.</p>
       <div class="expect-grid">
       <div class="expect rv"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span><span><h3>A dashboard, not a PDF dump</h3><p>Rankings, traffic, spend and conversions in one place you can open at any time.</p></span></div>
-      <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><h3>Reporting, in plain language</h3><p>A monthly report on every plan — and on Growth and Scale plans, a short update every week: what was done, what changed, and what happens next.</p></span></div>
+      <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><h3>Reporting, in plain language</h3><p>What was done, what changed, and what happens next — written so you can follow it without a marketing dictionary.</p></span></div>
       <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><h3>Safe methods only</h3><p>No link schemes, no policy-risk ad tactics, no shortcuts that could get your site penalised or your ad account restricted.</p></span></div>
       <div class="expect rv rv-d2"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><h3>Honest about limits</h3><p>No one can guarantee a ranking or a return on ad spend — and we will not pretend otherwise.</p></span></div>
       </div>
@@ -1610,6 +1669,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
       </div>
       <div class="calc-out">
         <span class="mono">Estimate — your scenario, from the assumptions you set</span>
+        <span class="calc-note-chip">Your scenario — not a prediction.</span>
         <div class="big-num" id="calcTotal">$4,600</div>
         <p>Calculated only from the numbers and assumptions you set above. Real outcomes vary by market, offer and budget — your free audit replaces assumptions with your actual account data.</p>
         <div class="calc-rows">
@@ -1628,7 +1688,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
             <li>Ad return modelled <b id="aRoas">$2.00 per $1</b></li>
           </ul>
         </div>
-        <a class="btn btn-green" href="#audit" style="margin-top:22px;align-self:flex-start">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-green" href="#audit" style="margin-top:22px;align-self:flex-start">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       </div>
     </div>
   </div>
@@ -1648,25 +1708,28 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
         <span class="mono">Launch</span><h3>SEO Foundations</h3><p class="who">For local businesses and newer sites that need to be found on Google.</p>
         <p class="quote-note">Quoted after your free audit — based on site size and market.</p>
         <ul>
-          <li>Technical audit and fixes</li><li>Keyword plan for your core services</li><li>Content pages written and optimised</li><li>Google Business Profile optimisation</li><li>Monthly report and dashboard reporting</li>
+          <li>Technical audit and fixes</li><li>Keyword plan for your core services</li><li>Content pages written and optimised</li><li>Google Business Profile optimisation</li>
           <li class="off"><span class="sr-only">Not included: </span>Meta Ads management</li><li class="off"><span class="sr-only">Not included: </span>Dedicated strategist</li>
         </ul>
+        <p class="plan-report">Monthly report and dashboard reporting</p>
         <a class="btn btn-dark" href="#audit">Get Your Free Audit</a>
       </div>
       <div class="plan pop rv rv-d1">
         <span class="mono">Growth</span><h3>SEO + Meta Ads</h3><p class="who">The combined engine — organic visibility plus paid campaigns, run as one plan.</p>
         <p class="quote-note">Quoted after your free audit — based on scope and ad budget managed.</p>
         <ul>
-          <li>Everything in SEO Foundations</li><li>A larger keyword and content programme</li><li>Meta Ads management included</li><li>Fresh ad creative in a planned rotation</li><li>Weekly optimisation and progress updates</li><li>Dedicated strategist on your account</li>
+          <li>Everything in SEO Foundations</li><li>A larger keyword and content programme</li><li>Meta Ads management included</li><li>Fresh ad creative in a planned rotation</li><li>Dedicated strategist on your account</li>
         </ul>
-        <a class="btn btn-green" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true">↗</span></a>
+        <p class="plan-report">Weekly optimisation and progress updates</p>
+        <a class="btn btn-green" href="#audit">Get Your Free Audit <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       </div>
       <div class="plan rv rv-d2">
         <span class="mono">Scale</span><h3>Growth Partner</h3><p class="who">For established brands that need a senior team across SEO, ads and conversion.</p>
         <p class="quote-note">Quoted after a strategy call — scoped to your markets and targets.</p>
         <ul>
-          <li>Everything in SEO + Meta Ads</li><li>Multi-location or multi-market coverage</li><li>Larger content and creative programme</li><li>Conversion rate optimisation support</li><li>Regular strategy calls with the team</li><li>Priority support channel</li>
+          <li>Everything in SEO + Meta Ads</li><li>Multi-location or multi-market coverage</li><li>Larger content and creative programme</li><li>Conversion rate optimisation support</li><li>Priority support channel</li>
         </ul>
+        <p class="plan-report">Regular strategy calls with the team</p>
         <a class="btn btn-dark" href="#audit">Get Your Free Audit</a>
       </div>
     </div>
@@ -1725,12 +1788,12 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
       
     </div>
     <div class="faq-list">
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a1">How soon might I see results?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a1"><p>It varies by market and starting point. Ad campaigns usually produce usable data within the first few weeks. SEO is slower and cumulative — early movement often appears within the first couple of months, with stronger gains typically building over the following months. Your 90-day plan sets out what we will measure, and we report against it in your dashboard and monthly report — with weekly progress updates on Growth and Scale plans. We do not guarantee specific rankings or returns.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a2">Am I locked into a long contract?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a2"><p>No — there is no lock-in after 90 days. Plans then run month to month and you can pause or stop. The full commitment terms are set out under “Why RANKIO” above.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a3">Who owns the ad account and the data?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a3"><p>You do. Campaigns run inside your own Meta Business account and everything is set up under your ownership, as described under “Why RANKIO” above — nothing is held back if we part ways.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a4">What does the free audit include?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a4"><p>A recorded review of your technical SEO, keyword gaps, Meta account structure and tracking health, with the priority fixes ranked by likely impact. It is yours to keep and use, whether you hire RANKIO or not.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a5">How is reporting handled?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a5"><p>Reporting you can open at any time: a dashboard and a monthly report on every plan. Growth and Scale plans also include a short written update every week explaining what changed and why. We focus reporting on traffic, rankings, spend and conversions — the numbers that connect to revenue.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a6">How much does it cost?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a6"><p>Every engagement is quoted after the free audit, based on your site size, your market and the scope of work. You will always see the full quote — and what it includes — before you commit to anything. Ad spend is separate and is paid by you directly to Meta.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a1">How soon might I see results?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a1"><p>It varies by market and starting point. Ad campaigns usually produce usable data within the first few weeks. SEO is slower and cumulative — early movement often appears within the first couple of months, with stronger gains typically building over the following months. Your 90-day plan sets out what we will measure, and we report against it in your dashboard and monthly report — with weekly progress updates on Growth and Scale plans. We do not guarantee specific rankings or returns.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a2">Am I locked into a long contract?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a2"><p>No — there is no lock-in after 90 days. Plans then run month to month and you can pause or stop. The full commitment terms are set out under “Why RANKIO” above.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a3">Who owns the ad account and the data?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a3"><p>You do. Campaigns run inside your own Meta Business account and everything is set up under your ownership, as described under “Why RANKIO” above — nothing is held back if we part ways.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a4">What does the free audit include?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a4"><p>A recorded review of your technical SEO, keyword gaps, Meta account structure and tracking health, with the priority fixes ranked by likely impact. It is yours to keep and use, whether you hire RANKIO or not.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a5">How is reporting handled?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a5"><p>Reporting you can open at any time: a dashboard and a monthly report on every plan. Growth and Scale plans also include a short written update every week explaining what changed and why. We focus reporting on traffic, rankings, spend and conversions — the numbers that connect to revenue.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a6">How much does it cost?<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a" id="faq-a6"><p>Every engagement is quoted after the free audit, based on your site size, your market and the scope of work. You will always see the full quote — and what it includes — before you commit to anything. Ad spend is separate and is paid by you directly to Meta.</p></div></div>
     </div>
   </div>
 </section>
@@ -1751,7 +1814,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
 <!-- CTA / AUDIT FORM -->
 <div class="cta-zone" id="audit">
   <canvas id="waves2" aria-hidden="true"></canvas>
-  <section style="padding:84px 0" aria-label="Request a free audit from RANKIO">
+  <section style="padding:88px 0" aria-label="Request a free audit from RANKIO">
     <div class="wrap">
       <div class="cta-grid">
         <div class="cta-left rv">
@@ -1774,6 +1837,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
         <form class="audit rv rv-d1" id="auditForm" novalidate>
           <h3>Get Your Free Audit</h3>
           <p>Takes about a minute. A specialist prepares every audit — no automated template.</p>
+          <p class="form-how">How this works: this form opens your email app with your answers pre-filled — your request is only sent when you press send there.</p>
           <p class="form-next"><strong>What happens next:</strong> Your recorded audit is delivered within 48 hours — the full review of your SEO, Meta Ads and tracking, with the priority fixes for your business. No sales call unless you ask for one.</p>
           <div class="form-summary" id="formSummary" role="alert" tabindex="-1"></div>
           <div class="f-row">
@@ -1782,15 +1846,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
           </div>
           <div class="field"><label for="fSite">Website URL *</label><input id="fSite" type="url" inputmode="url" placeholder="https://yourwebsite.com" required aria-describedby="help-fSite err-fSite"/><p class="field-help" id="help-fSite">The website you want reviewed — the full address, if you have it handy.</p><p class="field-error" id="err-fSite" hidden></p></div>
           <div class="f-row">
-            <div class="field"><label for="fService">I need help with</label>
+            <div class="field"><label for="fService">I need help with (optional)</label>
               <select id="fService"><option>SEO + Meta Ads</option><option>SEO only</option><option>Meta Ads only</option><option>Not sure yet</option></select></div>
-            <div class="field"><label for="fBudget">Monthly budget range</label>
+            <div class="field"><label for="fBudget">Monthly budget range (optional)</label>
               <select id="fBudget"><option>To be discussed</option><option>Starter level</option><option>Growth level</option><option>Scale level</option></select></div>
           </div>
           <div class="form-ok" id="formOk" role="status" aria-live="polite"></div>
           <p class="form-mailto-note">This button opens your email app with your message ready to send to hello@rankio.agency — nothing is sent until you press send there.</p>
           <div class="form-actions">
-            <button type="submit" class="btn btn-green" id="auditSubmit" style="flex:1;justify-content:center">Send My Audit Request <span class="arr" aria-hidden="true">↗</span></button>
+            <button type="submit" class="btn btn-green" id="auditSubmit" style="flex:1;justify-content:center">Send My Audit Request <span class="arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
             <button type="button" class="btn btn-copy" id="copyBtn" style="display:none">Copy Details</button>
           </div>
         </form>
@@ -1941,8 +2005,10 @@ applyRoute();
 var nav=document.getElementById("nav");
 window.addEventListener("scroll",function(){nav.classList.toggle("scrolled",window.scrollY>30)},{passive:true});
 var burger=document.getElementById("burger"), mm=document.getElementById("mobileMenu");
-function closeMenu(returnFocus){mm.classList.remove("open");burger.textContent="☰";burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");if(returnFocus)burger.focus();}
-burger.addEventListener("click",function(){var open=mm.classList.toggle("open");burger.setAttribute("aria-expanded",open?"true":"false");burger.setAttribute("aria-label",open?"Close menu":"Open menu");burger.textContent=open?"✕":"☰";if(open){var firstLink=mm.querySelector("a");if(firstLink)firstLink.focus({preventScroll:true});}});
+var BURGER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+var BURGER_CLOSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function closeMenu(returnFocus){mm.classList.remove("open");burger.innerHTML=BURGER_ICON;burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");if(returnFocus)burger.focus();}
+burger.addEventListener("click",function(){var open=mm.classList.toggle("open");burger.setAttribute("aria-expanded",open?"true":"false");burger.setAttribute("aria-label",open?"Close menu":"Open menu");burger.innerHTML=open?BURGER_CLOSE:BURGER_ICON;if(open){var firstLink=mm.querySelector("a");if(firstLink)firstLink.focus({preventScroll:true});}});
 mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){closeMenu(false);});});
 document.addEventListener("click",function(e){if(mm.classList.contains("open")&&!mm.contains(e.target)&&!burger.contains(e.target))closeMenu(false);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mm.classList.contains("open"))closeMenu(true);});
