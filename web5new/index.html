@@ -1009,6 +1009,231 @@ section{padding:88px 0}
   .float-stat,.audit-banner-mascot img,.wave-stack,.dot.pulse,.caret{animation:none!important}
   .rv{opacity:1;transform:none;transition:none}
 }
+
+/* === W5I — MASTER PROMPT PASS: scope line under the SIGNAL 03 metric,
+   same definition as the hero floating card; the metric visual grows
+   to fit it instead of clipping inside the fixed 64px row. ======= */
+.sig-metric{height:auto;min-height:64px}
+.metric-def{display:block;margin-top:8px;font-size:12px;font-weight:600;color:#E9DCC3;line-height:1.5}
+
+/* === W5J — PREMIUM MICRO-INTERACTION LAYER ==========================
+   Interaction FEEDBACK only: press, staging, settle, arcs and clear
+   success/error states. No ambient loops, no parallax, no cursor
+   glow, no magnetic pull, no tilt, no shine sweeps. Transforms and
+   opacity only — no layout shift. All timing is unified into the
+   named easing tokens below (Principle 6) and lands in ~150–300ms
+   (Principle 9). Everything is disabled under reduced motion. ===== */
+:root{
+  --mi-out:cubic-bezier(.22,1,.36,1);
+  --mi-in:cubic-bezier(.55,.06,.68,.19);
+  --mi-inout:cubic-bezier(.65,.05,.36,1);
+  --mi-spring:cubic-bezier(.34,1.45,.64,1);
+  --mi-settle:cubic-bezier(.22,1.28,.36,1);
+}
+
+/* — P6/P9: one easing system on every interactive element — */
+.btn,.audit-banner-btn,.news-btn,.sticky-cta,.legal-back,.burger,.flow-pause,.chip,.faq button.q,.nav-links a,.mobile-menu a,.foot-social a,.hero-textlink{
+  transition:transform .22s var(--mi-spring),background-color .2s var(--mi-out),box-shadow .24s var(--mi-out),color .2s var(--mi-out),border-color .2s var(--mi-out),opacity .2s var(--mi-out);
+}
+.res,.why-card,.plan,.member,.expect,.sig,.svc,.control-card,.qf-item,.band-item,.step{
+  transition:transform .24s var(--mi-out),box-shadow .24s var(--mi-out),background-color .22s var(--mi-out),border-color .22s var(--mi-out),opacity .24s var(--mi-out);
+}
+.flow-fill,.studio-progress i,.sig-funnel2 .ffill{transition-timing-function:var(--mi-out)}
+.flow-fill{transition-duration:.6s}
+.studio-progress i{transition-duration:.7s}
+.sig.in .ffill{transition-timing-function:var(--mi-out)}
+
+/* — P1: squash & stretch press feedback (springy overshoot return) — */
+.btn:active,.audit-banner-btn:active,.news-btn:active,.legal-back:active,.burger:active,.flow-pause:active{
+  transform:scale(.97);transition-duration:.12s,.2s,.24s,.2s,.2s,.2s;
+}
+.sticky-cta:active{transform:translate(-50%,0) scale(.97)}
+.chip:active{transform:scale(.96)}
+.plan:active,.res:active,.member:active{transform:translateY(-2px) scale(.985)}
+.faq button.q:active{transform:translateY(2px)}
+.btn:active,.audit-banner-btn:active{filter:brightness(1.06)}
+
+/* — P2: anticipation — CTA wind-up class (JS adds it for ~70ms) and
+   the estimator thumb grip — */
+.btn.mi-windup,.audit-banner-btn.mi-windup,.hero-cta.mi-windup{transform:scale(.955)!important;transition-duration:.07s!important}
+.sticky-cta.mi-windup{transform:translate(-50%,0) scale(.955)!important;transition-duration:.07s!important}
+input[type=range]{transition:transform .18s var(--mi-spring),filter .18s var(--mi-out)}
+input[type=range]:active{transform:scale(1.008);filter:brightness(1.04)}
+input[type=range]::-webkit-slider-thumb{transition:transform .18s var(--mi-spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22)}
+input[type=range]::-moz-range-thumb{transition:transform .18s var(--mi-spring)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
+
+/* — P3: staging the focus — hovered card focal, siblings calm;
+   dashboard active step focal, inactive steps muted; open FAQ staged — */
+.res:hover,.why-card:hover,.plan:hover,.member:hover,.expect:hover,.sig:hover,.control-card:hover{
+  transform:translateY(-4px);box-shadow:0 20px 40px rgba(85,67,47,.14);
+}
+.svc:hover{box-shadow:0 20px 40px rgba(85,67,47,.12)}
+.flow-step{opacity:.52;transition:opacity .24s var(--mi-out),transform .24s var(--mi-out)}
+.flow-step.is-done{opacity:.78}
+.flow-step.is-active{opacity:1;transform:translateY(-1px)}
+.faq{transition:transform .22s var(--mi-out),box-shadow .24s var(--mi-out),border-color .22s var(--mi-out)}
+.faq.open{border-color:rgba(201,164,76,.65);box-shadow:0 14px 30px rgba(85,67,47,.12)}
+
+/* — P4: pose to pose — short, definite state changes — */
+.faq .a{transition:max-height .3s var(--mi-inout)}
+.faq .plus{transition:transform .26s var(--mi-spring),background-color .2s var(--mi-out),border-color .2s var(--mi-out),color .2s var(--mi-out)}
+.mobile-menu{transform-origin:top center}
+.mobile-menu.open{animation:miMenuIn .22s var(--mi-out) both}
+@keyframes miMenuIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.flow-panel.is-show{animation:miPanelIn .3s var(--mi-out)}
+@keyframes miPanelIn{from{opacity:0;transform:translateY(7px) scale(.995)}to{opacity:1;transform:none}}
+
+/* — P5/P8: follow-through & secondary action — icons settle a beat
+   after their card; dashboard status chips pop after the panel;
+   cheetah entrances end with a 1–2px overshoot settle — */
+.svc-ic,.expect .ic,.member .av,.res-tag,.why-card .n,.step .when{
+  transition:transform .3s var(--mi-settle) .05s;
+}
+.svc:hover .svc-ic,.expect:hover .ic,.member:hover .av{transform:translateY(-2px)}
+.res:hover .res-tag,.why-card:hover .n{transform:translateY(-1px)}
+.flow-row.show .r-val{animation:miChipPop .3s var(--mi-spring) .09s both}
+@keyframes miChipPop{0%{transform:scale(.82);opacity:.4}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+.flow-panel.is-show .done-banner .big-ck{animation:miChipPop .32s var(--mi-spring) .1s both}
+.rv.in .mascot-card img{animation:miMascotSettle .55s var(--mi-settle) both}
+@keyframes miMascotSettle{0%{transform:translateY(7px)}72%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+#calcTotal{display:inline-block;transition:transform .2s var(--mi-out)}
+#calcTotal.mi-pop{animation:miChipPop .26s var(--mi-spring) both}
+
+/* — P7: moving in arcs — reveals rise on a slight curve (tiny
+   rotation + translate), hero illustrative cards enter once on an
+   arc. One-shot entrances only; no looping float is restored. — */
+.rv{transition:opacity .55s var(--mi-out),transform .55s var(--mi-out)}
+.rv:not(.in){transform:translateY(15px) rotate(.35deg)}
+.svc-grid .rv:not(.in),.svc-grid .rv.rv-d1:not(.in),
+.res-grid .rv:not(.in),.team-grid .rv:not(.in),
+.price-grid .rv:not(.in),.why-grid .rv:not(.in),
+.expect-grid .rv:not(.in),.expect-grid .rv.rv-d1:not(.in),.expect-grid .rv.rv-d2:not(.in){transform:translateY(15px) rotate(.35deg)}
+.rv.in{transform:translateY(0) rotate(0deg)}
+.hero .rv:not(.in){transform:translateY(16px) rotate(.3deg)}
+.float-stat{animation:miArcIn .6s var(--mi-out) both}
+.fs-spend{animation-delay:.09s}
+@keyframes miArcIn{0%{opacity:0;transform:translateY(12px) rotate(-.6deg)}70%{opacity:1;transform:translateY(-2px) rotate(.2deg)}100%{opacity:1;transform:translateY(0) rotate(0deg)}}
+@media(max-width:640px){.float-stat{animation:miArcIn .6s var(--mi-out) both}}
+
+/* — P10: exaggerated, tasteful feedback — success morph, one shake
+   on invalid fields, visible selection pops — */
+.btn.mi-success,.news-btn.mi-success{background:var(--accent-deep)!important;color:#fff!important;border-color:transparent}
+.field input.mi-shake,.field select.mi-shake,#newsEmail.mi-shake{animation:miShake .32s var(--mi-inout) 1;box-shadow:0 0 0 3px rgba(179,38,30,.28)}
+@keyframes miShake{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}48%{transform:translateX(5px)}72%{transform:translateX(-3px)}88%{transform:translateX(1px)}}
+.chip.mi-pop,.plan.mi-pop{animation:miChipPop .3s var(--mi-spring) both}
+.form-ok.show{animation:miPanelIn .3s var(--mi-out) both}
+.news-ok.show{animation:miPanelIn .3s var(--mi-out) both}
+
+/* Reduced motion: every micro-interaction above is off; the page
+   stays complete and fully functional (content visible, controls
+   working, dashboard first frame filled by the existing logic). */
+@media(prefers-reduced-motion:reduce){
+  .mobile-menu.open,.flow-panel.is-show,.flow-row.show .r-val,.flow-panel.is-show .done-banner .big-ck,
+  .rv.in .mascot-card img,.float-stat,.field input.mi-shake,.field select.mi-shake,#newsEmail.mi-shake,
+  .chip.mi-pop,.plan.mi-pop,#calcTotal.mi-pop,.form-ok.show,.news-ok.show{animation:none!important}
+  .btn:active,.audit-banner-btn:active,.news-btn:active,.legal-back:active,.burger:active,.flow-pause:active,
+  .chip:active,.plan:active,.res:active,.member:active,.faq button.q:active,
+  .res:hover,.why-card:hover,.plan:hover,.member:hover,.expect:hover,.sig:hover,.control-card:hover,
+  .svc:hover .svc-ic,.expect:hover .ic,.member:hover .av,.res:hover .res-tag,.why-card:hover .n,
+  input[type=range]:active,.flow-step.is-active{transform:none!important}
+  .rv:not(.in),.hero .rv:not(.in){transform:none}
+  .flow-step{opacity:1}
+}
+
+/* === W5K — HERO 3D STAGE (owner-ordered override, HERO VISUAL ONLY) ===
+   CSS-3D layered stage around the existing dashboard cluster: a gold
+   signal-ring BACK plane, the dashboard on a gentle base pose (MID),
+   the two illustrative cards lifted toward the viewer (FRONT), and a
+   soft floor contact shadow. Hero text, CTAs and the caption stay
+   flat and outside the stage. Motion is transform/opacity only,
+   driven by the existing --mi-* easing tokens; JS (end of body)
+   feeds CSS variables for idle drift, pointer lean, layer parallax
+   and the back-plane scroll settle. No new assets, no libraries. == */
+.stage-persp{perspective:1200px;perspective-origin:50% 42%}
+.dash-wrap{
+  --srx:0deg;--sry:0deg;--sty:0px;
+  --dbx:5deg;--dby:-7deg;--dbtx:0px;--dbty:0px;
+  --f1x:0px;--f1y:0px;--f2x:0px;--f2y:0px;
+  --bkx:0px;--bky:0px;--flx:0px;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--srx)) rotateY(var(--sry)) translateY(var(--sty));
+  will-change:transform;
+}
+@media(max-width:640px){
+  .stage-persp{perspective:900px}
+  .dash-wrap{--dbx:3deg;--dby:-4deg}
+}
+/* BACK plane — gold signal ring + soft radial glow, deepest layer */
+.stage-back{
+  position:absolute;left:50%;top:50%;z-index:0;pointer-events:none;
+  width:min(122%,780px);aspect-ratio:1/1;
+  transform:translate(-50%,-50%) translate3d(var(--bkx),var(--bky),-90px);
+  animation:stageBackIn 1.1s var(--mi-out) both;
+  will-change:transform,opacity;
+}
+.stage-back::before{
+  content:"";position:absolute;inset:-6%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(201,162,75,.20),rgba(201,162,75,.07) 46%,transparent 68%);
+}
+.stage-back svg{position:relative;display:block;width:100%;height:100%}
+@keyframes stageBackIn{
+  from{opacity:0;transform:translate(-50%,-50%) translate3d(0,8px,-90px) scale(.94)}
+  to{opacity:1;transform:translate(-50%,-50%) translate3d(var(--bkx),var(--bky),-90px) scale(1)}
+}
+/* FLOOR — elliptical contact shadow under the composition */
+.stage-floor{
+  position:absolute;left:3%;right:3%;bottom:-30px;height:58px;z-index:0;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(42,29,20,.30),rgba(42,29,20,.12) 52%,transparent 72%);
+  transform:translate3d(var(--flx),0,-24px);
+  animation:stageFloorIn 1.1s var(--mi-out) both;
+}
+@keyframes stageFloorIn{from{opacity:0}to{opacity:1}}
+/* MID plane — the dashboard as a physical panel floating on the stage */
+.hero .flow-dash{
+  transform:rotateX(var(--dbx)) rotateY(var(--dby)) translate3d(var(--dbtx),var(--dbty),0);
+  box-shadow:-18px 34px 54px rgba(42,29,20,.16),18px 22px 44px rgba(42,29,20,.10),0 4px 14px rgba(42,29,20,.08),var(--w5e-shadow);
+  animation:stageDashIn .85s var(--mi-out) both;
+  will-change:transform;
+}
+@keyframes stageDashIn{
+  from{transform:translateY(12px) scale(.985) rotateX(2deg) rotateY(-3deg)}
+  to{transform:rotateX(var(--dbx)) rotateY(var(--dby)) translate3d(var(--dbtx),var(--dbty),0)}
+}
+/* FRONT planes — illustrative cards lifted toward the viewer; the
+   entrance re-uses the v11 arc settle, extended with the depth lift
+   and a 1–2px follow-through, staggered ~150ms apart. */
+.hero .float-stat{
+  box-shadow:0 22px 42px rgba(42,29,20,.17),0 5px 14px rgba(42,29,20,.08);
+  animation:stageCardIn .7s var(--mi-out) both;
+  will-change:transform;
+}
+.hero .fs-rank{transform:translate3d(var(--f1x),var(--f1y),54px)}
+.hero .fs-spend{transform:translate3d(var(--f2x),var(--f2y),66px);animation-delay:.15s}
+@keyframes stageCardIn{
+  0%{opacity:0;transform:translate3d(0,14px,18px) rotate(-.6deg)}
+  70%{opacity:1;transform:translate3d(0,-2px,60px) rotate(.2deg)}
+  100%{opacity:1;transform:translate3d(var(--f1x,0px),var(--f1y,0px),60px) rotate(0deg)}
+}
+.hero .fs-spend{animation-name:stageCardIn2}
+@keyframes stageCardIn2{
+  0%{opacity:0;transform:translate3d(0,14px,24px) rotate(.6deg)}
+  70%{opacity:1;transform:translate3d(0,-2px,72px) rotate(-.2deg)}
+  100%{opacity:1;transform:translate3d(var(--f2x,0px),var(--f2y,0px),66px) rotate(0deg)}
+}
+/* after the entrance settles, JS adds .stage-live: entrance animations
+   hand over to the variable-driven transforms and will-change is shed */
+.dash-wrap.stage-live,.dash-wrap.stage-live .flow-dash,
+.dash-wrap.stage-live .float-stat,.dash-wrap.stage-live .stage-back{will-change:auto}
+.dash-wrap.stage-live .stage-back,.dash-wrap.stage-live .stage-floor,
+.dash-wrap.stage-live .flow-dash,.dash-wrap.stage-live .float-stat{animation:none}
+/* reduced motion: no stage animation or JS motion — the composed 3D
+   pose, ring and layered shadows remain as a static frame */
+@media(prefers-reduced-motion:reduce){
+  .stage-back,.stage-floor,.hero .flow-dash,.hero .float-stat{animation:none!important}
+  .dash-wrap,.hero .flow-dash,.hero .float-stat,.stage-back{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -1050,8 +1275,10 @@ section{padding:88px 0}
         <p class="hero-trust rv rv-d3"><span class="trust-label">Our commitments:</span><span>Free audit within 48 hours</span><span class="sep" aria-hidden="true">|</span><span>No lock-in after 90 days</span><span class="sep" aria-hidden="true">|</span><span>You own your accounts</span></p>
       </div>
 
-      <div class="rv rv-d2">
-       <div class="dash-wrap">
+      <div class="rv rv-d2 stage-persp">
+       <div class="dash-wrap" id="heroStage">
+        <div class="stage-back" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none" aria-hidden="true" focusable="false"><circle cx="300" cy="300" r="288" stroke="#C9A24B" stroke-width="1.5" opacity=".55"/><circle cx="300" cy="300" r="232" stroke="#C9A24B" stroke-width="1" opacity=".28"/><circle cx="300" cy="300" r="176" stroke="#C9A24B" stroke-width="1" opacity=".18"/><path d="M 300 12 A 288 288 0 0 1 549.5 444" stroke="#8A6A1F" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M 62 402 A 252 252 0 0 1 210 84" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity=".5"/><circle cx="549.5" cy="444" r="5.5" fill="#8A6A1F"/><circle cx="210" cy="84" r="4.5" fill="#C9A24B"/></svg></div>
+        <div class="stage-floor" aria-hidden="true"></div>
         <div class="float-stat fs-rank" aria-hidden="true"><b>#8 &rarr; #3</b><span>Ranking</span><span class="ill">Illustrative</span></div>
         <div class="float-stat fs-spend" aria-hidden="true"><b>100%</b><span>Spend traced</span><span class="ill">Illustrative</span><span class="fs-def">Every ad dollar matched to a task and result in the dashboard</span></div>
         <div class="flow-dash" id="dash" role="region" aria-label="Animated example of the RANKIO five-step process: measure, find the gap, plan, create and re-measure. Illustrative example only.">
@@ -1103,19 +1330,22 @@ section{padding:88px 0}
                 <div class="flow-row"><span class="prio low">LOW</span><span class="r-main">Refresh ad creatives in rotation</span><span class="r-val">Creative</span></div>
               </div>
             </div>
-            <!-- STEP 4 -->
+            <!-- STEP 4 — ships filled (headline typed, all four checks done,
+                 progress 100%) to match the state setStaticDone() produces;
+                 step4() resets it to 0% when the animation reaches this step,
+                 so playback is unchanged. -->
             <div class="flow-panel" data-panel="4">
               <div class="studio-box">
                 <div class="s-label">Studio — Page &amp; Campaign</div>
-                <div class="studio-headline" aria-hidden="true"><span id="studioTyped"></span><span class="caret"></span></div>
+                <div class="studio-headline" aria-hidden="true"><span id="studioTyped">SEO vs. Paid Ads — What Actually Grows a Store?</span><span class="caret"></span></div>
                 <ul class="check-list" id="studioChecks">
-                  <li><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Comparison page drafted &amp; optimised</li>
-                  <li><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Video ad script &amp; hook ready</li>
-                  <li><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Landing page built &amp; tracking checked</li>
-                  <li><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Campaign set live in your ad account</li>
+                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Comparison page drafted &amp; optimised</li>
+                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Video ad script &amp; hook ready</li>
+                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Landing page built &amp; tracking checked</li>
+                  <li class="done"><span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Campaign set live in your ad account</li>
                 </ul>
-                <div class="studio-progress" aria-hidden="true"><i id="studioBar"></i></div>
-                <div class="studio-pct">Production progress — <b id="studioPct">0%</b></div>
+                <div class="studio-progress" aria-hidden="true"><i id="studioBar" style="width:100%"></i></div>
+                <div class="studio-pct">Production progress — <b id="studioPct">100%</b></div>
               </div>
             </div>
             <!-- STEP 5 -->
@@ -1134,7 +1364,7 @@ section{padding:88px 0}
           <div class="flow-foot"><button type="button" class="flow-pause" id="flowPause" aria-pressed="false" aria-label="Pause the animated example"><svg id="flowPauseIcon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><span id="flowPauseText">Pause</span></button><span class="flow-live-note">Illustrative example — loops automatically</span><span class="flow-dots" id="flowDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
         </div>
        </div>
-        <p style="font-size:12px;color:#55432F;margin-top:12px;font-weight:500;text-align:center">Illustrative example of the RANKIO workflow — your dashboard is built from your own accounts.</p>
+        <p style="font-size:12px;color:#55432F;margin-top:12px;font-weight:500;text-align:center">Illustrative demo — sample data, not live figures. Clients get dashboard access and a monthly report; Growth and Scale plans also get a short written update every week.</p>
       </div>
     </div>
 
@@ -1159,7 +1389,7 @@ section{padding:88px 0}
   <div class="wrap" style="padding:0">
     <div class="band-grid">
       <div class="band-item rv"><b><span data-count="48">48</span><i>h</i></b><span>Free audit delivered within 48 hours, from request to recorded teardown</span></div>
-      <div class="band-item rv rv-d1"><b>Weekly</b><span>Reporting rhythm — dashboard updates and a short progress summary</span></div>
+      <div class="band-item rv rv-d1"><b>Weekly</b><span>Reporting rhythm — dashboard access and monthly reports for every plan, weekly summaries on Growth and Scale</span></div>
       <div class="band-item rv rv-d2"><b><span data-count="5">5</span> steps</b><span>A fixed process from audit to scale, agreed with you in advance</span></div>
       <div class="band-item rv rv-d3"><b><span data-count="100">100</span><i>%</i> yours</b><span>Accounts and data set up in your name, from day one</span></div>
     </div>
@@ -1180,7 +1410,7 @@ section{padding:88px 0}
       <div class="sig-grid">
         <article class="sig rv spotlight"><span class="sig-num">SIGNAL 01 — TREND LINE</span><h3>Rankings Climb</h3><p>Keyword positions step up page by page as technical fixes and content land.</p><div class="sig-visual" aria-hidden="true"><svg class="sig-chart" viewBox="0 0 120 52" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="sigFillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A44C" stop-opacity=".35"/><stop offset="1" stop-color="#C9A44C" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0,46 C15,44 24,39 38,36 C52,33 61,27 76,22 C91,17 103,11 116,6 L116,52 L0,52 Z" fill="url(#sigFillA)"/><path class="chart-line" pathLength="1" d="M0,46 C15,44 24,39 38,36 C52,33 61,27 76,22 C91,17 103,11 116,6" fill="none" stroke="#C9A44C" stroke-width="2.2" stroke-linecap="round"/><circle class="chart-dot" cx="116" cy="6" r="3" fill="#F0DCA8"/></svg></div></article>
         <article class="sig rv rv-d1 spotlight"><span class="sig-num">SIGNAL 02 — SESSION GROWTH</span><h3>Traffic Builds</h3><p>Organic sessions grow in bars you can compare month to month, by page and by intent.</p><div class="sig-visual sig-gbars" aria-hidden="true"><i style="height:36%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:74%"></i><i style="height:96%"></i></div></article>
-        <article class="sig rv rv-d1 spotlight"><span class="sig-num">SIGNAL 03 — TRACKED SPEND</span><h3>Ads Get Clicks</h3><p>Meta campaigns are tracked click by click against spend — weak ads are paused early, winners scaled.</p><div class="sig-visual sig-metric" aria-hidden="true"><div><span class="metric-num"><span data-count="100">100</span><span class="pct">%</span></span><span class="metric-cap">of spend traced to the click</span></div></div></article>
+        <article class="sig rv rv-d1 spotlight"><span class="sig-num">SIGNAL 03 — TRACKED SPEND</span><h3>Ads Get Clicks</h3><p>Meta campaigns are tracked click by click against spend — weak ads are paused early, winners scaled.</p><div class="sig-visual sig-metric" aria-hidden="true"><div><span class="metric-num"><span data-count="100">100</span><span class="pct">%</span></span><span class="metric-cap">of spend traced to the click</span><span class="metric-def">Every ad dollar matched to a task and result in the dashboard.</span></div></div></article>
         <article class="sig rv rv-d2 spotlight"><span class="sig-num">SIGNAL 04 — FUNNEL</span><h3>Visitors Convert</h3><p>From visit to enquiry to sale — each stage of the funnel is measured, not guessed.</p><div class="sig-visual sig-funnel2" aria-hidden="true"><span class="ftrack"><span class="ffill" style="--w:92%"></span></span><span class="ftrack"><span class="ffill" style="--w:66%"></span></span><span class="ftrack"><span class="ffill" style="--w:42%"></span></span></div></article>
         <article class="sig rv rv-d3 spotlight"><span class="sig-num">SIGNAL 05 — RETURN TREND</span><h3>Revenue Moves</h3><p>Return is tracked against spend in a continuous cycle — optimise, measure, scale, repeat.</p><div class="sig-visual" aria-hidden="true"><svg class="sig-chart" viewBox="0 0 120 52" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="sigFillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A44C" stop-opacity=".35"/><stop offset="1" stop-color="#C9A44C" stop-opacity="0"/></linearGradient><linearGradient id="sigStrokeB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A44C"/><stop offset="1" stop-color="#F0DCA8"/></linearGradient></defs><path class="chart-area drift" d="M0,44 C14,42 22,40 34,34 C48,27 58,30 72,24 C86,18 100,12 116,7 L116,52 L0,52 Z" fill="url(#sigFillB)"/><path class="chart-line" pathLength="1" d="M0,44 C14,42 22,40 34,34 C48,27 58,30 72,24 C86,18 100,12 116,7" fill="none" stroke="url(#sigStrokeB)" stroke-width="2.2" stroke-linecap="round"/><circle class="chart-dot" cx="116" cy="7" r="3" fill="#F0DCA8"/></svg></div></article>
       </div>
@@ -1327,14 +1557,14 @@ section{padding:88px 0}
       </div>
       <div class="why-grid">
         <div class="why-card rv spotlight"><span class="n">01</span><h3>Specialist-led work</h3><p>The people who plan your strategy are the people who do the work. Your account is not handed down a chain.</p></div>
-        <div class="why-card rv rv-d1 spotlight"><span class="n">02</span><h3>Transparent reporting</h3><p>Reporting you can open at any time: a dashboard, weekly updates and a monthly strategy call. You can see every task, link and budget decision.</p></div>
+        <div class="why-card rv rv-d1 spotlight"><span class="n">02</span><h3>Transparent reporting</h3><p>Reporting you can open at any time: a dashboard and a monthly report on every plan, with weekly progress updates on Growth and Scale plans. You can see every task, link and budget decision.</p></div>
         <div class="why-card rv rv-d2 spotlight"><span class="n">03</span><h3>No lock-in after 90 days</h3><p>After the first 90 days, plans run month to month. We would rather keep clients with good work than with paperwork.</p></div>
         <div class="why-card rv rv-d3 spotlight"><span class="n">04</span><h3>Account ownership</h3><p>Account ownership stays with you: ad accounts, content, data and dashboards are set up in your name and stay yours if you ever leave.</p></div>
       </div>
       <p class="why-expect-note rv">What you can expect from us — no testimonials on this page; instead, these are the standards we hold ourselves to, which you can judge from the first week.</p>
       <div class="expect-grid">
       <div class="expect rv"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h4"/></svg></span><span><h3>A dashboard, not a PDF dump</h3><p>Rankings, traffic, spend and conversions in one place you can open at any time.</p></span></div>
-      <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><h3>Weekly, in plain language</h3><p>A short update every week: what was done, what changed, and what happens next.</p></span></div>
+      <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><h3>Reporting, in plain language</h3><p>A monthly report on every plan — and on Growth and Scale plans, a short update every week: what was done, what changed, and what happens next.</p></span></div>
       <div class="expect rv rv-d1"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><h3>Safe methods only</h3><p>No link schemes, no policy-risk ad tactics, no shortcuts that could get your site penalised or your ad account restricted.</p></span></div>
       <div class="expect rv rv-d2"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><h3>Honest about limits</h3><p>No one can guarantee a ranking or a return on ad spend — and we will not pretend otherwise.</p></span></div>
       </div>
@@ -1466,18 +1696,18 @@ section{padding:88px 0}
     </div>
     <div class="team-grid">
       <div class="member rv" style="background:linear-gradient(150deg,#F7EFDA,#F0DCA8)">
-        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>SEO Lead</h3><span class="role">Search strategy &amp; technical SEO</span>
-        <p>Owns your audit, keyword plan and content programme, and is accountable for the technical health of your site.</p>
+        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>SEO</h3><span class="role">Search strategy &amp; technical SEO</span>
+        <p>Your audit, keyword plan and content programme, plus the technical health of your site.</p>
         <div class="tags"><span>Technical SEO</span><span>Content Strategy</span><span>E-commerce SEO</span></div>
       </div>
       <div class="member rv rv-d1" style="background:linear-gradient(150deg,#F7EFDA,#F0DCA8)">
-        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span><h3>Meta Ads Lead</h3><span class="role">Campaigns, creative &amp; tracking</span>
-        <p>Builds and optimises your Facebook and Instagram campaigns, and makes sure tracking is verified before spend begins.</p>
+        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span><h3>Meta Ads</h3><span class="role">Campaigns, creative &amp; tracking</span>
+        <p>Facebook and Instagram campaigns built and optimised, with tracking verified before spend begins.</p>
         <div class="tags"><span>Meta Ads</span><span>Creative Testing</span><span>Conversion Tracking</span></div>
       </div>
       <div class="member rv rv-d2" style="background:linear-gradient(150deg,#FFFFFF,#F7EFDA)">
-        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1v-6c-3 2-5-1-8 1S7 9 4 7"/></svg></span><h3>Growth Strategist</h3><span class="role">Planning &amp; reporting</span>
-        <p>Connects SEO and paid media into one 90-day plan, owns your dashboard, and leads your strategy calls.</p>
+        <span class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1v-6c-3 2-5-1-8 1S7 9 4 7"/></svg></span><h3>Strategy &amp; Reporting</h3><span class="role">Planning &amp; reporting</span>
+        <p>SEO and paid media connected into one 90-day plan, with your dashboard and monthly strategy calls.</p>
         <div class="tags"><span>Strategy</span><span>Analytics</span><span>Reporting</span></div>
       </div>
     </div>
@@ -1495,11 +1725,11 @@ section{padding:88px 0}
       
     </div>
     <div class="faq-list">
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a1">How soon might I see results?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a1"><p>It varies by market and starting point. Ad campaigns usually produce usable data within the first few weeks. SEO is slower and cumulative — early movement often appears within the first couple of months, with stronger gains typically building over the following months. Your 90-day plan sets out what we will measure, and we report against it weekly. We do not guarantee specific rankings or returns.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a2">Am I locked into a long contract?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a2"><p>No — there is no lock-in after 90 days. Plans then run month to month and you can pause or stop with 14 days’ notice. The full commitment terms are set out under “Why RANKIO” above.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a1">How soon might I see results?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a1"><p>It varies by market and starting point. Ad campaigns usually produce usable data within the first few weeks. SEO is slower and cumulative — early movement often appears within the first couple of months, with stronger gains typically building over the following months. Your 90-day plan sets out what we will measure, and we report against it in your dashboard and monthly report — with weekly progress updates on Growth and Scale plans. We do not guarantee specific rankings or returns.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a2">Am I locked into a long contract?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a2"><p>No — there is no lock-in after 90 days. Plans then run month to month and you can pause or stop. The full commitment terms are set out under “Why RANKIO” above.</p></div></div>
       <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a3">Who owns the ad account and the data?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a3"><p>You do. Campaigns run inside your own Meta Business account and everything is set up under your ownership, as described under “Why RANKIO” above — nothing is held back if we part ways.</p></div></div>
       <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a4">What does the free audit include?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a4"><p>A recorded review of your technical SEO, keyword gaps, Meta account structure and tracking health, with the priority fixes ranked by likely impact. It is yours to keep and use, whether you hire RANKIO or not.</p></div></div>
-      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a5">How is reporting handled?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a5"><p>Reporting you can open at any time: a dashboard, a short written update every week explaining what changed and why, and a strategy call every month. We focus reporting on traffic, rankings, spend and conversions — the numbers that connect to revenue.</p></div></div>
+      <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a5">How is reporting handled?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a5"><p>Reporting you can open at any time: a dashboard and a monthly report on every plan. Growth and Scale plans also include a short written update every week explaining what changed and why. We focus reporting on traffic, rankings, spend and conversions — the numbers that connect to revenue.</p></div></div>
       <div class="faq rv"><button class="q" aria-expanded="false" aria-controls="faq-a6">How much does it cost?<span class="plus" aria-hidden="true">+</span></button><div class="a" id="faq-a6"><p>Every engagement is quoted after the free audit, based on your site size, your market and the scope of work. You will always see the full quote — and what it includes — before you commit to anything. Ad spend is separate and is paid by you directly to Meta.</p></div></div>
     </div>
   </div>
@@ -1547,8 +1777,8 @@ section{padding:88px 0}
           <p class="form-next"><strong>What happens next:</strong> Your recorded audit is delivered within 48 hours — the full review of your SEO, Meta Ads and tracking, with the priority fixes for your business. No sales call unless you ask for one.</p>
           <div class="form-summary" id="formSummary" role="alert" tabindex="-1"></div>
           <div class="f-row">
-            <div class="field"><label for="fName">Your name *</label><input id="fName" type="text" autocomplete="name" placeholder="Alex Carter" required aria-describedby="err-fName"/><p class="field-error" id="err-fName" hidden></p></div>
-            <div class="field"><label for="fEmail">Work email *</label><input id="fEmail" type="email" autocomplete="email" placeholder="alex@company.com" required aria-describedby="help-fEmail err-fEmail"/><p class="field-help" id="help-fEmail">We send your recorded audit to this address.</p><p class="field-error" id="err-fEmail" hidden></p></div>
+            <div class="field"><label for="fName">Your name *</label><input id="fName" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="err-fName"/><p class="field-error" id="err-fName" hidden></p></div>
+            <div class="field"><label for="fEmail">Work email *</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="help-fEmail err-fEmail"/><p class="field-help" id="help-fEmail">We send your recorded audit to this address.</p><p class="field-error" id="err-fEmail" hidden></p></div>
           </div>
           <div class="field"><label for="fSite">Website URL *</label><input id="fSite" type="url" inputmode="url" placeholder="https://yourwebsite.com" required aria-describedby="help-fSite err-fSite"/><p class="field-help" id="help-fSite">The website you want reviewed — the full address, if you have it handy.</p><p class="field-error" id="err-fSite" hidden></p></div>
           <div class="f-row">
@@ -2146,6 +2376,197 @@ document.querySelectorAll(".foot-social a").forEach(function(a){
   a.setAttribute("aria-disabled","true");
   a.addEventListener("click",function(e){e.preventDefault();});
 });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var miReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(miReduced) return; /* reduced motion: no wind-up, shake or pop delays — native behaviour only */
+
+/* P2 anticipation — primary CTA press: a 60–80ms micro wind-up on the
+   button itself, then the normal anchor navigation proceeds. The
+   action is never delayed beyond that window. */
+var ctas = document.querySelectorAll('a.btn[href="#audit"], a.audit-banner-btn[href="#audit"], a.hero-cta[href="#audit"], a.sticky-cta[href="#audit"]');
+ctas.forEach(function(a){
+  a.addEventListener("click", function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    a.classList.add("mi-windup");
+    setTimeout(function(){
+      a.classList.remove("mi-windup");
+      window.location.hash = "audit";
+    }, 70);
+  });
+});
+
+/* P10 — audit form: invalid fields shake once (alongside the existing
+   inline errors); a valid submit morphs the button to a check state
+   while the existing mailto flow and confirmation message run. This
+   listener is registered after the main form handler, so validation
+   state (aria-invalid) is already set when it runs. */
+var auditForm = document.getElementById("auditForm");
+var auditSubmit = document.getElementById("auditSubmit");
+if(auditForm && auditSubmit){
+  auditForm.addEventListener("submit", function(){
+    var invalid = auditForm.querySelectorAll('[aria-invalid="true"]');
+    if(invalid.length){
+      invalid.forEach(function(inp){
+        inp.classList.remove("mi-shake");
+        void inp.offsetWidth;
+        inp.classList.add("mi-shake");
+        setTimeout(function(){ inp.classList.remove("mi-shake"); }, 380);
+      });
+      return;
+    }
+    auditSubmit.classList.add("mi-success");
+    auditSubmit.innerHTML = "&#10003; Request ready";
+    setTimeout(function(){ auditSubmit.classList.remove("mi-success"); }, 1700);
+  });
+}
+var newsForm2 = document.getElementById("newsForm");
+var newsSubmit2 = document.getElementById("newsSubmit");
+var newsEmail2 = document.getElementById("newsEmail");
+if(newsForm2 && newsSubmit2 && newsEmail2){
+  newsForm2.addEventListener("submit", function(){
+    if(newsEmail2.getAttribute("aria-invalid") === "true"){
+      newsEmail2.classList.remove("mi-shake");
+      void newsEmail2.offsetWidth;
+      newsEmail2.classList.add("mi-shake");
+      setTimeout(function(){ newsEmail2.classList.remove("mi-shake"); }, 380);
+      return;
+    }
+    newsSubmit2.classList.add("mi-success");
+    newsSubmit2.textContent = "\u2713 Check your email app";
+    setTimeout(function(){ newsSubmit2.classList.remove("mi-success"); }, 1700);
+  });
+}
+
+/* P8 secondary action — the estimator total pops in sync as the
+   sliders change its value (the count itself is animated by the
+   existing estimator code). */
+var calcTotal = document.getElementById("calcTotal");
+if(calcTotal){
+  var popQueued = false;
+  ["rVis","rConv","rVal","rLift","rSpend","rRoas"].forEach(function(id){
+    var s = document.getElementById(id);
+    if(!s) return;
+    s.addEventListener("input", function(){
+      if(popQueued) return;
+      popQueued = true;
+      requestAnimationFrame(function(){
+        popQueued = false;
+        calcTotal.classList.remove("mi-pop");
+        void calcTotal.offsetWidth;
+        calcTotal.classList.add("mi-pop");
+      });
+    });
+  });
+}
+
+/* P10 — chip and plan-card selections pop visibly on press. */
+document.querySelectorAll(".chip, .plan").forEach(function(el){
+  el.addEventListener("click", function(){
+    el.classList.remove("mi-pop");
+    void el.offsetWidth;
+    el.classList.add("mi-pop");
+    setTimeout(function(){ el.classList.remove("mi-pop"); }, 340);
+  });
+});
+})();
+</script>
+<script>
+/* === W5K — HERO 3D STAGE ENGINE =====================================
+   Feeds the stage's CSS variables only (transforms via custom
+   properties; no layout, no paint work). One rAF loop combines:
+   a slow idle drift (10–14s phases, front cards counter-drifting),
+   a lerped pointer lean (fine pointers only, max ±3deg, damped to
+   near-zero while the pointer is over the dashboard or any control),
+   depth-proportioned layer parallax, and a tiny back-plane-only
+   scroll settle. The loop pauses when the hero is off-screen or
+   the tab is hidden. Reduced motion: nothing here runs — the CSS
+   stage pose stands as a static frame. ============================ */
+(function(){
+"use strict";
+var stage = document.getElementById("heroStage");
+if(!stage) return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var hero = document.getElementById("top");
+var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+/* entrance hand-over: once the CSS assembly has settled, drop the
+   entrance animations and will-change so the variable-driven
+   transforms own the stage from here on */
+setTimeout(function(){ stage.classList.add("stage-live"); }, 1250);
+
+var px = 0, py = 0;          /* pointer target, -1..1 */
+var damp = 1;                 /* 1 = full lean, ~0.06 over controls */
+var dampTarget = 1;
+var curRX = 0, curRY = 0;     /* lerped stage rotation */
+var scrollShift = 0;          /* back-plane scroll settle, 0..12px */
+var heroVisible = true, tabVisible = !document.hidden, rafId = null;
+
+if(finePointer && hero){
+  hero.addEventListener("pointermove", function(e){
+    var r = hero.getBoundingClientRect();
+    if(r.width < 1 || r.height < 1) return;
+    px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2));
+    py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2));
+    var over = e.target && e.target.closest ? e.target.closest("#dash, a, button, input, select, textarea, [role='button']") : null;
+    dampTarget = over ? 0.06 : 1;
+  }, {passive:true});
+  hero.addEventListener("pointerleave", function(){ px = 0; py = 0; dampTarget = 1; });
+}
+window.addEventListener("scroll", function(){
+  if(!hero) return;
+  var r = hero.getBoundingClientRect();
+  var gone = Math.max(0, -r.top);
+  scrollShift = Math.min(12, gone * 0.035);
+}, {passive:true});
+
+function frame(now){
+  rafId = null;
+  var t = now / 1000;
+  damp += (dampTarget - damp) * 0.07;
+  /* idle drift: ±0.5deg / ±4px on 10–14s phases */
+  var idleRX = Math.sin(t * (Math.PI * 2 / 12.5)) * 0.5;
+  var idleRY = Math.cos(t * (Math.PI * 2 / 11)) * 0.5;
+  var idleY  = Math.sin(t * (Math.PI * 2 / 13.5)) * 4;
+  var targetRX = idleRX + (-py * 3) * damp;
+  var targetRY = idleRY + (px * 3) * damp;
+  curRX += (targetRX - curRX) * 0.06;
+  curRY += (targetRY - curRY) * 0.06;
+  var s = stage.style;
+  s.setProperty("--srx", curRX.toFixed(3) + "deg");
+  s.setProperty("--sry", curRY.toFixed(3) + "deg");
+  s.setProperty("--sty", idleY.toFixed(2) + "px");
+  /* layer parallax, depth-proportioned: back least, front most */
+  s.setProperty("--bkx", (-px * 3 * damp).toFixed(2) + "px");
+  s.setProperty("--bky", ((-py * 2 * damp) + scrollShift).toFixed(2) + "px");
+  s.setProperty("--dbtx", (px * 4 * damp).toFixed(2) + "px");
+  s.setProperty("--dbty", (py * 3 * damp).toFixed(2) + "px");
+  s.setProperty("--flx", (curRY * 1.6).toFixed(2) + "px");
+  /* front cards counter-drift at their own phases so depth breathes */
+  s.setProperty("--f1x", (px * 9 * damp).toFixed(2) + "px");
+  s.setProperty("--f1y", ((py * 6 * damp) + Math.sin(t * (Math.PI * 2 / 9) + 1.3) * 3).toFixed(2) + "px");
+  s.setProperty("--f2x", (px * 11 * damp).toFixed(2) + "px");
+  s.setProperty("--f2y", ((py * 7 * damp) + Math.cos(t * (Math.PI * 2 / 10.5)) * 3).toFixed(2) + "px");
+  if(heroVisible && tabVisible) rafId = requestAnimationFrame(frame);
+}
+function kick(){
+  if(rafId === null && heroVisible && tabVisible) rafId = requestAnimationFrame(frame);
+}
+if("IntersectionObserver" in window && hero){
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ heroVisible = e.isIntersecting; });
+    kick();
+  }, {threshold: 0.02}).observe(hero);
+}
+document.addEventListener("visibilitychange", function(){
+  tabVisible = !document.hidden;
+  kick();
+});
+kick();
 })();
 </script>
 </body>
