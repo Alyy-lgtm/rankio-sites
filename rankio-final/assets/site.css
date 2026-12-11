@@ -1589,3 +1589,18 @@ main [id],footer [id],section[id]{scroll-margin-top:112px}
   .foot-cols{grid-template-columns:repeat(2,1fr)}
   .legal-main{padding:118px 0 70px}
 }
+/* ===== phone fixes 2026-12-12 (Alyy phone review) =====
+   1) Taps respond instantly: no double-tap-zoom delay, no tap flash.
+   2) Mobile hero matches the approved portrait composition: headline
+      smaller with breathing room under the header pill, mascot full
+      head with BOTH ears inside the frame, audit pill at the left
+      ear tip, specialist text top-right. */
+a,button,input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@container (max-aspect-ratio: 3/4){
+  .gh-content{top:11%}
+  .gh-headline{font-size:22.8cqw}
+  .gh-blurb-short{top:11.2%}
+  .gh-cta{top:calc(101cqh - 103cqw - 40px)}
+  .gh-chev-port{background-size:112cqw auto,105cqw 82cqh;
+    background-position:right -6cqw bottom -1cqh,left -14cqw bottom -10cqh}
+}

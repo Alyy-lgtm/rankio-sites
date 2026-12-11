@@ -15,14 +15,17 @@
     gsap.registerPlugin(ScrollTrigger);
 
     /* ---------- Lenis buttery smooth scroll, driven by GSAP's ticker ---------- */
-    var lenis = new Lenis({
+    var coarse = window.matchMedia("(pointer: coarse)").matches;
+    var lenis = coarse ? null : new Lenis({
       lerp: 0.09,
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.4
     });
-    lenis.on("scroll", ScrollTrigger.update);
-    (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+      (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+    }
     window.__rankioLenis = lenis;
 
     /* In-page anchors glide with Lenis instead of jumping.
@@ -35,6 +38,11 @@
       var target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
+      if (!lenis) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", href);
+        return;
+      }
       var yBefore = window.scrollY;
       lenis.scrollTo(target, { offset: -84, duration: 1.15, easing: function(t){ return 1 - Math.pow(1 - t, 4); } });
       if (history.replaceState) history.replaceState(null, "", href);
