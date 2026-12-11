@@ -433,7 +433,7 @@ if(stickyCta&&"IntersectionObserver" in window){
   var heroVis=true,auditVis=false,footVis=false;
   function syncSticky(){stickyCta.classList.toggle("show",!heroVis&&!auditVis&&!footVis);}
   function watch(el,setter){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){setter(e.isIntersecting);syncSticky();});},{threshold:0.1}).observe(el);}
-  watch(document.getElementById("top"),function(v){heroVis=v;});
+  watch(document.getElementById("top")||document.querySelector(".page-hero")||document.querySelector(".legal-main .legal-wrap > *"),function(v){heroVis=v;});
   watch(document.getElementById("audit"),function(v){auditVis=v;});
   watch(document.querySelector("footer"),function(v){footVis=v;});
 }

@@ -1662,12 +1662,13 @@ form.audit .btn{width:100%}
 .plan li{display:flex;gap:11px;align-items:flex-start;line-height:1.45}
 .plan li::before,.plan.pop li::before{content:"";width:20px;height:20px;flex:none;
   margin-top:1px;border-radius:50%;background-color:rgba(201,164,76,.15);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A0B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
-  background-size:11px;background-position:center;background-repeat:no-repeat}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A0B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
 .plan li.off{opacity:1;color:var(--txt-muted);text-decoration:none}
-.plan li.off::before,.plan.pop li.off::before{content:"\2715";
-  background:rgba(42,29,20,.05);background-image:none;color:#9A8A76;
-  display:grid;place-items:center;font-size:10px;font-weight:800}
+.plan li.off::before,.plan.pop li.off::before{content:"";
+  background-color:rgba(42,29,20,.05);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A8A76' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+  background-size:11px;background-position:center;background-repeat:no-repeat}
 .plan .plan-report,.plan.pop .plan-report{background:none;border:none;border-radius:0;
   margin-top:auto;padding:20px 0 0;border-top:1px solid rgba(42,29,20,.16);
   font-size:13.5px;font-weight:700;letter-spacing:.01em;color:var(--txt-mid);
@@ -1715,4 +1716,121 @@ form.audit .btn{width:100%}
 @media (max-width:400px){
   .nav-cta .btn{padding:11px 10px;font-size:12px;gap:6px}
   .logo-tag{letter-spacing:.1em}
+}
+
+/* ===== polish round 2026-12-12 (Alyy picked 1-4) =====
+   1) One spacing rhythm. 2) Subtle hover/focus (pointer only).
+   3) One icon system. 4) Classical sticky mobile CTA bar.
+   Classical, calm, nothing overloaded. */
+/* --- 1) spacing rhythm: 8px scale, same breath everywhere --- */
+:root{--sp-section:96px;--sp-section-m:64px;--sp-head:48px;--sp-head-m:40px;
+  --sp-card:32px;--sp-card-lg:40px;--sp-gap:24px;--sp-gap-sm:16px}
+section,.dark-pad{padding:var(--sp-section) 0}
+.page-hero{padding:144px 0 64px}
+.page-hero-rule{margin-top:56px}
+.legal-main{padding:144px 0 80px}
+.sec-head{margin-bottom:var(--sp-head)}
+.svc-grid,.res-grid,.price-grid,.team-grid,.control-grid{gap:var(--sp-gap)}
+.why-grid,.expect-grid,.sig-grid,.qf-grid{gap:var(--sp-gap-sm)}
+.plan,.svc-seo,.svc-meta,.quote-factors{padding:var(--sp-card-lg) var(--sp-card)}
+.why-card,.expect,.member,.res,.control-card,.sig{padding:var(--sp-card)}
+.calc-zone{padding:var(--sp-card-lg)}
+form.audit{padding:var(--sp-card)}
+.foot-card{padding:24px}
+.dash{padding:24px}
+.band-item{padding:32px 24px}
+.marquee-zone{margin-top:56px;padding:24px 0}
+.audit-banner-zone{padding:0 16px 80px}
+.audit-banner{padding:64px 32px}
+.foot-main{padding-top:40px}
+.foot-bottom{margin-top:40px;padding-top:24px}
+@media (max-width:820px){
+  section,.dark-pad{padding:var(--sp-section-m) 0}
+  .page-hero{padding:120px 0 48px}
+  .legal-main{padding:120px 0 64px}
+  .sec-head{margin-bottom:var(--sp-head-m)}
+  .svc-grid,.res-grid,.price-grid,.team-grid,.control-grid{gap:var(--sp-gap-sm)}
+  .plan,.svc-seo,.svc-meta,.quote-factors{padding:32px 24px}
+  .why-card,.expect,.member,.res,.control-card,.sig{padding:24px}
+  .calc-zone{padding:32px 24px}
+  form.audit{padding:24px}
+  .band-item{padding:24px}
+  .audit-banner-zone{padding:0 12px 64px}
+  .audit-banner{padding:48px 24px}
+}
+/* --- 2) subtle hover + focus (desktop pointer only) --- */
+.btn,.audit-banner-btn,.news-btn,.legal-back,.plan,.svc-seo,.svc-meta,
+.why-card,.expect,.member,.res,.control-card,.sig,.foot-social a{
+  transition:transform .22s ease,box-shadow .22s ease,
+    background-color .2s ease,color .2s ease}
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent-dark);outline-offset:3px}
+.btn:focus-visible,.audit-banner-btn:focus-visible,.news-btn:focus-visible,
+.legal-back:focus-visible,.sticky-bar a:focus-visible{
+  outline:2px solid var(--accent-dark);outline-offset:3px}
+.news-banner :focus-visible,.sig :focus-visible,
+.calc-zone :focus-visible{outline-color:var(--accent)}
+.audit-banner :focus-visible{outline-color:#FAF6EE}
+.gsx-rv.in{transition:transform .22s ease,box-shadow .22s ease,
+  background-color .2s ease,color .2s ease!important}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.audit-banner-btn:hover,.news-btn:hover,.legal-back:hover{
+    transform:translateY(-1px);box-shadow:0 14px 30px rgba(42,29,20,.20)}
+  .btn-copy:hover,.btn-ghost:hover,.audit-banner-btn:hover,.news-btn:hover{
+    box-shadow:0 14px 30px rgba(42,29,20,.18)}
+  .plan:hover,.svc-seo:hover,.svc-meta:hover,.why-card:hover,.expect:hover,
+  .member:hover,.res:hover,.control-card:hover{
+    transform:translateY(-2px);box-shadow:var(--sh-md-hover)}
+  .plan.pop:hover{transform:translateY(-2px);
+    box-shadow:0 0 0 1.5px rgba(138,90,11,.55),0 22px 44px -14px rgba(42,29,20,.24),0 48px 84px -32px rgba(42,29,20,.22)}
+  .sig:hover{transform:translateY(-2px);box-shadow:var(--sh-dark-hover)}
+  .nav-links a:hover{color:var(--txt-dark);background:rgba(201,164,76,.14)}
+  .foot-cols a,.foot-bottom a,.page-hero .crumbs a{
+    text-decoration:underline;text-decoration-color:transparent;
+    text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}
+  .foot-cols a:hover,.foot-bottom a:hover,.page-hero .crumbs a:hover{
+    color:var(--accent-dark);text-decoration-color:var(--accent)}
+  .foot-social a:hover{transform:translateY(-1px)}
+}
+@media (hover:none){
+  /* touch: no stuck hover lift after a tap */
+  .btn:hover,.audit-banner-btn:hover,.news-btn:hover,.legal-back:hover,
+  .plan:hover,.plan.pop:hover,.svc-seo:hover,.svc-meta:hover,.why-card:hover,
+  .expect:hover,.member:hover,.res:hover,.control-card:hover,.sig:hover,
+  .foot-social a:hover,.svc:hover .svc-ic,.expect:hover .ic,
+  .member:hover .av{transform:none}
+}
+/* --- 3) one icon system: 24 grid, stroke 2, round caps/joins,
+       sizes 14 inline / 16 control / 20 nav-social / 24 feature --- */
+svg[viewBox="0 0 24 24"]{stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck svg,.plat svg,.box svg,.r-val svg{width:14px;height:14px}
+.arr svg,.plus svg,.chip svg,.gh-chip svg{width:16px;height:16px}
+.burger svg,.foot-social svg,.big-ck svg,.mag svg{width:20px;height:20px}
+.ic svg,.svc-ic svg,.av svg{width:24px;height:24px}
+.flow-pause svg{width:14px;height:14px}
+/* --- 4) sticky mobile CTA bar: ivory bar, espresso button.
+       Appears after the hero (existing JS), hides at footer/audit
+       form, absent on the Audit page, below the menu in z-order. --- */
+.sticky-bar{display:none}
+@media (max-width:820px){
+  .sticky-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;
+    background:rgba(250,246,238,.97);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow:0 -1px 0 rgba(42,29,20,.08),0 -12px 32px rgba(42,29,20,.12);
+    transform:translateY(110%);opacity:0;pointer-events:none;
+    transition:transform .24s ease,opacity .2s ease}
+  .sticky-bar.show{transform:translateY(0);opacity:1;pointer-events:auto}
+  #mobileMenu.open ~ .sticky-bar{transform:translateY(110%);opacity:0;pointer-events:none}
+  .sticky-bar a.sticky-cta{position:static;display:flex;align-items:center;
+    justify-content:center;gap:10px;width:100%;min-height:56px;
+    padding:16px 24px;border-radius:16px;background:#2A1D14;color:#FAF6EE;
+    font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;
+    letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+    box-shadow:0 10px 24px rgba(42,29,20,.16);transform:none;opacity:1;pointer-events:auto}
+  .sticky-bar a.sticky-cta svg{width:16px;height:16px;flex:none}
+  body.has-sticky footer{padding-bottom:calc(48px + 92px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  .sticky-bar{transition:none}
 }
