@@ -569,7 +569,7 @@ html{scrollbar-color:#C9A44C #F4EDDC;scrollbar-width:thin}
    The mid frame is in normal flow (it sets the frame height); the out/high
    frames sit exactly on top of it, bottom-aligned, and crossfade in turn. */
 .wave-stack{position:relative;display:block;line-height:0;will-change:transform;animation:waveBob 3.2s ease-in-out infinite}
-@keyframes waveBob{0%,100%{transform:translateY(3px) rotate(-.6deg)}50%{transform:translateY(-3px) rotate(.6deg)}}
+@keyframes waveBob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
 .wave-stack img.wf{opacity:0;transition:opacity .34s ease-in-out;will-change:opacity}
 .wave-stack img.wf.is-on{opacity:1}
 .wave-stack img.wf[data-wf="out"],.wave-stack img.wf[data-wf="high"]{position:absolute;left:0;bottom:0}
@@ -1032,16 +1032,16 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
    rotation + translate), hero illustrative cards enter once on an
    arc. One-shot entrances only; no looping float is restored. — */
 .rv{transition:opacity .55s var(--mi-out),transform .55s var(--mi-out)}
-.rv:not(.in){transform:translateY(15px) rotate(.35deg)}
+.rv:not(.in){transform:translateY(15px)}
 .svc-grid .rv:not(.in),.svc-grid .rv.rv-d1:not(.in),
 .res-grid .rv:not(.in),.team-grid .rv:not(.in),
 .price-grid .rv:not(.in),.why-grid .rv:not(.in),
-.expect-grid .rv:not(.in),.expect-grid .rv.rv-d1:not(.in),.expect-grid .rv.rv-d2:not(.in){transform:translateY(15px) rotate(.35deg)}
-.rv.in{transform:translateY(0) rotate(0deg)}
-.hero .rv:not(.in){transform:translateY(16px) rotate(.3deg)}
+.expect-grid .rv:not(.in),.expect-grid .rv.rv-d1:not(.in),.expect-grid .rv.rv-d2:not(.in){transform:translateY(15px)}
+.rv.in{transform:translateY(0)}
+.hero .rv:not(.in){transform:translateY(16px)}
 .float-stat{animation:miArcIn .6s var(--mi-out) both}
 .fs-spend{animation-delay:.09s}
-@keyframes miArcIn{0%{opacity:0;transform:translateY(12px) rotate(-.6deg)}70%{opacity:1;transform:translateY(-2px) rotate(.2deg)}100%{opacity:1;transform:translateY(0) rotate(0deg)}}
+@keyframes miArcIn{0%{opacity:0;transform:translateY(12px)}70%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.float-stat{animation:miArcIn .6s var(--mi-out) both}}
 
 /* — P10: exaggerated, tasteful feedback — success morph, one shake
@@ -1139,15 +1139,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.22)}
 .hero .fs-rank,.dash-sec .fs-rank{transform:translate3d(var(--f1x),var(--f1y),54px)}
 .hero .fs-spend,.dash-sec .fs-spend{transform:translate3d(var(--f2x),var(--f2y),66px);animation-delay:.15s}
 @keyframes stageCardIn{
-  0%{opacity:0;transform:translate3d(0,14px,18px) rotate(-.6deg)}
-  70%{opacity:1;transform:translate3d(0,-2px,60px) rotate(.2deg)}
-  100%{opacity:1;transform:translate3d(var(--f1x,0px),var(--f1y,0px),60px) rotate(0deg)}
+  0%{opacity:0;transform:translate3d(0,14px,18px)}
+  70%{opacity:1;transform:translate3d(0,-2px,60px)}
+  100%{opacity:1;transform:translate3d(var(--f1x,0px),var(--f1y,0px),60px)}
 }
 .hero .fs-spend,.dash-sec .fs-spend{animation-name:stageCardIn2}
 @keyframes stageCardIn2{
-  0%{opacity:0;transform:translate3d(0,14px,24px) rotate(.6deg)}
-  70%{opacity:1;transform:translate3d(0,-2px,72px) rotate(-.2deg)}
-  100%{opacity:1;transform:translate3d(var(--f2x,0px),var(--f2y,0px),66px) rotate(0deg)}
+  0%{opacity:0;transform:translate3d(0,14px,24px)}
+  70%{opacity:1;transform:translate3d(0,-2px,72px)}
+  100%{opacity:1;transform:translate3d(var(--f2x,0px),var(--f2y,0px),66px)}
 }
 /* after the entrance settles, JS adds .stage-live: entrance animations
    hand over to the variable-driven transforms and will-change is shed */
@@ -1770,10 +1770,11 @@ svg[viewBox="0 0 24 24"]{stroke-width:2;stroke-linecap:round;stroke-linejoin:rou
 .burger svg,.foot-social svg,.big-ck svg,.mag svg{width:20px;height:20px}
 .ic svg,.svc-ic svg,.av svg{width:24px;height:24px}
 .flow-pause svg{width:14px;height:14px}
-/* ===== enhancement round 2026-12-12 (Alyy picked 1-7) =====
-   1) Giant footer wordmark. 2) Typography polish. 4) Selection +
-   scrollbar. 5) Plans comparison table. 6) Trust strip.
-   7) Numbers band. Plus branded 404. Classical, calm. */
+/* ===== enhancement round 2026-12-12 (kept items) =====
+   Typography polish, selection + scrollbar, plans comparison table,
+   trust strip. (Giant footer wordmark, numbers band and branded 404
+   were added then REMOVED at Alyy's order 2026-12-12 — do not re-add.)
+   Classical, calm. */
 /* --- 4) selection + scrollbar --- */
 ::selection{background:rgba(201,164,76,.40);color:#2A1D14}
 html{scrollbar-width:thin;scrollbar-color:rgba(138,90,11,.55) #FAF6EE}
@@ -1805,21 +1806,6 @@ p{text-wrap:pretty}
   width:5px;height:5px;border-radius:50%;background:var(--accent);
   transform:translateY(-50%)}
 .trust-strip li:first-child::before{content:none}
-/* --- 7) numbers band: only real approved numbers --- */
-.numbers{background:var(--paper);padding:0 0 var(--sp-section)}
-.numbers-grid{display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:1px solid rgba(42,29,20,.12);
-  border-bottom:1px solid rgba(42,29,20,.12);padding:56px 0}
-.number{text-align:center;padding:0 24px}
-.number + .number{border-left:1px solid rgba(42,29,20,.12)}
-.number b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;
-  font-size:clamp(48px,6vw,76px);line-height:1;color:var(--txt-dark);
-  letter-spacing:-.01em}
-.number b i{font-style:normal;color:var(--accent-dark);
-  font-size:.52em;margin-left:2px}
-.number span{display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;
-  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--txt-muted)}
 /* --- 5) plans comparison table --- */
 .compare{background:var(--paper);padding-top:0}
 .compare-card{background:#FFFFFF;border-radius:20px;box-shadow:var(--sh-md);
@@ -1854,35 +1840,12 @@ p{text-wrap:pretty}
   line-height:1.4;display:block}
 .compare-note{margin:22px 4px 0;font-size:13px;font-weight:550;font-style:italic;
   color:var(--txt-muted)}
-/* --- 1) giant footer wordmark --- */
-.foot-wordmark{margin-top:44px;border-top:1px solid rgba(42,29,20,.10);
-  padding-top:34px;overflow:hidden;text-align:center}
-.foot-wordmark span{display:block;font-family:'Archivo Black',sans-serif;
-  font-size:clamp(60px,14.6vw,202px);line-height:.84;letter-spacing:.012em;
-  color:#2A1D14;margin-bottom:-.09em;white-space:nowrap}
-/* --- 3) branded 404 --- */
-.nf{background:var(--paper);padding:168px 0 96px;text-align:center}
-.nf img{width:min(250px,58vw);height:auto;
-  filter:drop-shadow(0 24px 34px rgba(43,29,18,.20))}
-.nf .kicker{justify-content:center;margin:28px 0 14px}
-.nf h1{font-family:'Archivo Black',sans-serif;font-weight:400;
-  font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.02em;
-  color:var(--txt-dark);margin:0 0 18px}
-.nf h1 .gold{color:var(--accent-dark)}
-.nf .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:var(--txt-mid);
-  max-width:54ch;margin:0 auto 34px}
-.nf .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 @media (max-width:820px){
   .trust-strip{padding:20px 16px}
   .trust-strip ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;
     max-width:420px}
   .trust-strip li{font-size:13.5px;text-align:center}
   .trust-strip li::before{content:none}
-  .numbers{padding-bottom:var(--sp-section-m)}
-  .numbers-grid{padding:40px 0}
-  .number{padding:0 10px}
-  .number b{font-size:clamp(34px,10.5vw,48px)}
-  .number span{font-size:9.5px;letter-spacing:.14em;margin-top:10px}
   .compare-card{padding:28px 16px}
   .compare th,.compare td{padding:13px 6px}
   .compare thead th{width:20%;padding-bottom:16px}
@@ -1892,6 +1855,17 @@ p{text-wrap:pretty}
   .compare .cmp-price{font-size:17px}
   .compare .cmp-price span{font-size:10.5px}
   .compare .cmp-txt{font-size:11.5px}
-  .foot-wordmark{margin-top:36px;padding-top:26px}
-  .nf{padding:140px 0 72px}
+}
+/* ===== removal round 2026-12-12 (Alyy) =====
+   Header CTA button removed: logo left, nav centred, burger right —
+   classical and intentional without the brown button. */
+.nav-inner{justify-content:space-between}
+.nav-links{margin-inline:auto}
+@media (max-width:820px){
+  .nav-inner{padding:8px 10px 8px 14px}
+}
+@media (min-width:821px){
+  /* burger container only holds the (mobile) burger now */
+  .nav-cta{display:none}
+  .nav-links{margin-left:auto;margin-right:10px}
 }
