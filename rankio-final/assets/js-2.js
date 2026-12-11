@@ -7,7 +7,7 @@ if(miReduced) return; /* reduced motion: no wind-up, shake or pop delays — nat
 /* P2 anticipation — primary CTA press: a 60–80ms micro wind-up on the
    button itself, then the normal anchor navigation proceeds. The
    action is never delayed beyond that window. */
-var ctas = document.querySelectorAll('a.btn[href="#audit"], a.audit-banner-btn[href="#audit"], a.hero-cta[href="#audit"], a.sticky-cta[href="#audit"]');
+var ctas = document.querySelectorAll('a.btn[href="#audit"], a.audit-banner-btn[href="#audit"], a.hero-cta[href="#audit"]');
 ctas.forEach(function(a){
   a.addEventListener("click", function(e){
     if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -425,18 +425,6 @@ if(spyLinks.length&&"IntersectionObserver" in window){
   var spyObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setSpy(en.target.id);});},{rootMargin:"-38% 0px -55% 0px"});
   ["services","signals","results","process","pricing","faq"].forEach(function(id){var sec=document.getElementById(id);if(sec)spyObs.observe(sec);});
 }
-/* Mobile sticky CTA — appears only after the hero is scrolled past,
-   hides again when the hero, the audit form or the footer is in view,
-   and never shows on the legal page views (CSS hides it there too). */
-var stickyCta=document.getElementById("stickyCta");
-if(stickyCta&&"IntersectionObserver" in window){
-  var heroVis=true,auditVis=false,footVis=false;
-  function syncSticky(){stickyCta.classList.toggle("show",!heroVis&&!auditVis&&!footVis);}
-  function watch(el,setter){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){setter(e.isIntersecting);syncSticky();});},{threshold:0.1}).observe(el);}
-  watch(document.getElementById("top")||document.querySelector(".page-hero")||document.querySelector(".legal-main .legal-wrap > *"),function(v){heroVis=v;});
-  watch(document.getElementById("audit"),function(v){auditVis=v;});
-  watch(document.querySelector("footer"),function(v){footVis=v;});
-}
 
 /* Social links: Instagram is live (@getrankio) and links out for
    real. The remaining profiles are placeholders until they exist —
