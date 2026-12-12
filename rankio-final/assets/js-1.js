@@ -121,8 +121,8 @@ function calc(){
   document.getElementById("calcAds").textContent=fmt(adsRev);
   document.getElementById("calcYear").textContent=fmt(total*12);
   var el=document.getElementById("calcTotal"), from=animTotal.v, start=null;
-  function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/450,1);var cur=from+(total-from)*p;el.textContent=fmt(cur);if(p<1){requestAnimationFrame(tick);}else{animTotal.v=total;}}
-  if(reduced){el.textContent=fmt(total);animTotal.v=total;}else{requestAnimationFrame(tick);}
+  function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/450,1);var cur=from+(total-from)*p;el.textContent=fmt(cur*0.6)+" \u2013 "+fmt(cur);if(p<1){requestAnimationFrame(tick);}else{animTotal.v=total;}}
+  if(reduced){el.textContent=fmt(total*0.6)+" \u2013 "+fmt(total);animTotal.v=total;}else{requestAnimationFrame(tick);}
 }
 if(ids.every(function(i){return els[i];})){ids.forEach(function(i){els[i].addEventListener("input",calc);});calc();}
 
@@ -247,7 +247,9 @@ if(newsForm&&newsOk&&newsEmailEl){
   var pauseBtn=document.getElementById("flowPause"), pauseText=document.getElementById("flowPauseText"), pauseIcon=document.getElementById("flowPauseIcon");
   var ICON_PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>', ICON_PLAY='<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
   function syncPauseBtn(){if(!pauseBtn)return;pauseBtn.setAttribute("aria-pressed",userPaused?"true":"false");pauseBtn.setAttribute("aria-label",userPaused?"Play the animated example":"Pause the animated example");if(pauseText)pauseText.textContent=userPaused?"Play":"Pause";if(pauseIcon)pauseIcon.innerHTML=userPaused?ICON_PLAY:ICON_PAUSE;}
-  if(pauseBtn){pauseBtn.addEventListener("click",function(){userPaused=!userPaused;syncPauseBtn();});syncPauseBtn();}
+  if(pauseBtn){pauseBtn.addEventListener("click",function(){userPaused=!userPaused;syncPauseBtn();if(!userPaused){start();}});syncPauseBtn();}
+  userPaused=true;syncPauseBtn();
+  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;syncPauseBtn();var n=parseInt(s.getAttribute("data-step"),10)||1;showStep(n);if(n>=3){planRows.forEach(function(r){r.classList.add("show");});}if(n>=4){studioItems.forEach(function(li){li.classList.add("done");});if(studioBar)studioBar.style.width="100%";if(studioPct)studioPct.textContent="100%";if(studioTyped)studioTyped.textContent=HEADLINE;}if(n===5){setStaticDone();}}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
   dashEl.addEventListener("mouseenter",function(){hoverPaused=true;});
   dashEl.addEventListener("mouseleave",function(){hoverPaused=false;});
   dashEl.addEventListener("focusin",function(){hoverPaused=true;});
@@ -293,10 +295,10 @@ if(newsForm&&newsOk&&newsEmailEl){
   function stop(){ gen++; clearTimers(); }
   var started=false;
   if("IntersectionObserver" in window){
-    var fio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ if(!started){started=true;start();} } });},{threshold:.15});
+    var fio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ if(!started){started=true;setStaticDone();} } });},{threshold:.15});
     fio.observe(dashEl);
-  } else { started=true; start(); }
-  document.addEventListener("visibilitychange",function(){ if(!started)return; if(document.hidden){stop();} else {start();} });
+  } else { started=true; setStaticDone(); }
+  document.addEventListener("visibilitychange",function(){ if(!started)return; if(document.hidden){stop();} });
 })();
 
 /* === Motion system JS — scroll progress, process line, counters ===
