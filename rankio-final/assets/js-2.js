@@ -57,7 +57,7 @@ if(newsForm2 && newsSubmit2 && newsEmail2){
       return;
     }
     newsSubmit2.classList.add("mi-success");
-    newsSubmit2.textContent = "\u2713 Check your email app";
+    
     setTimeout(function(){ newsSubmit2.classList.remove("mi-success"); }, 1700);
   });
 }

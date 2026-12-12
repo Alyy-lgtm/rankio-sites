@@ -203,9 +203,9 @@ if(newsForm&&newsOk&&newsEmailEl){
     newsOk.classList.remove("err");
     newsOk.classList.add("show");
     newsOk.innerHTML="<strong>Almost done.</strong> Your email app will open with your subscribe request pre-filled — just press send there.";
-    var nOriginal=newsSubmit.textContent;
-    newsSubmit.disabled=true; newsSubmit.textContent="Opening…";
-    setTimeout(function(){newsSubmit.disabled=false;newsSubmit.textContent=nOriginal;},1600);
+    
+    newsSubmit.disabled=true;
+    setTimeout(function(){newsSubmit.disabled=false;},1600);
     var nm=document.createElement("a");
     nm.href="mailto:hello@rankio.agency?subject="+encodeURIComponent("Newsletter subscribe")+"&body="+encodeURIComponent("Please subscribe this email address to the RANKIO newsletter:\n"+em);
     nm.style.display="none";
