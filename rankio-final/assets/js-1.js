@@ -233,13 +233,13 @@ if(newsForm&&newsOk&&newsEmailEl){
     if(!wrap) return;
     if(reduce){wrap.style.transform="none";return;}
     var mobile=window.innerWidth<=640;
-    var rx=(mobile?9:18)*(1-p), ry=(mobile?-4:-9)*(1-p);
+    var rx=(mobile?14:24)*(1-p), ry=(mobile?-7:-12)*(1-p);
     wrap.style.transform="rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg)";
   }
   function tiltOnScroll(){
-    var sec=dashEl.closest("section")||dashEl;
-    var r=sec.getBoundingClientRect();
+    var r=dashEl.getBoundingClientRect();
     var vh=window.innerHeight||1;
+    if(r.bottom<0||r.top>vh){return;}
     var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.85)));
     var e=1-Math.pow(1-p,3);
     applyTilt(e);
@@ -249,6 +249,16 @@ if(newsForm&&newsOk&&newsEmailEl){
     window.addEventListener("scroll",tiltOnScroll,{passive:true});
     window.addEventListener("resize",tiltOnScroll);
     tiltOnScroll();
+    // Replay on every re-entry (Alyy, 2026-12-12): when the section
+    // leaves the viewport, snap back to the full arrival tilt
+    // instantly; when it re-enters, the 1.8s settle sweeps visibly.
+    if("IntersectionObserver" in window){
+      var stageSec=dashEl;
+      new IntersectionObserver(function(es){es.forEach(function(en){
+        if(en.isIntersecting){tiltOnScroll();}
+        else{wrap.style.transition="none";applyTilt(0);void wrap.offsetWidth;wrap.style.transition="";}
+      });},{threshold:0}).observe(stageSec);
+    }
   } else if(wrap){ wrap.style.transform="none"; }
   function setStaticDone(){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===4);s.classList.toggle("is-done",i<4);});
