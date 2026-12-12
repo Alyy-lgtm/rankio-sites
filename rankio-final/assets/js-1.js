@@ -216,55 +216,26 @@ if(newsForm&&newsOk&&newsEmailEl){
 }
 
 
-/* === DASHBOARD C — Tilt on Scroll (2026-12-12, Alyy picked) ===
-   Single card: arrives tilted in 3D, settles perfectly straight as
-   you scroll (eased, reduced-motion safe). Finished static state on
-   load (no auto-play). Steps are clickable; Play replays a light
-   entrance (steps advance 1-5, task checks pop, bar fills to 50%)
-   and settles back to the finished state. */
+/* === DASHBOARD C — static 3D tilt (r15 revert, 2026-12-12) ===
+   Single card, standing in a FIXED 3D tilt (rotateX/rotateY live in
+   CSS on .dash-c-wrap — no JS transform, no scroll-scrub, no settle
+   animation, no re-entry replay, no Play-replay tilt). Finished
+   static state on load (no auto-play). Steps are clickable; Play
+   replays the steps/tasks/bar to the finished state (content only —
+   the card itself never moves). */
 (function(){
   var dashEl=document.getElementById("dash"); if(!dashEl) return;
-  var wrap=document.getElementById("dashCWrap");
   var steps=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-step"));
   var tasks=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-c-task"));
   var barFill=document.getElementById("dashCBarFill");
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function applyTilt(p){
-    if(!wrap) return;
-    if(reduce){wrap.style.transform="none";return;}
-    var mobile=window.innerWidth<=640;
-    var rx=(mobile?14:24)*(1-p), ry=(mobile?-7:-12)*(1-p);
-    wrap.style.transform="rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg)";
-  }
-  function tiltOnScroll(){
-    var r=dashEl.getBoundingClientRect();
-    var vh=window.innerHeight||1;
-    if(r.bottom<0||r.top>vh){return;}
-    var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.85)));
-    var e=1-Math.pow(1-p,3);
-    applyTilt(e);
-  }
-  if(!reduce && wrap){
-    applyTilt(0);
-    window.addEventListener("scroll",tiltOnScroll,{passive:true});
-    window.addEventListener("resize",tiltOnScroll);
-    tiltOnScroll();
-    // Replay on every re-entry (Alyy, 2026-12-12): when the section
-    // leaves the viewport, snap back to the full arrival tilt
-    // instantly; when it re-enters, the 1.8s settle sweeps visibly.
-    if("IntersectionObserver" in window){
-      var stageSec=dashEl;
-      new IntersectionObserver(function(es){es.forEach(function(en){
-        if(en.isIntersecting){tiltOnScroll();}
-        else{wrap.style.transition="none";applyTilt(0);void wrap.offsetWidth;wrap.style.transition="";}
-      });},{threshold:0}).observe(stageSec);
-    }
-  } else if(wrap){ wrap.style.transform="none"; }
   function setStaticDone(){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===4);s.classList.toggle("is-done",i<4);});
     tasks.forEach(function(t){t.classList.add("done");});
     if(barFill)barFill.style.width="50%";
   }
+  // Original dashboard behaviour (kept, r15): reduced-motion users get
+  // the finished static state with Play hidden; everyone else gets the
+  // original step/Play replay. The TILT itself never animates.
   if(reduced){ setStaticDone(); var pb0=document.getElementById("flowPause"); if(pb0)pb0.style.display="none"; return; }
   var gen=0, timers=[];
   var userPaused=true;
