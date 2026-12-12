@@ -43,7 +43,7 @@ window.addEventListener("hashchange",applyRoute);
 applyRoute();
 
 var nav=document.getElementById("nav");
-window.addEventListener("scroll",function(){nav.classList.toggle("scrolled",window.scrollY>30)},{passive:true});
+var heroEl=document.querySelector(".ghero")||document.querySelector(".page-hero");function navScrolled(){if(!heroEl)return true;if(heroEl.classList.contains("page-hero"))return true;return window.scrollY>40;}window.addEventListener("scroll",function(){nav.classList.toggle("scrolled",navScrolled())},{passive:true});nav.classList.toggle("scrolled",navScrolled());
 var burger=document.getElementById("burger"), mm=document.getElementById("mobileMenu");
 var BURGER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 var BURGER_CLOSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -215,23 +215,45 @@ if(newsForm&&newsOk&&newsEmailEl){
   });
 }
 
-/* === DASHBOARD B — Layered Glass (2026-12-12, Alyy approved) ===
-   Three glass panels, always visible, finished static state on load
-   (no auto-play). Steps are clickable and highlight their panel;
-   Play replays a light entrance (bars grow, task checks pop, steps
-   advance 1-5) and settles back to the finished state. */
+
+/* === DASHBOARD C — Tilt on Scroll (2026-12-12, Alyy picked) ===
+   Single card: arrives tilted in 3D, settles perfectly straight as
+   you scroll (eased, reduced-motion safe). Finished static state on
+   load (no auto-play). Steps are clickable; Play replays a light
+   entrance (steps advance 1-5, task checks pop, bar fills to 50%)
+   and settles back to the finished state. */
 (function(){
   var dashEl=document.getElementById("dash"); if(!dashEl) return;
+  var wrap=document.getElementById("dashCWrap");
   var steps=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-step"));
-  var bars=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-bar"));
-  var tasks=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-task"));
-  var panels=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-panel"));
-  var PANEL_FOR={1:"metrics",2:"chart",3:"tasks",4:"tasks",5:"all"};
+  var tasks=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-c-task"));
+  var barFill=document.getElementById("dashCBarFill");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function applyTilt(p){
+    if(!wrap) return;
+    if(reduce){wrap.style.transform="none";return;}
+    var mobile=window.innerWidth<=640;
+    var rx=(mobile?9:18)*(1-p), ry=(mobile?-4:-9)*(1-p);
+    wrap.style.transform="rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg)";
+  }
+  function tiltOnScroll(){
+    var sec=dashEl.closest("section")||dashEl;
+    var r=sec.getBoundingClientRect();
+    var vh=window.innerHeight||1;
+    var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.85)));
+    var e=1-Math.pow(1-p,3);
+    applyTilt(e);
+  }
+  if(!reduce && wrap){
+    applyTilt(0);
+    window.addEventListener("scroll",tiltOnScroll,{passive:true});
+    window.addEventListener("resize",tiltOnScroll);
+    tiltOnScroll();
+  } else if(wrap){ wrap.style.transform="none"; }
   function setStaticDone(){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===4);s.classList.toggle("is-done",i<4);});
-    bars.forEach(function(b){b.style.height=b.getAttribute("data-h")||"0%";});
     tasks.forEach(function(t){t.classList.add("done");});
-    panels.forEach(function(p){p.classList.remove("is-focus");});
+    if(barFill)barFill.style.width="50%";
   }
   if(reduced){ setStaticDone(); var pb0=document.getElementById("flowPause"); if(pb0)pb0.style.display="none"; return; }
   var gen=0, timers=[];
@@ -244,22 +266,19 @@ if(newsForm&&newsOk&&newsEmailEl){
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
   function showStep(n){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===n-1);s.classList.toggle("is-done",i<n-1);});
-    var key=PANEL_FOR[n];
-    panels.forEach(function(p){p.classList.toggle("is-focus",key==="all"?false:p.getAttribute("data-panel")===key);});
   }
   function start(){
     gen++; clearTimers(); userPaused=false; syncPauseBtn();
     steps.forEach(function(s){s.classList.remove("is-active","is-done");});
-    bars.forEach(function(b){b.style.height="0%";});
     tasks.forEach(function(t){t.classList.remove("done");});
-    panels.forEach(function(p){p.classList.remove("is-focus");});
+    if(barFill)barFill.style.width="0%";
     showStep(1);
-    bars.forEach(function(b,idx){ later(500+idx*140,function(){b.style.height=b.getAttribute("data-h")||"0%";}); });
+    tasks.forEach(function(t,idx){ later(900+idx*420,function(){t.classList.add("done");}); });
+    if(barFill)later(900,function(){barFill.style.width="50%";});
     later(1600,function(){showStep(2);});
     later(2400,function(){showStep(3);});
-    tasks.forEach(function(t,idx){ later(2600+idx*420,function(){t.classList.add("done");}); });
-    later(4160,function(){showStep(4);});
-    later(4960,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();});
+    later(3200,function(){showStep(4);});
+    later(4000,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();});
   }
   function stop(){ gen++; clearTimers(); }
   if(pauseBtn){pauseBtn.addEventListener("click",function(){if(userPaused){start();}else{userPaused=true;syncPauseBtn();stop();}});syncPauseBtn();}
@@ -267,6 +286,7 @@ if(newsForm&&newsOk&&newsEmailEl){
   document.addEventListener("visibilitychange",function(){if(document.hidden){stop();}});
   setStaticDone();
 })();
+
 
 /* === Motion system JS — scroll progress, process line, counters ===
    (Cursor glow and card spotlight retired in the consolidation pass:
