@@ -310,7 +310,7 @@ function onScrollMotion(){
   if(procLine){
     var pr=procLine.parentElement.getBoundingClientRect(), vh=window.innerHeight;
     var pp=Math.max(0,Math.min(1,(vh*0.85-pr.top)/(pr.height+vh*0.3)));
-    procLine.style.width=(pp*100)+"%";
+    procLine.parentElement.style.setProperty("--proc-p",pp.toFixed(4));
   }
 }
 window.addEventListener("scroll",onScrollMotion,{passive:true}); onScrollMotion();
