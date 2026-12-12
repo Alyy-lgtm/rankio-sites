@@ -215,90 +215,57 @@ if(newsForm&&newsOk&&newsEmailEl){
   });
 }
 
-/* === 5-STEP FLOW DASHBOARD — auto-playing loop (rankio.studio style) === */
+/* === DASHBOARD B — Layered Glass (2026-12-12, Alyy approved) ===
+   Three glass panels, always visible, finished static state on load
+   (no auto-play). Steps are clickable and highlight their panel;
+   Play replays a light entrance (bars grow, task checks pop, steps
+   advance 1-5) and settles back to the finished state. */
 (function(){
   var dashEl=document.getElementById("dash"); if(!dashEl) return;
   var steps=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-step"));
-  var panels=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-panel"));
-  var fill=document.getElementById("flowFill"), dots=Array.prototype.slice.call(document.querySelectorAll("#flowDots i"));
-  var metaTitle=document.getElementById("flowMetaTitle"), metaRight=document.getElementById("flowMetaRight");
-  var typedEl=document.getElementById("flowTyped"), counterEl=document.getElementById("flowCounter");
-  var measureRows=Array.prototype.slice.call(document.querySelectorAll("#flowMeasureRows .flow-row"));
-  var planRows=Array.prototype.slice.call(document.querySelectorAll("#flowPlanRows .flow-row"));
-  var studioTyped=document.getElementById("studioTyped"), studioBar=document.getElementById("studioBar"), studioPct=document.getElementById("studioPct");
-  var studioItems=Array.prototype.slice.call(document.querySelectorAll("#studioChecks li"));
-  var META={1:["Search & Ads Intelligence","Google · Meta"],2:["Competitor Intelligence","Google · Meta Ads Library"],3:["90-Day Growth Plan","Prioritised for impact"],4:["Studio — Content & Campaigns","In production"],5:["Re-measure — Fresh Check","Google · Meta"]};
-  var QUERY="best seo & meta ads for online stores";
-  var HEADLINE="SEO vs. Paid Ads — What Actually Grows a Store?";
+  var bars=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-bar"));
+  var tasks=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-task"));
+  var panels=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-b-panel"));
+  var PANEL_FOR={1:"metrics",2:"chart",3:"tasks",4:"tasks",5:"all"};
   function setStaticDone(){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===4);s.classList.toggle("is-done",i<4);});
-    panels.forEach(function(p,i){p.classList.toggle("is-show",i===4);});
-    if(fill)fill.style.width="100%";
-    dots.forEach(function(d,i){d.classList.toggle("on",i===4);});
-    if(metaTitle)metaTitle.textContent=META[5][0]; if(metaRight)metaRight.textContent=META[5][1];
-    if(typedEl)typedEl.textContent=QUERY; if(counterEl)counterEl.textContent="5";
-    measureRows.forEach(function(r){r.classList.add("show");}); planRows.forEach(function(r){r.classList.add("show");});
-    studioItems.forEach(function(li){li.classList.add("done");}); if(studioTyped)studioTyped.textContent=HEADLINE; if(studioBar)studioBar.style.width="100%"; if(studioPct)studioPct.textContent="100%";
+    bars.forEach(function(b){b.style.height=b.getAttribute("data-h")||"0%";});
+    tasks.forEach(function(t){t.classList.add("done");});
+    panels.forEach(function(p){p.classList.remove("is-focus");});
   }
   if(reduced){ setStaticDone(); var pb0=document.getElementById("flowPause"); if(pb0)pb0.style.display="none"; return; }
   var gen=0, timers=[];
-  var userPaused=false, hoverPaused=false;
-  function isPaused(){return userPaused||hoverPaused;}
+  var userPaused=true;
   var pauseBtn=document.getElementById("flowPause"), pauseText=document.getElementById("flowPauseText"), pauseIcon=document.getElementById("flowPauseIcon");
   var ICON_PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>', ICON_PLAY='<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
   function syncPauseBtn(){if(!pauseBtn)return;pauseBtn.setAttribute("aria-pressed",userPaused?"true":"false");pauseBtn.setAttribute("aria-label",userPaused?"Play the animated example":"Pause the animated example");if(pauseText)pauseText.textContent=userPaused?"Play":"Pause";if(pauseIcon)pauseIcon.innerHTML=userPaused?ICON_PLAY:ICON_PAUSE;}
-  if(pauseBtn){pauseBtn.addEventListener("click",function(){userPaused=!userPaused;syncPauseBtn();if(!userPaused){start();}});syncPauseBtn();}
-  userPaused=true;syncPauseBtn();
-  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;syncPauseBtn();var n=parseInt(s.getAttribute("data-step"),10)||1;showStep(n);if(n>=3){planRows.forEach(function(r){r.classList.add("show");});}if(n>=4){studioItems.forEach(function(li){li.classList.add("done");});if(studioBar)studioBar.style.width="100%";if(studioPct)studioPct.textContent="100%";if(studioTyped)studioTyped.textContent=HEADLINE;}if(n===5){setStaticDone();}}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
-  dashEl.addEventListener("mouseenter",function(){hoverPaused=true;});
-  dashEl.addEventListener("mouseleave",function(){hoverPaused=false;});
-  dashEl.addEventListener("focusin",function(){hoverPaused=true;});
-  dashEl.addEventListener("focusout",function(){hoverPaused=false;});
+  function isPaused(){return userPaused;}
   function later(ms,fn){var g=gen;function attempt(){if(g!==gen)return;if(isPaused()){var pid=setTimeout(attempt,240);timers.push(pid);return;}fn();}var id=setTimeout(attempt,ms);timers.push(id);}
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
   function showStep(n){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===n-1);s.classList.toggle("is-done",i<n-1);});
-    panels.forEach(function(p,i){p.classList.toggle("is-show",i===n-1);});
-    if(fill)fill.style.width=(n/5*100)+"%";
-    dots.forEach(function(d,i){d.classList.toggle("on",i===n-1);});
-    if(metaTitle)metaTitle.textContent=META[n][0]; if(metaRight)metaRight.textContent=META[n][1];
+    var key=PANEL_FOR[n];
+    panels.forEach(function(p){p.classList.toggle("is-focus",key==="all"?false:p.getAttribute("data-panel")===key);});
   }
-  function typeInto(el,text,speed,done){
-    if(!el){done&&done();return;} el.textContent=""; var i=0; var g=gen;
-    (function tick(){ if(g!==gen)return; if(isPaused()){timers.push(setTimeout(tick,240));return;} if(i<=text.length){el.textContent=text.slice(0,i); i++; timers.push(setTimeout(tick,speed));} else if(done){done();} })();
-  }
-  function step1(){
-    /* W5E: the first frame is always filled. The search query, the 5/5
-       counter and every measure row stay on screen for the whole step —
-       the loop never passes through a blank or empty frame. */
+  function start(){
+    gen++; clearTimers(); userPaused=false; syncPauseBtn();
+    steps.forEach(function(s){s.classList.remove("is-active","is-done");});
+    bars.forEach(function(b){b.style.height="0%";});
+    tasks.forEach(function(t){t.classList.remove("done");});
+    panels.forEach(function(p){p.classList.remove("is-focus");});
     showStep(1);
-    if(typedEl)typedEl.textContent=QUERY;
-    measureRows.forEach(function(r){r.classList.add("show");});
-    if(counterEl)counterEl.textContent="5";
-    later(3000,step2);
+    bars.forEach(function(b,idx){ later(500+idx*140,function(){b.style.height=b.getAttribute("data-h")||"0%";}); });
+    later(1600,function(){showStep(2);});
+    later(2400,function(){showStep(3);});
+    tasks.forEach(function(t,idx){ later(2600+idx*420,function(){t.classList.add("done");}); });
+    later(4160,function(){showStep(4);});
+    later(4960,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();});
   }
-  function step2(){ showStep(2); later(3100,step3); }
-  function step3(){
-    showStep(3); planRows.forEach(function(r){r.classList.remove("show");});
-    planRows.forEach(function(r,idx){ later(240*(idx+1),function(){r.classList.add("show");}); });
-    later(240*5+1000,step4);
-  }
-  function step4(){
-    showStep(4); studioItems.forEach(function(li){li.classList.remove("done");}); if(studioBar)studioBar.style.width="0%"; if(studioPct)studioPct.textContent="0%";
-    typeInto(studioTyped,HEADLINE,34,function(){
-      studioItems.forEach(function(li,idx){ later(420*(idx+1),function(){ li.classList.add("done"); var pct=Math.round((idx+1)/studioItems.length*100); if(studioBar)studioBar.style.width=pct+"%"; if(studioPct)studioPct.textContent=pct+"%"; }); });
-      later(420*studioItems.length+1100,step5);
-    });
-  }
-  function step5(){ showStep(5); later(3400,function(){ start(); }); }
-  function start(){ gen++; clearTimers(); step1(); }
   function stop(){ gen++; clearTimers(); }
-  var started=false;
-  if("IntersectionObserver" in window){
-    var fio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ if(!started){started=true;setStaticDone();} } });},{threshold:.15});
-    fio.observe(dashEl);
-  } else { started=true; setStaticDone(); }
-  document.addEventListener("visibilitychange",function(){ if(!started)return; if(document.hidden){stop();} });
+  if(pauseBtn){pauseBtn.addEventListener("click",function(){if(userPaused){start();}else{userPaused=true;syncPauseBtn();stop();}});syncPauseBtn();}
+  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;syncPauseBtn();stop();setStaticDone();showStep(parseInt(s.getAttribute("data-step"),10)||1);}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+  document.addEventListener("visibilitychange",function(){if(document.hidden){stop();}});
+  setStaticDone();
 })();
 
 /* === Motion system JS — scroll progress, process line, counters ===
