@@ -40,7 +40,7 @@ if(auditForm && auditSubmit){
       return;
     }
     auditSubmit.classList.add("mi-success");
-    auditSubmit.innerHTML = "&#10003; Request ready";
+    
     setTimeout(function(){ auditSubmit.classList.remove("mi-success"); }, 1700);
   });
 }
@@ -85,7 +85,7 @@ if(calcTotal){
 }
 
 /* P10 — chip and plan-card selections pop visibly on press. */
-document.querySelectorAll(".chip, .plan").forEach(function(el){
+document.querySelectorAll(".chip[data-pop], .plan[data-pop]").forEach(function(el){
   el.addEventListener("click", function(){
     el.classList.remove("mi-pop");
     void el.offsetWidth;

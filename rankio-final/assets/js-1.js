@@ -3,44 +3,6 @@
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Legal pages router — #/privacy and #/terms are their own pages: the
-   whole home view is replaced (never scrolled to), with their own back
-   link, their own title, and browser Back returning home. */
-var homeTitle=document.title;
-var pageViews={privacy:document.getElementById("page-privacy"),terms:document.getElementById("page-terms")};
-pageViews.cookies=pageViews.privacy;
-var prevRoute="", lastFocus=null;
-function currentRoute(){
-  var h=window.location.hash;
-  if(h==="#/privacy")return "privacy";
-  if(h==="#/cookies")return "cookies";
-  if(h==="#/terms")return "terms";
-  return "";
-}
-function applyRoute(){
-  var r=currentRoute();
-  if(r===prevRoute)return;
-  var wasPage=!!prevRoute;
-  prevRoute=r;
-  pageViews.privacy.hidden=!(r==="privacy"||r==="cookies");
-  pageViews.terms.hidden=(r!=="terms");
-  document.body.classList.toggle("viewing-page",!!r);
-  var root=document.documentElement, sb=root.style.scrollBehavior;
-  root.style.scrollBehavior="auto"; window.scrollTo(0,0); root.style.scrollBehavior=sb;
-  if(r){
-    if(document.activeElement&&document.activeElement!==document.body)lastFocus=document.activeElement;
-    document.title=(r==="terms"?"Terms of Service":"Privacy Policy")+" — RANKIO";
-    var back=pageViews[r].querySelector(".legal-back");
-    if(back)back.focus({preventScroll:true});
-    if(r==="cookies"){var ck=document.getElementById("privacy-cookies");if(ck){ck.focus({preventScroll:true});ck.scrollIntoView({block:"start"});}}
-  }else{
-    document.title=homeTitle;
-    if(wasPage&&lastFocus&&document.contains(lastFocus)){lastFocus.focus({preventScroll:true});}
-    lastFocus=null;
-  }
-}
-window.addEventListener("hashchange",applyRoute);
-applyRoute();
 
 var nav=document.getElementById("nav");
 var heroEl=document.querySelector(".ghero")||document.querySelector(".page-hero");function navScrolled(){if(!heroEl)return true;if(heroEl.classList.contains("page-hero"))return true;return window.scrollY>40;}window.addEventListener("scroll",function(){nav.classList.toggle("scrolled",navScrolled())},{passive:true});nav.classList.toggle("scrolled",navScrolled());
@@ -220,8 +182,8 @@ if(newsForm&&newsOk&&newsEmailEl){
    Single card, standing in a FIXED 3D tilt (rotateX/rotateY live in
    CSS on .dash-c-wrap — no JS transform, no scroll-scrub, no settle
    animation, no re-entry replay, no Play-replay tilt). Finished
-   static state on load (no auto-play). Steps are clickable; Play
-   replays the steps/tasks/bar to the finished state (content only —
+   static state on load; Play replays the steps/tasks/bar to the
+   finished state, then the example LOOPS (r16) — content only,
    the card itself never moves). */
 (function(){
   var dashEl=document.getElementById("dash"); if(!dashEl) return;
@@ -248,6 +210,14 @@ if(newsForm&&newsOk&&newsEmailEl){
   function showStep(n){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===n-1);s.classList.toggle("is-done",i<n-1);});
   }
+  function scheduleLoop(){
+    // r16: the example LOOPS — after the finished state holds briefly
+    // it starts again from step 1. Any user action (Play, pause, step
+    // click, tab hidden) cancels the pending restart via gen++.
+    var g=gen;
+    var id=setTimeout(function(){ if(g===gen && userPaused && !document.hidden){ start(); } }, 5200);
+    timers.push(id);
+  }
   function start(){
     gen++; clearTimers(); userPaused=false; syncPauseBtn();
     steps.forEach(function(s){s.classList.remove("is-active","is-done");});
@@ -259,7 +229,7 @@ if(newsForm&&newsOk&&newsEmailEl){
     later(1600,function(){showStep(2);});
     later(2400,function(){showStep(3);});
     later(3200,function(){showStep(4);});
-    later(4000,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();});
+    later(4000,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();scheduleLoop();});
   }
   function stop(){ gen++; clearTimers(); }
   if(pauseBtn){pauseBtn.addEventListener("click",function(){if(userPaused){start();}else{userPaused=true;syncPauseBtn();stop();}});syncPauseBtn();}
