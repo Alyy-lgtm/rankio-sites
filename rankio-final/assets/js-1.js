@@ -184,7 +184,12 @@ if(newsForm&&newsOk&&newsEmailEl){
    animation, no re-entry replay, no Play-replay tilt). Finished
    static state on load; Play replays the steps/tasks/bar to the
    finished state, then the example LOOPS (r16) — content only,
-   the card itself never moves). */
+   the card itself never moves).
+   r18 (2026-12-14): the loop NEVER started on its own — start() was
+   only called from the Play button, so the card sat finished forever
+   unless the visitor pressed Play. Now it auto-starts when the
+   dashboard scrolls into view, and a hidden tab re-arms the loop
+   instead of killing it. */
 (function(){
   var dashEl=document.getElementById("dash"); if(!dashEl) return;
   var steps=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-step"));
@@ -201,6 +206,7 @@ if(newsForm&&newsOk&&newsEmailEl){
   if(reduced){ setStaticDone(); var pb0=document.getElementById("flowPause"); if(pb0)pb0.style.display="none"; return; }
   var gen=0, timers=[];
   var userPaused=true;
+  var atEnd=false, autoStarted=false;
   var pauseBtn=document.getElementById("flowPause"), pauseText=document.getElementById("flowPauseText"), pauseIcon=document.getElementById("flowPauseIcon");
   var ICON_PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>', ICON_PLAY='<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
   function syncPauseBtn(){if(!pauseBtn)return;pauseBtn.setAttribute("aria-pressed",userPaused?"true":"false");pauseBtn.setAttribute("aria-label",userPaused?"Play the animated example":"Pause the animated example");if(pauseText)pauseText.textContent=userPaused?"Play":"Pause";if(pauseIcon)pauseIcon.innerHTML=userPaused?ICON_PLAY:ICON_PAUSE;}
@@ -213,13 +219,19 @@ if(newsForm&&newsOk&&newsEmailEl){
   function scheduleLoop(){
     // r16: the example LOOPS — after the finished state holds briefly
     // it starts again from step 1. Any user action (Play, pause, step
-    // click, tab hidden) cancels the pending restart via gen++.
+    // click) cancels the pending restart via gen++.
+    // r18: a hidden tab must NOT swallow the restart — if the tab is
+    // hidden when the timer fires, re-arm instead of dropping it.
     var g=gen;
-    var id=setTimeout(function(){ if(g===gen && userPaused && !document.hidden){ start(); } }, 5200);
+    var id=setTimeout(function(){
+      if(g!==gen)return;
+      if(document.hidden){ scheduleLoop(); return; }
+      if(atEnd && userPaused){ start(); }
+    }, 5200);
     timers.push(id);
   }
   function start(){
-    gen++; clearTimers(); userPaused=false; syncPauseBtn();
+    gen++; clearTimers(); userPaused=false; atEnd=false; autoStarted=true; syncPauseBtn();
     steps.forEach(function(s){s.classList.remove("is-active","is-done");});
     tasks.forEach(function(t){t.classList.remove("done");});
     if(barFill)barFill.style.width="0%";
@@ -229,12 +241,34 @@ if(newsForm&&newsOk&&newsEmailEl){
     later(1600,function(){showStep(2);});
     later(2400,function(){showStep(3);});
     later(3200,function(){showStep(4);});
-    later(4000,function(){showStep(5);setStaticDone();userPaused=true;syncPauseBtn();scheduleLoop();});
+    later(4000,function(){showStep(5);setStaticDone();atEnd=true;userPaused=true;syncPauseBtn();scheduleLoop();});
   }
   function stop(){ gen++; clearTimers(); }
   if(pauseBtn){pauseBtn.addEventListener("click",function(){if(userPaused){start();}else{userPaused=true;syncPauseBtn();stop();}});syncPauseBtn();}
-  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;syncPauseBtn();stop();setStaticDone();showStep(parseInt(s.getAttribute("data-step"),10)||1);}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
-  document.addEventListener("visibilitychange",function(){if(document.hidden){stop();}});
+  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;atEnd=false;autoStarted=true;syncPauseBtn();stop();setStaticDone();showStep(parseInt(s.getAttribute("data-step"),10)||1);}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){ stop(); return; }
+    // r18: coming back to the tab RESUMES instead of freezing — a run
+    // that was playing restarts from step 1; a finished example
+    // re-arms its loop restart. A user-paused example stays paused.
+    if(atEnd && userPaused){ scheduleLoop(); }
+    else if(!userPaused){ start(); }
+  });
+  // r18 AUTO-START: before this, nothing ever called start() on load,
+  // so the card sat on the finished state forever unless the visitor
+  // pressed Play. Now it starts the first time the dashboard scrolls
+  // into view (reduced-motion users keep the static state — they
+  // returned early above). Once started it loops on its own.
+  if("IntersectionObserver" in window){
+    var dashIO=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        dashIO.disconnect();
+        if(!autoStarted && userPaused){ autoStarted=true; start(); }
+      });
+    },{threshold:.25});
+    dashIO.observe(dashEl);
+  } else if(userPaused){ autoStarted=true; start(); }
   setStaticDone();
 })();
 
