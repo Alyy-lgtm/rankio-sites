@@ -1,0 +1,30 @@
+/* RANKIO fix round e8 — footer ONLY, staging only.
+   The e7 footer transplanted back on top of e6: stacked newsletter +
+   full-width button on mobile (<=979px), 2-col link grid on mobile,
+   gold column headings, 5 socials incl. YouTube, bigger halftone
+   observatory strip. Extracted verbatim from fix-e7.css section 1 —
+   NO dashboard/promise rules (those stay removed). Loads AFTER
+   fix-e6.css so these rules win. Original Honey Gold theme only;
+   hero and everything above the footer untouched. */
+
+/* ================= 1. FOOTER ================= */
+/* Gold column headings, like the reference. */
+footer .lf-col h4{color:#E8B84B}
+footer .lf-social{gap:6px}
+/* Bigger, more prominent halftone strip (new 1200x280 artwork). */
+footer .lf-dots{margin-top:48px}
+@media (max-width: 820px){
+  footer .lf-dots{margin-top:36px}
+}
+
+/* Mobile (<=979px): stacked newsletter, full-width field + button below,
+   2-col link grid (Pages | Services / Support | Legal). */
+@media (max-width: 979px){
+  footer .lf-news{grid-template-columns:1fr;gap:24px}
+  footer .lf-news-controls{flex-direction:column;gap:12px}
+  footer .lf-news-controls input{width:100%}
+  footer .lf-news-btn{width:100%;min-height:56px}
+  footer .lf-cols{grid-template-columns:repeat(2,1fr);gap:28px 24px;margin-top:32px}
+  footer .lf-col h4{margin-bottom:6px}
+  footer .lf-col a{min-height:40px}
+}
