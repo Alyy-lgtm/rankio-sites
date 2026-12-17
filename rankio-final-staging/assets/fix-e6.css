@@ -1,0 +1,118 @@
+/* RANKIO fix round e6 — staging only.
+   1. Mobile pill: MUCH slimmer and calmer (Alyy: the 76px mobile pill was
+      huge / creepy AI slop). ~54px, small logo, no tagline, small CTA,
+      softer shadow. Desktop pill unchanged (76 -> 48px shrink, desktop only).
+      Vars are !important so they win over the inline vars js-header.js sets.
+   2. Heading clearance: sections get extra top padding + scroll-margin so
+      no heading/eyebrow ever rests hidden under the floating pill.
+   3. Cards: promise columns become proper classical cards; consistent
+      warm borders + single-edge beautiful shadows on all card families.
+   4. Footer: dark espresso footer like the reference — newsletter card,
+      ivory columns, no YouTube, dotted halftone observatory strip at bottom.
+   Loads AFTER site.css / header-pill.css / reveal.css so these rules win.
+   Original Honey Gold theme only; hero untouched; site.css untouched. */
+
+/* ---------- 1. MOBILE SLIM PILL (<= 979px: the mobile view) ---------- */
+@media (max-width: 979px){
+  :root{
+    --pill-h: 54px !important;
+    --pill-logo: 24px !important;
+    --pill-name: 17px !important;
+    --pill-tag: 0px !important;
+    --pill-tagop: 0 !important;
+    --pill-cta-py: 8px !important;
+    --pill-cta-px: 13px !important;
+    --pill-cta-fs: 12.5px !important;
+    --pill-pad-x: 12px !important;
+    --pill-top: 8px !important;
+  }
+  .rm-header{padding:8px 10px 0 !important}
+  .rm-header .nav-inner{
+    gap:10px;
+    box-shadow:0 8px 18px rgba(85,67,47,.14), inset 0 1px 0 rgba(255,255,255,.60);
+  }
+  .rm-header .logo{gap:7px}
+  .rm-header .logo-tag{display:none !important}
+  .rm-header .burger{width:40px;height:40px;min-height:40px;font-size:15px}
+  .rm-header .nav-cta{gap:8px}
+  .rm-header .nav-cta .nav-audit{box-shadow:0 4px 12px rgba(196,138,6,.30)}
+  .mobile-menu{top:calc(var(--pill-top) + var(--pill-h) + 8px) !important}
+}
+
+/* ---------- 2. HEADING CLEARANCE (pill never covers a heading) ---------- */
+html{scroll-padding-top:140px}
+section{scroll-margin-top:130px}
+.sec-head{scroll-margin-top:130px}
+.dash-sec,.promise,#services,#results,#why,.audit-banner-zone{
+  padding-top:calc(var(--sp-section) + 32px);
+}
+@media (max-width: 979px){
+  html{scroll-padding-top:104px}
+  section{scroll-margin-top:96px}
+  .sec-head{scroll-margin-top:96px}
+  .dash-sec,.promise,#services,#results,#why,.audit-banner-zone{
+    padding-top:calc(var(--sp-section) + 56px);
+  }
+}
+
+/* ---------- 3. CARDS — new, professionally eye-catching, classical ---------- */
+/* Promise columns were flat divided rows; now proper classical cards. */
+.promise-grid{gap:20px}
+.promise-col{
+  background:#fff;
+  border:1px solid var(--line-soft);
+  border-radius:20px;
+  padding:28px 26px;
+  box-shadow:var(--sh-md);
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.promise-grid .promise-col:first-child{padding:28px 26px;border:1px solid var(--line-soft)}
+.promise-col:hover{transform:translateY(-3px);box-shadow:var(--sh-md-hover)}
+@media (max-width: 820px){
+  .promise-grid{gap:16px}
+  .promise-col{padding:24px 22px}
+  .promise-grid .promise-col:first-child{padding:24px 22px}
+}
+/* Consistent classical treatment across the card families: warm hairline
+   border, 20px radius, single-edge beautiful shadow (no top accent bars). */
+.svc{border:1px solid rgba(201,164,76,.28);border-radius:20px}
+.why-card,.expect,.member,.res,.control-card,.plan{border-radius:20px}
+.why-card,.expect,.member,.res,.control-card{
+  border:1px solid var(--line-soft);
+}
+
+/* ---------- 4. FOOTER — dark espresso, reference layout ---------- */
+footer{
+  background:#171310;
+  color:#F7EFDA;
+  padding:56px 0 0;
+}
+footer .lf-card{
+  background:transparent;
+  border:none;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+footer .lf-news{
+  background:#251A12;
+  border:1px solid rgba(255,255,255,.14);
+}
+footer .lf-brand-name{color:#FAF6EE}
+footer .lf-brand-line{color:rgba(247,239,218,.72)}
+footer .lf-col h4{color:#FAF6EE}
+footer .lf-col a{color:rgba(247,239,218,.72)}
+footer .lf-col a:hover{color:#FFC440}
+footer .lf-social a{color:#FAF6EE}
+footer .lf-social a:hover{color:#FFC440;background:rgba(201,164,76,.18)}
+footer .lf-meta{border-top:1px solid rgba(255,255,255,.12)}
+footer .lf-copy,footer .lf-contact{color:rgba(247,239,218,.65)}
+footer .lf-word-sm{color:rgba(247,239,218,.50)}
+footer .lf-contact a{color:#FFC440}
+/* Animated dithered halftone observatory strip at the very bottom. */
+footer .lf-dots{display:block;margin:40px 0 0;line-height:0}
+footer .lf-dots svg{width:100%;height:auto;display:block}
+@media (max-width: 820px){
+  footer{padding-top:44px}
+  footer .lf-dots{margin-top:30px}
+}

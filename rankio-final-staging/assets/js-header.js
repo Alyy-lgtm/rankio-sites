@@ -1,18 +1,17 @@
-/* RANKIO floating pill header driver — e5.
+/* RANKIO floating pill header driver — e6.
    DIRECT scroll mapping (NOT a lerp, NOT a class snap): the pill size is a
    pure function of the current scrollY, applied synchronously inside the
    scroll handler, so at any scroll position the pill is exactly the size
    for that position — in lockstep with the finger/scroll, zero lag.
-   Pill height 76px at scroll top -> 48px fully shrunk over 160px of scroll,
-   logo 32px -> 22px, name 21px -> 16px, tag fades. The cubic-bezier
-   (.16,1,.3,1) curve shapes the mapping itself (a static function of
-   scrollY), it never delays anything.
-   DESKTOP ONLY: the shrink runs only when the viewport is >= 980px wide
-   (the desktop view Alyy sees with Chrome "Desktop site"). Below 980px
-   (mobile view) the pill stays fixed at its full 76px size at every scroll
-   position — no shrink, no grow. Only sets CSS vars on :root + one
-   .is-compact toggle for the CTA text swap; site.css and js-1..7.js are
-   untouched. */
+   DESKTOP (>= 980px): pill height 76px at scroll top -> 48px fully shrunk
+   over 160px of scroll, logo 32px -> 22px, name 21px -> 16px, tag fades.
+   The cubic-bezier (.16,1,.3,1) curve shapes the mapping itself (a static
+   function of scrollY), it never delays anything.
+   MOBILE (< 980px): NO shrink, NO grow — and the pill is SLIM, not the
+   old 76px bubble Alyy called creepy: fixed 54px tall, 24px logo, no
+   tagline, small CTA. fix-e6.css enforces the same values with
+   !important as a backup. Only sets CSS vars on :root + one .is-compact
+   toggle for the CTA text swap; site.css and js-1..7.js are untouched. */
 (function () {
   var header = document.getElementById('nav');
   if (!header) return;
@@ -66,12 +65,27 @@
     header.classList.toggle('is-compact', p >= 0.65);
   }
 
+  /* Mobile slim pill (e6): fixed 54px, 24px logo, no tagline, small CTA —
+     no shrink, no grow. Desktop keeps the direct scroll mapping. */
+  function applyMobile() {
+    root.style.setProperty('--pill-h', '54px');
+    root.style.setProperty('--pill-logo', '24px');
+    root.style.setProperty('--pill-name', '17px');
+    root.style.setProperty('--pill-tag', '0px');
+    root.style.setProperty('--pill-tagop', '0');
+    root.style.setProperty('--pill-cta-py', '8px');
+    root.style.setProperty('--pill-cta-px', '13px');
+    root.style.setProperty('--pill-cta-fs', '12.5px');
+    root.style.setProperty('--pill-pad-x', '12px');
+    header.classList.remove('is-compact');
+  }
+
   /* Applied synchronously on every scroll event: no rAF queue, no lerp
      toward a target — the pill is exactly where scrollY says it is. */
   function update() {
     var desktop = desktopMQ ? desktopMQ.matches : true;
-    var p = 0;
-    if (desktop) p = Math.min(1, Math.max(0, (window.scrollY || 0) / RANGE));
+    if (!desktop) { applyMobile(); return; }
+    var p = Math.min(1, Math.max(0, (window.scrollY || 0) / RANGE));
     apply(p);
   }
 
