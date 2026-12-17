@@ -1,15 +1,24 @@
-/* RANKIO floating pill header driver — e4.
-   rAF scroll interpolation (NOT a class snap): pill height 76px at scroll top
-   -> 48px fully scrolled, logo 32px -> 22px, name 21px -> 16px, tag fades,
-   CTA pill shrinks with it. Progress eases through cubic-bezier(.16,1,.3,1)
-   and lerps toward its target every frame, so it grows back smoothly on
-   scroll-up. Only sets CSS vars on :root + one .is-compact toggle for the
-   CTA text swap; site.css and js-1..7.js are untouched. */
+/* RANKIO floating pill header driver — e5.
+   DIRECT scroll mapping (NOT a lerp, NOT a class snap): the pill size is a
+   pure function of the current scrollY, applied synchronously inside the
+   scroll handler, so at any scroll position the pill is exactly the size
+   for that position — in lockstep with the finger/scroll, zero lag.
+   Pill height 76px at scroll top -> 48px fully shrunk over 160px of scroll,
+   logo 32px -> 22px, name 21px -> 16px, tag fades. The cubic-bezier
+   (.16,1,.3,1) curve shapes the mapping itself (a static function of
+   scrollY), it never delays anything.
+   DESKTOP ONLY: the shrink runs only when the viewport is >= 980px wide
+   (the desktop view Alyy sees with Chrome "Desktop site"). Below 980px
+   (mobile view) the pill stays fixed at its full 76px size at every scroll
+   position — no shrink, no grow. Only sets CSS vars on :root + one
+   .is-compact toggle for the CTA text swap; site.css and js-1..7.js are
+   untouched. */
 (function () {
   var header = document.getElementById('nav');
   if (!header) return;
   var root = document.documentElement;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Desktop gate: shrink active only at >= 980px (slash-nav desktop view). */
+  var desktopMQ = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null;
 
   /* --- cubic-bezier(.16,1,.3,1) solver (standard Newton-Raphson + bisection) --- */
   var BX = 0.16, BY = 1, CX = 0.3, CY = 1;
@@ -38,15 +47,13 @@
     return sampleY(t);
   }
 
-  var RANGE = 240; /* px of scroll to reach the fully-shrunk pill */
-  var cur = -1;    /* smoothed progress 0..1; -1 = uninitialised */
-  var raf = 0;
+  var RANGE = 160; /* px of scroll to reach the fully-shrunk pill */
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function px(v) { return v.toFixed(2) + 'px'; }
 
   function apply(p) {
-    var e = bezier(p); /* eased progress */
+    var e = bezier(p); /* eased progress — static function of scrollY, no lag */
     root.style.setProperty('--pill-h', px(lerp(76, 48, e)));
     root.style.setProperty('--pill-logo', px(lerp(32, 22, e)));
     root.style.setProperty('--pill-name', px(lerp(21, 16, e)));
@@ -59,25 +66,18 @@
     header.classList.toggle('is-compact', p >= 0.65);
   }
 
-  function frame() {
-    raf = 0;
-    var target = Math.min(1, Math.max(0, (window.scrollY || 0) / RANGE));
-    if (cur < 0) cur = target;
-    if (reduced) {
-      cur = target;
-    } else {
-      cur += (target - cur) * 0.14; /* eased lerp toward target */
-      if (Math.abs(target - cur) < 0.0005) cur = target;
-    }
-    apply(cur);
-    if (cur !== target) raf = requestAnimationFrame(frame);
+  /* Applied synchronously on every scroll event: no rAF queue, no lerp
+     toward a target — the pill is exactly where scrollY says it is. */
+  function update() {
+    var desktop = desktopMQ ? desktopMQ.matches : true;
+    var p = 0;
+    if (desktop) p = Math.min(1, Math.max(0, (window.scrollY || 0) / RANGE));
+    apply(p);
   }
 
-  function kick() {
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-
-  window.addEventListener('scroll', kick, { passive: true });
-  window.addEventListener('resize', kick, { passive: true });
-  kick(); /* set initial state immediately */
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  if (desktopMQ && desktopMQ.addEventListener) desktopMQ.addEventListener('change', update);
+  else if (desktopMQ && desktopMQ.addListener) desktopMQ.addListener(update);
+  update(); /* set initial state immediately */
 })();

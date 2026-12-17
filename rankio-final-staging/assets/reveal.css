@@ -1,0 +1,22 @@
+/* RANKIO continuous scroll reveals — e5.
+   Retunes the site's existing .rv system (site.css) to the Omnirush motion
+   tokens: 450ms, cubic-bezier(.16,1,.3,1), ~23ms stagger. The old timing
+   (.75s + a 600px-early trigger + a 1600ms reveal-all in js-1.js) made the
+   whole page animate before the visitor ever scrolled to it; the trigger fix
+   lives in js-1.js, this file only owns timing. Loaded AFTER site.css (and
+   after header-pill.css) so these rules win at equal specificity.
+   Reduced-motion and print rules in site.css keep working: these overrides
+   apply only under no-preference. */
+@media (prefers-reduced-motion: no-preference){
+  .rv{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+  .rv-d1{transition-delay:.023s}
+  .rv-d2{transition-delay:.046s}
+  .rv-d3{transition-delay:.069s}
+  .rv-d4{transition-delay:.092s}
+  .rv-d5{transition-delay:.115s}
+  .rv-d6{transition-delay:.138s}
+  .hero .rv{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+  .hero .rv-d1{transition-delay:.023s}
+  .hero .rv-d2{transition-delay:.046s}
+  .hero .rv-d3{transition-delay:.069s}
+}
