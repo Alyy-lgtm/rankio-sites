@@ -1,0 +1,28 @@
+/* RANKIO pill-header footer fade — e9.
+   Alyy's phone screenshot (2026-12-17 19:33) showed the floating pill
+   COVERING the footer "Pages"/"Services" headings and the first links
+   (Home / SEO Services) — the footer design itself was exactly right.
+   So the pill now fades out completely whenever ANY part of <footer> is
+   in the viewport, and fades back in when the user scrolls back up out
+   of the footer. Footer design untouched; pill look/size/position
+   untouched; only visibility changes, driven by js-pill-footer.js.
+   Only opacity/transform/visibility are animated here — the per-frame
+   height interpolation in js-header.js (CSS vars on :root) is untouched,
+   and .nav-inner keeps transition:none as header-pill.css requires.
+   The visibility delay lives ONLY on the hidden state so the fade-in
+   starts instantly when the class is removed. */
+.rm-header{
+  transition:opacity .3s ease,transform .3s ease,visibility 0s;
+  will-change:opacity,transform;
+}
+.rm-header.pill-hidden{
+  opacity:0;
+  transform:translateY(-14px);
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;
+}
+.rm-header.pill-hidden .nav-inner{pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .rm-header{transition:none}
+}
