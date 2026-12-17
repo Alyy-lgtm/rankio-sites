@@ -1,4 +1,4 @@
-/* RANKIO floating pill header driver — e6.
+/* RANKIO floating pill header driver — e10.
    DIRECT scroll mapping (NOT a lerp, NOT a class snap): the pill size is a
    pure function of the current scrollY, applied synchronously inside the
    scroll handler, so at any scroll position the pill is exactly the size
@@ -7,11 +7,13 @@
    over 160px of scroll, logo 32px -> 22px, name 21px -> 16px, tag fades.
    The cubic-bezier (.16,1,.3,1) curve shapes the mapping itself (a static
    function of scrollY), it never delays anything.
-   MOBILE (< 980px): NO shrink, NO grow — and the pill is SLIM, not the
-   old 76px bubble Alyy called creepy: fixed 54px tall, 24px logo, no
-   tagline, small CTA. fix-e6.css enforces the same values with
-   !important as a backup. Only sets CSS vars on :root + one .is-compact
-   toggle for the CTA text swap; site.css and js-1..7.js are untouched. */
+   MOBILE (< 980px): NO shrink, NO grow — and the pill is the VIDEO pill
+   (Alyy's own phone scroll-through, e10 target): fixed 66px tall, 34px
+   logo, 18px wordmark, tagline VISIBLE at 10px. NO header CTA any more
+   (removed from the pill on all widths, r18 lock restored), so the CTA
+   vars are gone. fix-e10.css enforces the same values with !important
+   as a backup. Only sets CSS vars on :root + one .is-compact toggle;
+   site.css and js-1..7.js are untouched. */
 (function () {
   var header = document.getElementById('nav');
   if (!header) return;
@@ -58,25 +60,20 @@
     root.style.setProperty('--pill-name', px(lerp(21, 16, e)));
     root.style.setProperty('--pill-tag', px(lerp(10.5, 8, e)));
     root.style.setProperty('--pill-tagop', (1 - e).toFixed(3));
-    root.style.setProperty('--pill-cta-py', px(lerp(12, 8, e)));
-    root.style.setProperty('--pill-cta-px', px(lerp(20, 14, e)));
-    root.style.setProperty('--pill-cta-fs', px(lerp(14, 12.5, e)));
     root.style.setProperty('--pill-pad-x', px(lerp(28, 20, e)));
     header.classList.toggle('is-compact', p >= 0.65);
   }
 
-  /* Mobile slim pill (e6): fixed 54px, 24px logo, no tagline, small CTA —
-     no shrink, no grow. Desktop keeps the direct scroll mapping. */
+  /* Mobile video pill (e10): fixed 66px, 34px logo, 18px wordmark,
+     tagline VISIBLE at 10px — like Alyy's own phone video. No shrink,
+     no grow. Desktop keeps the direct scroll mapping. */
   function applyMobile() {
-    root.style.setProperty('--pill-h', '54px');
-    root.style.setProperty('--pill-logo', '24px');
-    root.style.setProperty('--pill-name', '17px');
-    root.style.setProperty('--pill-tag', '0px');
-    root.style.setProperty('--pill-tagop', '0');
-    root.style.setProperty('--pill-cta-py', '8px');
-    root.style.setProperty('--pill-cta-px', '13px');
-    root.style.setProperty('--pill-cta-fs', '12.5px');
-    root.style.setProperty('--pill-pad-x', '12px');
+    root.style.setProperty('--pill-h', '66px');
+    root.style.setProperty('--pill-logo', '34px');
+    root.style.setProperty('--pill-name', '18px');
+    root.style.setProperty('--pill-tag', '10px');
+    root.style.setProperty('--pill-tagop', '1');
+    root.style.setProperty('--pill-pad-x', '14px');
     header.classList.remove('is-compact');
   }
 

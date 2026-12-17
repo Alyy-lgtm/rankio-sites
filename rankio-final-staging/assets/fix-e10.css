@@ -1,0 +1,160 @@
+/* RANKIO fix round e10 — staging only.
+   TARGET CHANGE (Alyy 2026-12-17 ~22:50): the reference for header,
+   3-menu bar, buttons and mobile font sizes is THE MISSING VIDEO (his own
+   phone scroll-through, frames in staging-video-frames/), NOT the Omnirush
+   video. Omnirush stays only as background for the footer work (done e8/e9).
+   Measured from the video (DPR ~1.5, CSS width ~480):
+   pill 67px tall, wordmark ~18px, tagline ~10.5px, hamburger ~43px light
+   square, menu dark button 56px, plan buttons ~47px, footer heading ~15px.
+   1. HEADER like the video: ivory floating pill, cheetah logo + RANKIO +
+      tagline "BE SEEN. BE CHOSEN." visible UNDER the wordmark — INCLUDING
+      on mobile — hamburger at the right in a light square button. NO
+      "Free Audit" CTA inside the pill on any width (also restores the r18
+      lock that the header CTA pill was removed; the element is removed
+      from the HTML too, this rule is belt-and-braces).
+   2. HAMBURGER on ALL widths (390/980/1280), opening the same cream menu
+      card; slash nav links stay on desktop alongside it.
+   3. MENU: cream card below the pill; last link ("Get Your Free Audit")
+      styled as the video's dark full-width pill button (copy unchanged).
+   4. BUTTONS like the video: dark ink pill, white text, arrow — ALL
+      buttons EXCEPT the hero .gh-cta (EXCLUDED — no rule here touches
+      .ghero/.gh-cta) and buttons on dark/gold surfaces, which stay white
+      (video Subscribe precedent: white button on the dark newsletter card).
+   5. FOOTER: desktop (980px) brand-left + 4 columns right, newsletter
+      title on one line; mobile font sizes per the reference footer image.
+   Loads AFTER fix-e9.css so these rules win. Hero untouched; site.css
+   untouched; copy unchanged. */
+
+/* ================= 1+2. HEADER — video target, all widths ================= */
+/* No CTA inside the pill, on any width. */
+.rm-header .nav-cta .nav-audit{display:none !important}
+/* Hamburger visible on ALL widths, in the video's light square button. */
+.rm-header .burger{
+  display:grid !important;
+  width:44px !important;
+  height:44px !important;
+  min-height:44px !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  border:1px solid rgba(201,164,76,.45) !important;
+  color:#2B1D14 !important;
+  flex:none;
+}
+/* Desktop: slash nav keeps its calm spacing now the CTA is gone. */
+@media (min-width:980px){
+  .rm-header .nav-links{gap:32px}
+}
+/* Menu card hangs a little lower under the pill, like the video. */
+.mobile-menu{top:calc(var(--pill-top) + var(--pill-h) + 16px) !important}
+
+/* ================= MOBILE PILL (<=979px) — video proportions ================= */
+@media (max-width:979px){
+  :root{
+    --pill-h:66px !important;      /* video pill: 100px physical / DPR 1.5 */
+    --pill-logo:34px !important;   /* video logo mark ~40px incl. crop */
+    --pill-name:18px !important;   /* video wordmark ~18px */
+    --pill-tag:10px !important;    /* video tagline ~10.5px */
+    --pill-tagop:1 !important;     /* tagline VISIBLE on mobile, like video */
+    --pill-cta-py:8px !important;  /* dead vars (CTA removed) — kept harmless */
+    --pill-cta-px:13px !important;
+    --pill-cta-fs:12.5px !important;
+    --pill-pad-x:14px !important;
+    --pill-top:10px !important;
+  }
+  .rm-header{padding:10px 10px 0 !important}
+  .rm-header .nav-inner{
+    gap:12px;
+    box-shadow:0 10px 22px rgba(85,67,47,.16), inset 0 1px 0 rgba(255,255,255,.60);
+  }
+  .rm-header .logo{gap:8px}
+  .rm-header .logo-tag{display:block !important}
+  .rm-header .burger{width:44px;height:44px;min-height:44px;border-radius:12px}
+  .rm-header .nav-cta{gap:8px}
+  .mobile-menu{top:calc(var(--pill-top) + var(--pill-h) + 20px) !important}
+}
+
+/* ================= 3. MENU — cream card + dark pill CTA ================= */
+.mobile-menu{padding:14px 12px}
+.mobile-menu a{font-size:16px;min-height:52px}
+/* Last menu link is the audit CTA: the video's dark full-width pill button. */
+.mobile-menu nav a:last-child{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  background:#2A1D14 !important;
+  color:#FAF6EE !important;
+  border-radius:999px;
+  min-height:56px;
+  font-size:16px;
+  font-weight:800;
+  margin:12px 4px 4px;
+  padding:14px 24px;
+  box-shadow:0 10px 24px rgba(42,29,20,.20);
+  text-decoration:none;
+}
+.mobile-menu nav a:last-child:hover{background:#3B2A1C !important;color:#FAF6EE !important}
+
+/* ================= 4. BUTTONS — video dark pills (hero excluded) ================= */
+/* Fully-rounded pills, 56px tall, 16px Manrope 700 — like the video's menu
+   and plan buttons. .gh-cta (hero) is NOT in this list: untouched. */
+.btn,.btn-green,.btn-dark,.btn-copy,.btn-ghost{
+  border-radius:999px !important;
+  min-height:56px;
+  font-size:16px;
+  font-weight:700;
+  padding:16px 30px;
+}
+/* Dark ink fill, white text, on light surfaces. */
+.btn-green,.btn-dark{background:#2A1D14 !important;color:#FAF6EE !important}
+.btn-copy,.btn-ghost{background:#2A1D14 !important;color:#FAF6EE !important;border-color:transparent !important}
+.plan .btn{font-size:16px;border-radius:999px !important}
+form.audit .btn{border-radius:999px !important}
+/* Buttons on dark/gold surfaces stay WHITE (video Subscribe precedent):
+   the gold audit banner, the gold news banner, and the dark calc card. */
+.audit-banner-btn,.news-btn{
+  border-radius:999px !important;
+  min-height:56px;
+  font-size:16px;
+  padding:16px 30px;
+}
+.calc-out .btn,.calc-out .btn-green{background:#fff !important;color:#2A1D14 !important}
+/* Footer Subscribe: white on the dark newsletter card, video-sized. */
+.lf-news-btn{min-height:56px !important;font-size:16px !important;padding:0 32px !important}
+
+/* ================= 5. FOOTER — desktop two-column layout ================= */
+@media (min-width:980px){
+  /* Brand LEFT, 4 columns RIGHT — like the reference desktop footer. */
+  footer .lf-body{
+    display:grid;
+    grid-template-columns:236px minmax(0,1fr);
+    column-gap:36px;
+    padding:48px 36px 28px;
+  }
+  footer .lf-top{min-width:0}
+  footer .lf-brand-line{max-width:30ch}
+  footer .lf-cols{
+    margin-top:0;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:28px 24px;
+  }
+  footer .lf-meta{grid-column:1 / -1}
+  /* Newsletter: title fits on ONE line at 980px (27px in a ~436px column). */
+  footer .lf-news{padding:32px 28px;gap:28px}
+  footer .lf-news h2{font-size:27px}
+}
+@media (min-width:1200px){
+  footer .lf-body{grid-template-columns:280px minmax(0,1fr);column-gap:44px}
+  footer .lf-cols{gap:28px 36px}
+  footer .lf-news{padding:44px 48px;gap:44px}
+  footer .lf-news h2{font-size:clamp(27px,2.8vw,30px)} /* col never exceeds ~545px (wrap max 1240), so 30px is the one-line max: 34px wraps by ~5px at 1280px */
+}
+
+/* ================= 5b. FOOTER — mobile font sizes (reference image) ================= */
+@media (max-width:979px){
+  footer .lf-news h2{font-size:27px} /* 28px wraps at 480px (Alyy's width); 27px = one line there, still 2 lines at 390px (width effect, same as reference) */
+  footer .lf-news-sub{font-size:15px}
+  footer .lf-brand-name{font-size:32px}
+  footer .lf-col h4{font-size:17px}
+  footer .lf-col a{font-size:15px}
+  footer .lf-copy,footer .lf-contact{font-size:13.5px}
+}
