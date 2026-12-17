@@ -1,0 +1,175 @@
+/* RANKIO fix round e15 — staging only.
+   Alyy REJECTED e13 ("creepy", 2026-12-18 ~02:44, 4 phone screenshots):
+   the code-rebuilt panels, card visuals and gold-LETTER tiles were
+   simplified approximations — sparse sidebar (bare dots), flat gold
+   folder slab, empty ROAS space, tiny lost Audit Pass card, placeholder
+   letter tiles. e15 uses EXACT CROPS from his three reference images
+   (assets/img-e15/): the visuals on the site ARE the reference visuals.
+   Hero untouched. Live r18 untouched.
+   1. HEADER — dark pill SITE-WIDE (same rules as fix-e13 §1, now linked
+      on all 12 pages); nav Services / Process / FAQ / Pricing; NO Free
+      Audit button in the header on any width (Alyy's veto); burger
+      mobile-only. Shrink + hide-at-footer are motion, unchanged.
+   2. HOME below hero: crops replace the code panels (a1–a4), card
+      visuals (b1–b6), contour rings, and letter tiles. Copy verbatim
+      from the images. Only two content fixes (no design change):
+      "OmniRush" wordmark inside the panel crops -> "RANKIO" patch;
+      "free 60-day recorded growth audit" -> "free 48-hour recorded
+      growth audit". Garbled microcopy inside dense panels stays as-is
+      (part of the image, unreadable at display size).
+   3. TILE POPOVERS (js-e15.js): every integration tile is tappable and
+      shows its truthful not-connected state — never a faked connection.
+   4. HOME ends at Tell-us -> footer (#results / #why / audit-banner
+      removed — not in the reference images).
+   Loads AFTER fix-e13.css on Home, after fix-e12.css elsewhere. */
+
+/* ============ 1. HEADER — dark pill site-wide ============ */
+.rm-header .nav-inner{
+  background:rgba(23,19,16,.94) !important;
+  border:1px solid rgba(201,164,76,.45) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.rm-header.scrolled .nav-inner{
+  background:rgba(23,19,16,.96) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.rm-header .logo-name{color:#FAF6EE !important}
+.rm-header .logo-tag{color:#C9A227 !important}
+.rm-header.scrolled .logo-name{color:#FAF6EE !important}
+.rm-header.scrolled .logo-tag{color:rgba(201,162,39,.85) !important}
+.rm-header .nav-links a{color:#FAF6EE !important}
+.rm-header .nav-links a:hover{color:#FFC440 !important;text-decoration:underline;text-underline-offset:5px}
+.rm-header .nav-links a.active{color:#FFC440 !important}
+.rm-header.scrolled .nav-links a{color:#FAF6EE !important}
+.rm-header.scrolled .nav-links a:hover,
+.rm-header.scrolled .nav-links a.active{color:#FFC440 !important}
+.rm-header .nav-cta .nav-audit{display:none !important}
+.rm-header .burger{
+  background:#2A1D14 !important;
+  border:1px solid rgba(201,164,76,.55) !important;
+  color:#FAF6EE !important;
+}
+.rm-header.scrolled .burger{
+  background:#2A1D14 !important;
+  border-color:rgba(201,164,76,.55) !important;
+  color:#FAF6EE !important;
+}
+@media (min-width:768px){
+  .rm-header .burger{display:none !important}
+  .rm-header .nav-links{gap:36px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .rm-header .nav-links{gap:24px}
+  .rm-header .nav-links a{font-size:14px}
+}
+@media (max-width:767px){
+  .rm-header .burger{display:grid !important}
+}
+
+/* ============ 2. IMAGE CROPS — panels, card visuals, rings ============ */
+/* Inside-growth panels: full crop at native aspect (no forced 16/10). */
+.e13-panel{aspect-ratio:auto !important}
+.e15-shot{display:block;width:100%;height:auto}
+/* How-card visuals: full crop at native aspect (no fixed 188px height). */
+.e13-visual{height:auto !important}
+.e13-visual .e15-shot{display:block;width:100%;height:auto}
+.how-dialog-media .e13-visual{height:auto !important}
+.e13-rings img{display:block;width:100%;height:auto}
+
+/* ============ 3. INTEGRATION TILES — real logo crops, tappable ============ */
+.e13-tiles{
+  grid-template-columns:repeat(4,minmax(0,88px));
+  justify-content:start;
+  max-width:420px;
+}
+.e15-tile{
+  appearance:none;-webkit-appearance:none;
+  display:block;padding:0;margin:0;
+  background:#1E1A17;
+  border:1px solid rgba(201,164,76,.28);
+  border-radius:14px;
+  aspect-ratio:1;
+  overflow:hidden;
+  cursor:pointer;
+}
+.e15-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.e15-tile:hover{border-color:rgba(255,196,64,.75)}
+.e15-tile:focus-visible{outline:2px solid #C48A06;outline-offset:3px}
+.e13-brand-grid{grid-template-columns:repeat(6,1fr)}
+.e15-brand-tile{
+  appearance:none;-webkit-appearance:none;
+  display:block;padding:0;margin:0;
+  background:rgba(250,246,238,.03);
+  border:1px solid rgba(201,164,76,.3);
+  border-radius:14px;
+  aspect-ratio:1;
+  overflow:hidden;
+  cursor:pointer;
+}
+.e15-brand-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.e15-brand-tile:hover{border-color:rgba(255,196,64,.75)}
+.e15-brand-tile:focus-visible{outline:2px solid #C48A06;outline-offset:3px}
+
+/* ============ 4. TILE DIALOG (truthful not-connected state) ============ */
+.tile-dialog{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.tile-dialog[hidden]{display:none}
+.tile-dialog-backdrop{position:absolute;inset:0;background:rgba(10,8,6,.72)}
+.tile-dialog-panel{
+  position:relative;
+  width:100%;max-width:420px;
+  background:#1E1A17;
+  border:1px solid rgba(201,164,76,.45);
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  padding:28px 28px 24px;
+  color:#FAF6EE;
+}
+.tile-dialog-panel .tag{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#C9A227;
+  border:1px solid rgba(201,164,76,.4);
+  border-radius:999px;
+  padding:5px 10px;
+  margin-bottom:14px;
+}
+.tile-dialog-panel h3{
+  font-family:'Sora',sans-serif;
+  font-size:22px;font-weight:700;line-height:1.25;
+  margin:0 0 10px;
+}
+.tile-dialog-panel p{
+  font-size:15px;line-height:1.65;color:#CFC3AC;
+  margin:0 0 18px;
+}
+.tile-dialog-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-weight:800;font-size:15px;color:#FFC440;text-decoration:none;
+}
+.tile-dialog-link:hover{text-decoration:underline;text-underline-offset:4px}
+.tile-dialog-close{
+  position:absolute;top:14px;right:14px;
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  background:#2A1D14;border:1px solid rgba(201,164,76,.45);border-radius:999px;
+  color:#FAF6EE;cursor:pointer;
+}
+.tile-dialog-close:hover{border-color:#FFC440}
+
+/* ============ 5. RESPONSIVE ============ */
+@media (max-width:1023px){
+  .e13-brand-grid{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:820px){
+  .e13-panel{aspect-ratio:auto !important}
+  .e13-brand-grid{grid-template-columns:repeat(4,1fr)}
+  .e13-tiles{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .e15-tile,.e15-brand-tile{transition:none}
+}
