@@ -1,0 +1,131 @@
+/* RANKIO fix round e7 — staging only.
+   1. Footer, same-to-same as the reference: stacked newsletter + full-width
+      button on mobile (<=979px), 2-col link grid on mobile, gold column
+      headings, 5 socials incl. YouTube, bigger halftone observatory strip.
+   2. Dashboard + Promise rebuilt as Omnirush-style cards (home only):
+      big rounded dashboard card (visual panel + title + description) with
+      the 5 steps as a staggered card sequence; 4 promise cards each with
+      its own code-drawn visual panel on top.
+   Loads AFTER fix-e6.css so these rules win. Original Honey Gold theme
+   only; hero untouched; site.css / js-7.js untouched. */
+
+/* ================= 1. FOOTER ================= */
+/* Gold column headings, like the reference. */
+footer .lf-col h4{color:#E8B84B}
+footer .lf-social{gap:6px}
+/* Bigger, more prominent halftone strip (new 1200x280 artwork). */
+footer .lf-dots{margin-top:48px}
+@media (max-width: 820px){
+  footer .lf-dots{margin-top:36px}
+}
+
+/* Mobile (<=979px): stacked newsletter, full-width field + button below,
+   2-col link grid (Pages | Services / Support | Legal). */
+@media (max-width: 979px){
+  footer .lf-news{grid-template-columns:1fr;gap:24px}
+  footer .lf-news-controls{flex-direction:column;gap:12px}
+  footer .lf-news-controls input{width:100%}
+  footer .lf-news-btn{width:100%;min-height:56px}
+  footer .lf-cols{grid-template-columns:repeat(2,1fr);gap:28px 24px;margin-top:32px}
+  footer .lf-col h4{margin-bottom:6px}
+  footer .lf-col a{min-height:40px}
+}
+
+/* ================= 2. DASHBOARD — Omnirush-style card ================= */
+.dash-omni-card{
+  background:#fff;
+  border:1px solid var(--line-soft);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--sh-md);
+}
+.dash-omni-visual{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#FCF7EA 0%,#F6EBD0 100%);
+  padding:46px 28px 36px;
+  border-bottom:1px solid var(--line-soft);
+}
+.dash-omni-visual .dash-ill{position:absolute;top:16px;right:20px}
+.dash-omni-visual .dash-c-card{
+  box-shadow:0 24px 48px -24px rgba(42,33,24,.35),0 4px 16px rgba(42,33,24,.06);
+}
+.dash-omni-body{padding:26px 30px 30px}
+.dash-omni-body h3{
+  font-family:'Sora',sans-serif;font-size:22px;font-weight:800;
+  letter-spacing:-.01em;color:var(--txt-dark);margin:0 0 8px;
+}
+.dash-omni-body p{font-size:15px;line-height:1.6;color:var(--txt-mid);margin:0}
+@media (max-width: 979px){
+  .dash-omni-visual{padding:44px 16px 30px}
+  .dash-omni-body{padding:22px 22px 26px}
+  .dash-omni-body h3{font-size:20px}
+}
+
+/* The 5 steps as a staggered card sequence (same .flow-step elements the
+   dashboard loop already drives — is-active / is-done keep working). */
+.dash-c-stage .dash-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+  margin:20px 0 0;max-width:none;
+}
+.dash-steps .flow-step{
+  background:#fff;border:1px solid var(--line-soft);border-radius:18px;
+  padding:18px 16px 16px;text-align:left;min-height:0;
+  box-shadow:var(--sh-md);
+  transition:opacity .45s cubic-bezier(.16,1,.3,1),
+    transform .45s cubic-bezier(.16,1,.3,1),
+    border-color .3s ease,box-shadow .3s ease;
+}
+.dash-steps .flow-step::before,.dash-steps .flow-step::after{display:none}
+.dash-steps .flow-step .fs-num{
+  display:block;font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-weight:700;color:var(--accent-dark);letter-spacing:.15em;margin-bottom:8px;
+}
+.dash-steps .flow-step .fs-label{
+  display:block;font-size:14.5px;font-weight:700;line-height:1.3;
+  color:var(--txt-dark);white-space:normal;
+}
+.dash-steps .flow-step.is-done{border-color:rgba(201,164,76,.45)}
+.dash-steps .flow-step.is-done .fs-num{color:var(--accent-dark)}
+.dash-steps .flow-step.is-active{
+  border-color:var(--accent);
+  box-shadow:0 12px 28px -12px rgba(196,138,6,.45),var(--sh-md);
+}
+/* Reveal (v19 system — .dash-sec is excluded from GSAP): hidden at rest,
+   staggered delays so the five cards slide/fade one after another. */
+.dash-steps .flow-step.rv{opacity:0;transform:translateY(24px)}
+.dash-steps .flow-step.rv.in{opacity:1;transform:none}
+.dash-steps .flow-step.rv-d1{transition-delay:.12s}
+.dash-steps .flow-step.rv-d2{transition-delay:.24s}
+.dash-steps .flow-step.rv-d3{transition-delay:.36s}
+.dash-steps .flow-step.rv-d4{transition-delay:.48s}
+.dash-steps .flow-step.rv-d5{transition-delay:.60s}
+@media (max-width: 979px){
+  .dash-c-stage .dash-steps{grid-template-columns:1fr;gap:12px}
+  .dash-steps .flow-step{padding:16px 18px;display:flex;align-items:baseline;gap:12px}
+  .dash-steps .flow-step .fs-num{margin-bottom:0;flex:none}
+}
+
+/* ================= 3. PROMISE — Omnirush-style cards ================= */
+@media (min-width: 980px){
+  .promise-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+}
+@media (max-width: 979px){
+  .promise-grid{grid-template-columns:1fr;gap:16px}
+}
+.promise-col,.promise-grid .promise-col:first-child{
+  padding:0;overflow:hidden;
+  border:1px solid var(--line-soft);border-radius:22px;
+}
+.promise-visual{
+  height:132px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#FCF7EA 0%,#F6EBD0 100%);
+  border-bottom:1px solid var(--line-soft);
+}
+.promise-visual svg{width:220px;height:110px}
+.promise-body{padding:22px 26px 28px}
+.promise-body .promise-num{margin-bottom:12px}
+@media (max-width: 979px){
+  .promise-visual{height:120px}
+  .promise-body{padding:20px 22px 24px}
+}
