@@ -1,0 +1,362 @@
+/* RANKIO fix round e12 — staging only.
+   Alyy's verdict on e11: the code-drawn SVG chart visuals look like
+   "creepy AI slop". REFINEMENT: do NOT drop the raw reference JPGs in
+   either — their inner microcopy is AI-garbled ($5546.8K, unreadable
+   rows, clipped tabs, invented persona "Alex Rivera"). Instead the
+   dashboard visuals are REBUILT as high-fidelity code panels (HTML/CSS)
+   matching the reference images' design and layout exactly — same dark
+   theme #171310/#1E1A17, gold #C9A227/#FFC440, ivory text — with ALL
+   inner content rewritten cleanly, correctly and truthfully.
+   Card tap opens the detail interface with THE SAME panel.
+   Brand stays Honey Gold / ivory / cheetah. Hero, copy, prices and
+   footer untouched. Loads AFTER fix-e11.css so these rules win. */
+
+/* ---- 0. PANEL CONTAINERS: establish container queries ---- */
+.car-visual,
+.svc-hero-visual,
+.how-dialog-media,
+.svc-search-fig{
+  container-type:inline-size;
+  background:#171310;
+  overflow:hidden;
+}
+.car-visual{border-bottom:1px solid rgba(201,164,76,.28)}
+.car-visual > svg{display:none} /* belt-and-braces: no stray SVG chart art (direct child only) */
+.svc-hero-visual{min-height:0; aspect-ratio:4/3}
+.svc-search-fig{aspect-ratio:16/9}
+
+/* ---- 1. THE PANEL SYSTEM (fluid, scales with its container) ---- */
+.pnl{
+  display:flex;
+  width:100%;
+  height:100%;
+  background:linear-gradient(160deg,#221D18 0%,#171310 62%);
+  color:#F6F1E7;
+  font-family:'Sora',sans-serif;
+  font-size:9px;
+  font-size:clamp(7px,2.3cqw,12.5px);
+  line-height:1.45;
+  text-align:left;
+  overflow:hidden;
+}
+.pnl b{color:#FAF6EE; font-weight:700}
+.pnl .up{color:#7BC47F; font-style:normal; font-weight:700}
+.pnl .down{color:#E07856; font-style:normal; font-weight:700}
+.pnl-side{
+  flex:none;
+  width:4.4em;
+  background:#100D0A;
+  border-right:1px solid #2A251F;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.75em;
+  padding:.85em 0;
+}
+.pnl-side-logo{
+  width:2.1em; height:2.1em; border-radius:.55em;
+  background:linear-gradient(150deg,#C9A227,#8A5A0B);
+  color:#171310; font-weight:800; font-size:1em;
+  display:flex; align-items:center; justify-content:center;
+}
+.pnl-side i{
+  width:.55em; height:.55em; border-radius:50%;
+  background:#3A332B; display:block;
+}
+.pnl-side i.on{background:#C9A227}
+.pnl-main{
+  flex:1; min-width:0;
+  display:flex; flex-direction:column; gap:.5em;
+  padding:.85em 1em;
+}
+.pnl-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:.8em;
+}
+.pnl-title{font-size:1.15em; font-weight:700; color:#FAF6EE; letter-spacing:-.01em}
+.pnl-sub{font-size:.85em; color:#B9A98C; white-space:nowrap}
+.pnl-cols{flex:1; min-height:0; display:flex; gap:.6em}
+.pnl-card{
+  flex:1; min-width:0;
+  background:#241F19;
+  border:1px solid #33291F;
+  border-radius:.7em;
+  padding:.6em .7em;
+  display:flex; flex-direction:column; gap:.35em;
+}
+.pnl-label{
+  font-size:.78em; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:#B9A98C;
+}
+.pnl-chart svg{flex:1; width:100%; min-height:0; display:block}
+.pnl-axis{
+  display:flex; justify-content:space-between;
+  font-size:.72em; color:#8A7A5F;
+}
+.pnl-stat b{font-size:1.9em; color:#FFC440; line-height:1.1}
+.pnl-stat span{font-size:.85em; color:#B9A98C}
+.pnl-stat-sub{font-size:.8em; color:#8A7A5F}
+.pnl-stats{display:flex; gap:.6em}
+.pnl-stats .pnl-stat{
+  flex:1; background:#241F19; border:1px solid #33291F; border-radius:.7em;
+  padding:.55em .7em; display:flex; flex-direction:column; gap:.1em;
+}
+.pnl-rank-row, .pnl-list-row{
+  display:flex; align-items:baseline; gap:.6em;
+  font-size:.86em; padding:.18em 0;
+  border-bottom:1px solid #2E2822;
+}
+.pnl-rank-row:last-child, .pnl-list-row:last-child{border-bottom:0}
+.pnl-rank-row span, .pnl-list-row span{
+  flex:1; min-width:0; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; color:#EDE4D2;
+}
+.pnl-rank-row b, .pnl-list-row b{font-size:.95em; white-space:nowrap}
+.pnl-rank-row em, .pnl-list-row em{font-size:.85em; white-space:nowrap}
+.pnl-donuts{flex:1; display:flex; align-items:center; justify-content:space-around; gap:.3em}
+.pnl-donut{
+  display:flex; flex-direction:column; align-items:center; gap:.1em;
+  font-size:.8em;
+}
+.pnl-donut svg{width:3.6em; height:3.6em; display:block}
+.pnl-donut b{font-size:1.05em}
+.pnl-donut span{color:#B9A98C; font-size:.9em}
+.pnl-searchbar{
+  display:flex; align-items:center; justify-content:space-between; gap:.8em;
+  background:#241F19; border:1px solid rgba(201,162,39,.4);
+  border-radius:999px; padding:.45em .9em;
+  color:#8A7A5F; font-size:.9em;
+}
+.pnl-searchbar span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pnl-ask{
+  flex:none; background:linear-gradient(150deg,#C9A227,#A97E14);
+  color:#171310; font-weight:800; font-size:.92em;
+  border-radius:999px; padding:.32em .8em; white-space:nowrap;
+}
+.pnl-filters{display:flex; align-items:center; gap:.5em; font-size:.85em; color:#B9A98C}
+.pnl-filters span{padding:.25em .6em; border-radius:999px; white-space:nowrap}
+.pnl-filters span.on{background:#33291F; color:#FAF6EE; font-weight:700}
+.pnl-filters .sp{margin-left:auto; color:#8A7A5F}
+.pnl-chips{display:flex; gap:.45em; font-size:.85em; flex-wrap:wrap}
+.pnl-chips span{
+  border:1px solid #3A332B; border-radius:999px; padding:.22em .7em;
+  color:#D8CBB2; white-space:nowrap;
+}
+.pnl-chips span.on{background:#C9A227; border-color:#C9A227; color:#171310; font-weight:800}
+.pnl-groups{flex:1; min-height:0; display:flex; flex-direction:column; gap:.3em; overflow:hidden}
+.pnl-group{display:flex; flex-direction:column; gap:.1em; min-height:0}
+.pnl-group-h{
+  display:flex; align-items:center; gap:.5em;
+  font-size:.85em; font-weight:700; color:#D8CBB2;
+}
+.pnl-group-h b{
+  background:#33291F; border-radius:999px; padding:.05em .55em;
+  font-size:.9em; color:#FFC440;
+}
+.pnl-ws-row{
+  display:flex; align-items:baseline; gap:.7em;
+  font-size:.85em; padding:.06em 0;
+  border-bottom:1px solid #2E2822;
+}
+.pnl-ws-row:last-child{border-bottom:0}
+.pnl-ws-row b{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600}
+.pnl-ws-row span{color:#B9A98C; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pnl-ws-row em{color:#8A7A5F; font-style:normal; white-space:nowrap}
+/* Narrow panels (card / 4:3 hero): hide row excerpts so titles never truncate mid-word. */
+@container (max-width:560px){
+  .pnl-ws-row span{display:none}
+}
+/* Workspace sidebar (IMG2): full labelled nav. */
+.pnl-side--ws{
+  width:11.5em; align-items:stretch; padding:.85em .8em; gap:.35em;
+}
+.pnl-ws-logo{font-size:1.05em; font-weight:800; letter-spacing:.08em; color:#FAF6EE}
+.pnl-ws-tag{font-size:.68em; letter-spacing:.14em; color:#C9A227; font-weight:700}
+.pnl-ws-new{
+  background:#241F19; border:1px solid #33291F; border-radius:.55em;
+  padding:.32em .6em; font-size:.85em; font-weight:700; color:#FAF6EE; text-align:center;
+}
+.pnl-ws-nav{display:flex; flex-direction:column; gap:.1em}
+.pnl-ws-nav span{
+  padding:.12em .55em; border-radius:.45em;
+  font-size:.82em; color:#CFC3AC;
+}
+.pnl-ws-nav span.on{background:#33291F; color:#FFC440; font-weight:700}
+.pnl-ws-tools{
+  display:flex; flex-direction:column; gap:.12em;
+  border-top:1px solid #2A251F; padding-top:.4em;
+}
+.pnl-ws-tools span{font-size:.8em; color:#CFC3AC; display:flex; justify-content:space-between; gap:.5em}
+.pnl-ws-tools span em{color:#7BC47F; font-style:normal; font-size:.92em}
+.pnl-ws-user{
+  margin-top:auto; border-top:1px solid #2A251F; padding-top:.3em;
+  display:flex; flex-direction:column; gap:.15em;
+}
+.pnl-ws-user b{font-size:.9em}
+.pnl-ws-user span{font-size:.8em; color:#8A7A5F}
+.pnl-connect-row{
+  display:flex; align-items:baseline; gap:.7em; flex-wrap:wrap;
+  font-size:.88em; color:#CFC3AC;
+}
+.pnl-connect-row b{color:#FAF6EE}
+
+/* ---- 2. HOW RANKIO WORKS (Home, after the carousel) ---- */
+.how-works{margin-top:56px}
+.how-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+@media (max-width:820px){
+  .how-grid{grid-template-columns:1fr}
+}
+button.car-link{
+  background:none;
+  border:0;
+  padding:0;
+  font:inherit;
+  cursor:pointer;
+}
+/* Growth Record folder visual (IMG4, rebuilt — tabs FULLY visible). */
+.pnl-folder{
+  position:relative; flex:1;
+  display:flex; align-items:center; gap:1.4em;
+  padding:1em 1.2em; min-height:0;
+}
+.pnl-folder-tab{
+  position:absolute; top:-.8em; left:1em;
+  width:34%; height:.85em;
+  background:#D9B968; border-radius:.45em .45em 0 0;
+}
+.pnl-folder-body{
+  position:relative; flex:none; width:58%;
+  aspect-ratio:4/3;
+  background:linear-gradient(150deg,#E3C078 0%,#C9A227 55%,#8A5A0B 100%);
+  border-radius:.7em;
+  padding:.9em 1em;
+  display:flex; flex-direction:column;
+  color:#2A1D14;
+  box-shadow:0 .5em 1.4em rgba(0,0,0,.35);
+}
+.pnl-folder-body b{font-size:1.25em; color:#2A1D14; line-height:1.15}
+.pnl-folder-body > span{font-size:.85em; color:#4A3517}
+.pnl-folder-body svg{flex:1; width:100%; min-height:0; margin-top:.4em; display:block}
+.pnl-folder-tabs{flex:1; display:flex; flex-direction:column; gap:.6em; min-width:0}
+.pnl-folder-tabs span{
+  background:#241F19; border-left:.28em solid #C9A227;
+  border-radius:.45em; padding:.55em .8em;
+  font-size:.95em; font-weight:700; color:#FAF6EE;
+  box-shadow:0 .3em .8em rgba(0,0,0,.3);
+}
+/* Gold RANKIO badge visual (IMG4, rebuilt). */
+.pnl-badge{display:grid; place-items:center; position:relative}
+.pnl-badge-svg{display:block; width:52%; max-width:22em; height:auto; filter:drop-shadow(0 0 .9em rgba(201,162,39,.35))}
+.pnl-badge-word{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:1.5em; font-weight:800; letter-spacing:.14em; color:#FAF6EE;
+}
+
+/* ---- 3. HOW DETAIL DIALOG (same panel, large) ---- */
+.how-dialog{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.how-dialog[hidden]{display:none}
+.how-dialog-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(23,19,16,.72);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.how-dialog-panel{
+  position:relative;
+  background:#FAF6EE;
+  border-radius:22px;
+  max-width:860px;
+  width:100%;
+  max-height:90vh;
+  max-height:90dvh;
+  overflow:auto;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+  animation:how-pop .35s cubic-bezier(.16,1,.3,1);
+}
+@keyframes how-pop{
+  from{opacity:0; transform:translateY(14px) scale(.985)}
+  to{opacity:1; transform:none}
+}
+.how-dialog-media{aspect-ratio:16/9; background:#171310}
+.how-dialog-media[hidden]{display:none}
+.how-dialog-body{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  padding:26px 30px 32px;
+}
+.how-dialog-body .tag{align-self:flex-start}
+.how-dialog-body h3{
+  font-family:'Sora',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:#2B1D14;
+  margin:0;
+}
+.how-dialog-body p{
+  font-size:16px;
+  line-height:1.7;
+  color:var(--txt-mid, #5C4A33);
+  margin:0;
+}
+.how-dialog-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:0;
+  background:#FAF6EE;
+  color:#2A1D14;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  z-index:2;
+}
+.how-dialog-close:hover{background:#fff}
+.how-dialog-close:focus-visible,
+button.car-link:focus-visible{
+  outline:2px solid #C48A06;
+  outline-offset:3px;
+}
+
+/* ---- 4. ANALYTICS PAGE — supporting Search panel ---- */
+.svc-search-strip{padding:8px 0 40px}
+.svc-search-fig{
+  margin:0;
+  border-radius:22px;
+  box-shadow:0 18px 40px rgba(85,67,47,.14), inset 0 1px 0 rgba(255,255,255,.70);
+}
+.svc-search-fig figcaption{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:22px 24px;
+  background:#fff;
+  color:var(--txt-mid, #5C4A33);
+  font-size:15px;
+  line-height:1.65;
+}
+
+/* ---- 5. REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce){
+  .how-dialog-panel{animation:none}
+  .how-dialog-backdrop{backdrop-filter:none; -webkit-backdrop-filter:none}
+}
