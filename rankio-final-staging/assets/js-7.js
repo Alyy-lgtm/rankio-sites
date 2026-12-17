@@ -96,11 +96,7 @@
     };
     var pendingReveals = [];
     gsap.utils.toArray(".rv").forEach(function(el){
-      if (el.closest(".ghero") || el.closest(".dash-sec") || el.closest(".gh-panel") || el.closest(".e13-dark")) return;
-      /* e13 (2026-12-18): the new dark Home sections reveal at the
-         site's 450ms (.rv, reveal.css via js-1.js), NOT the 0.95s GSAP
-         layer — the e13 brief requires scroll reveals <=450ms. Only
-         Home has .e13-dark, so no other page is affected. */
+      if (el.closest(".ghero") || el.closest(".dash-sec") || el.closest(".gh-panel")) return;
       el.classList.add("gsx-rv");
       el.classList.remove("rv");
       var tw = gsap.fromTo(el,
