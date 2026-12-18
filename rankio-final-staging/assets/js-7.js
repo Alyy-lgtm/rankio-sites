@@ -101,7 +101,7 @@
       el.classList.remove("rv");
       var tw = gsap.fromTo(el,
         { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 0.95, delay: delayFor(el), ease: "power3.out",
+        { autoAlpha: 1, y: 0, duration: 0.45, delay: delayFor(el), ease: "power3.out",
           immediateRender: false,
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
           onComplete: function(){
@@ -158,7 +158,7 @@
     gsap.utils.toArray(".sec-head h2").forEach(function(h){
       if (h.closest(".ghero")) return;
       gsap.fromTo(h, { y: 14 }, {
-        y: 0, duration: 1, ease: "power3.out",
+        y: 0, duration: 0.5, ease: "power3.out",
         scrollTrigger: { trigger: h, start: "top 90%", once: true }
       });
     });
