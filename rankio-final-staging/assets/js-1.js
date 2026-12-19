@@ -15,18 +15,14 @@ mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function
 document.addEventListener("click",function(e){if(mm.classList.contains("open")&&!mm.contains(e.target)&&!burger.contains(e.target))closeMenu(false);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mm.classList.contains("open"))closeMenu(true);});
 
-/* Reveal on scroll — elements reveal as they actually enter view (never
-   pre-revealed: the old 600px rootMargin + 1600ms reveal-all made the whole
-   page animate before the visitor ever scrolled to it). Safety fallback only
-   reveals elements already in/near the viewport, so content is never hidden.
-   e17: e5 observer values restored (threshold 0.12, rootMargin -8%, 6000ms). */
+/* Reveal on scroll — with a safety fallback so content is never hidden */
 var rvEls=document.querySelectorAll(".rv");
 if(reduced||!("IntersectionObserver" in window)){
   rvEls.forEach(function(el){el.classList.add("in");});
 }else{
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.12,rootMargin:"0px 0px -8% 0px"});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0,rootMargin:"600px 0px 600px 0px"});
   rvEls.forEach(function(el){io.observe(el);});
-  setTimeout(function(){var vh=window.innerHeight||0;rvEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh+120&&r.bottom>-120)el.classList.add("in");});},6000);
+  setTimeout(function(){rvEls.forEach(function(el){el.classList.add("in");});},1600);
 }
 
 /* Chart line draw */
