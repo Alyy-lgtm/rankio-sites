@@ -17,7 +17,7 @@
     /* ---------- Lenis buttery smooth scroll, driven by GSAP's ticker ---------- */
     var coarse = window.matchMedia("(pointer: coarse)").matches;
     var lenis = coarse ? null : new Lenis({
-      lerp: 0.08,
+      lerp: 0.09,
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.4
@@ -86,8 +86,8 @@
        with the site's own stagger delays. Managed elements trade the .rv
        class for .gsx-rv so the v19 hidden-at-rest CSS never applies to
        them; .in is still added on completion for the signal charts and
-       any v19 hook that keys off it. V3: the dashboard is managed here too
-       (its old v19 entrance system was retired with js-3). */
+       any v19 hook that keys off it. Hero (Honey Gold panel + dashboard
+       demo) keeps its locked v19 entrance/replay system — excluded. */
     var delayFor = function(el){
       if (el.classList.contains("rv-d3")) return 0.18;
       if (el.classList.contains("rv-d2")) return 0.12;
@@ -96,26 +96,12 @@
     };
     var pendingReveals = [];
     gsap.utils.toArray(".rv").forEach(function(el){
-      /* V3: js-7 owns ALL .rv reveals, including the dashboard.
-         (The old exclusion left .dash-sec elements to js-1's observer,
-         which V3 removed — the whole dashboard stayed opacity:0.)
-         The old .ghero/.gh-panel hero is gone; its classes no longer exist. */
-      if (el.closest(".ghero") || el.closest(".gh-panel")) return;
-      /* Iggy audit fix (2026-12-20): the dashboard module — including its tab
-         strip — never animates. It is shown statically, so no transient
-         reveal frame can smear or strike through the tabs. */
-      if (el.classList.contains("dash-mod")) {
-        el.classList.add("gsx-rv");
-        el.classList.remove("rv");
-        el.classList.add("in");
-        gsap.set(el, { clearProps: "transform,opacity,visibility" });
-        return;
-      }
+      if (el.closest(".ghero") || el.closest(".dash-sec") || el.closest(".gh-panel")) return;
       el.classList.add("gsx-rv");
       el.classList.remove("rv");
       var tw = gsap.fromTo(el,
-        { autoAlpha: 0, y: 32 },
-        { autoAlpha: 1, y: 0, duration: 1.2, delay: delayFor(el), ease: "power3.out",
+        { autoAlpha: 0, y: 26 },
+        { autoAlpha: 1, y: 0, duration: 0.95, delay: delayFor(el), ease: "power3.out",
           immediateRender: false,
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
           onComplete: function(){
@@ -171,8 +157,8 @@
        present, harmless where not). */
     gsap.utils.toArray(".sec-head h2").forEach(function(h){
       if (h.closest(".ghero")) return;
-      gsap.fromTo(h, { y: 18 }, {
-        y: 0, duration: 1.2, ease: "power3.out",
+      gsap.fromTo(h, { y: 14 }, {
+        y: 0, duration: 1, ease: "power3.out",
         scrollTrigger: { trigger: h, start: "top 90%", once: true }
       });
     });

@@ -15,8 +15,15 @@ mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function
 document.addEventListener("click",function(e){if(mm.classList.contains("open")&&!mm.contains(e.target)&&!burger.contains(e.target))closeMenu(false);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mm.classList.contains("open"))closeMenu(true);});
 
-/* V3: .rv reveals are owned SOLELY by js-7 (GSAP layer).
-   js-1's duplicate IntersectionObserver + 1600ms force-show removed. */
+/* Reveal on scroll — with a safety fallback so content is never hidden */
+var rvEls=document.querySelectorAll(".rv");
+if(reduced||!("IntersectionObserver" in window)){
+  rvEls.forEach(function(el){el.classList.add("in");});
+}else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0,rootMargin:"600px 0px 600px 0px"});
+  rvEls.forEach(function(el){io.observe(el);});
+  setTimeout(function(){rvEls.forEach(function(el){el.classList.add("in");});},1600);
+}
 
 /* Chart line draw */
 var line=document.getElementById("linePath");
@@ -208,8 +215,6 @@ if(newsForm&&newsOk&&newsEmailEl){
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
   function showStep(n){
     steps.forEach(function(s,i){s.classList.toggle("is-active",i===n-1);s.classList.toggle("is-done",i<n-1);});
-    /* V3: detail card follows the active step (js-8 owns the copy). */
-    if(window.rankioDashStep) window.rankioDashStep(n);
   }
   function scheduleLoop(){
     // r16: the example LOOPS — after the finished state holds briefly
@@ -283,13 +288,34 @@ function onScrollMotion(){
   }
 }
 window.addEventListener("scroll",onScrollMotion,{passive:true}); onScrollMotion();
-/* V3: magnetic dead block removed (was if(false)). */
-/* V3: [data-count] counters are owned SOLELY by js-7 (GSAP layer).
-   js-1's duplicate counter observer removed. */
+/* Magnetic pull removed in the calm polish pass — buttons stay put. */
+if(false){
+  document.querySelectorAll(".magnetic").forEach(function(btn){
+    btn.addEventListener("mousemove",function(e){var r=btn.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*0.18;var y=(e.clientY-r.top-r.height/2)*0.28;btn.style.transform="translate("+x+"px,"+y+"px)";});
+    btn.addEventListener("mouseleave",function(){btn.style.transform="";});
+  });
+}
+/* Animated counters — decoration only. The HTML already carries the final
+   value, so no visitor, screenshot, print or no-JS view ever sees 0.
+   The count-up runs only when scrolled into view, starts near the final
+   value (never from 0), and always ends exactly on the real value. */
+var counters=document.querySelectorAll("[data-count]");
+if(counters.length&&!reduced&&"IntersectionObserver" in window){
+  var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cio.unobserve(en.target);var target=+en.target.getAttribute("data-count");var from=Math.max(1,Math.round(target*0.82));var start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/650,1);en.target.textContent=Math.round(from+(target-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else en.target.textContent=target;}requestAnimationFrame(step);});},{threshold:.4});
+  counters.forEach(function(c){cio.observe(c);});
+}
 
 /* Dashboard pointer tilt — desktop pointers only */
 var dash=document.getElementById("dash");
-/* V3: dash tilt dead block removed (was if(false)). */
+/* Dashboard pointer tilt removed in the calm polish pass. */
+if(false&&dash){
+  dash.addEventListener("mousemove",function(e){
+    var r=dash.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    dash.style.transform="perspective(1100px) rotateY("+(x*4)+"deg) rotateX("+(-y*4)+"deg)";
+    dash.style.transition="transform .18s ease-out";
+  });
+  dash.addEventListener("mouseleave",function(){dash.style.transform="";});
+}
 
 /* === HERO WAVE — the hero mascot actually waves, butter-smooth.
    Three registered frames (same body, only the waving arm differs) crossfade
@@ -340,7 +366,25 @@ if(heroWave&&!reduced){
   }else{ wVisible=true; wStart(); }
 }
 
-/* V3: mascot parallax dead block removed (was if(false)). */
+/* === MASCOT PARALLAX — removed in the calm polish pass: mascot
+   images no longer drift against scroll. Block kept inert. ====== */
+if(false){
+  var pEls=Array.prototype.slice.call(document.querySelectorAll(".mascot-card img"));
+  var pTick=false;
+  function parallax(){
+    pTick=false;
+    var vh=window.innerHeight;
+    pEls.forEach(function(img){
+      var r=img.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80){img.style.transform="";return;}
+      var off=(r.top+r.height/2-vh/2)*-0.028;
+      off=Math.max(-11,Math.min(11,off));
+      img.style.transform="translateY("+off.toFixed(1)+"px)";
+    });
+  }
+  window.addEventListener("scroll",function(){if(!pTick){pTick=true;requestAnimationFrame(parallax);}},{passive:true});
+  parallax();
+}
 
 /* Scroll-spy — highlight the nav link for the section in view */
 var spyLinks=document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
