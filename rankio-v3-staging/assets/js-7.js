@@ -101,6 +101,16 @@
          which V3 removed — the whole dashboard stayed opacity:0.)
          The old .ghero/.gh-panel hero is gone; its classes no longer exist. */
       if (el.closest(".ghero") || el.closest(".gh-panel")) return;
+      /* Iggy audit fix (2026-12-20): the dashboard module — including its tab
+         strip — never animates. It is shown statically, so no transient
+         reveal frame can smear or strike through the tabs. */
+      if (el.classList.contains("dash-mod")) {
+        el.classList.add("gsx-rv");
+        el.classList.remove("rv");
+        el.classList.add("in");
+        gsap.set(el, { clearProps: "transform,opacity,visibility" });
+        return;
+      }
       el.classList.add("gsx-rv");
       el.classList.remove("rv");
       var tw = gsap.fromTo(el,

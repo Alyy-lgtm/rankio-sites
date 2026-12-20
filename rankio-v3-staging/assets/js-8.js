@@ -1,6 +1,7 @@
 /* RANKIO V3 — js-8: interactions added in Phase 02+03.
    - Services dropdown (accessible: keyboard, Escape, focus management)
-   - Hero 2.5D parallax (§18 mascot script, adapted to .v3-hero)
+   - Hero 2.5D parallax (web5new .gh-panel mascot; the old .v3-hero block below
+     is retired — it no-ops when no .v3-hero scene exists)
    - SEO demo: animated search query + illustrative result preview
    - Meta demo: creative-variant switching
    - Dashboard: 6-module tabs + per-step detail card + replay
@@ -45,6 +46,31 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape") close(false);
+  });
+})();
+
+/* ---------- web5new hero 2.5D parallax (pointer depth on the mascot) ----------
+   The V3 hero is gone; the web5new hero (.gh-panel) gets the same gentle
+   pointer parallax the old hero had: mascot drifts against the headline. */
+(function(){
+  var panel = document.querySelector(".gh-panel");
+  if(!panel || reduced) return;
+  var mascot = panel.querySelector(".gh-chev-port");
+  var content = panel.querySelector(".gh-content");
+  var frame = 0;
+  panel.addEventListener("pointermove", function(event){
+    var rect = panel.getBoundingClientRect();
+    var x = (event.clientX - rect.left) / rect.width - 0.5;
+    var y = (event.clientY - rect.top) / rect.height - 0.5;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(function(){
+      if(mascot) mascot.style.transform = "translate3d(" + (x*-8) + "px," + (y*-6) + "px,0)";
+      if(content) content.style.transform = "translate3d(" + (x*5) + "px," + (y*4) + "px,0)";
+    });
+  });
+  panel.addEventListener("pointerleave", function(){
+    if(mascot) mascot.style.transform = "";
+    if(content) content.style.transform = "";
   });
 })();
 
