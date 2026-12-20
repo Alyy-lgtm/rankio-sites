@@ -1,0 +1,366 @@
+
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+var nav=document.getElementById("nav");
+var heroEl=document.querySelector(".ghero")||document.querySelector(".page-hero");function navScrolled(){if(!heroEl)return true;if(heroEl.classList.contains("page-hero"))return true;return window.scrollY>40;}window.addEventListener("scroll",function(){nav.classList.toggle("scrolled",navScrolled())},{passive:true});nav.classList.toggle("scrolled",navScrolled());
+var burger=document.getElementById("burger"), mm=document.getElementById("mobileMenu");
+var BURGER_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+var BURGER_CLOSE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function closeMenu(returnFocus){mm.classList.remove("open");burger.innerHTML=BURGER_ICON;burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");if(returnFocus)burger.focus();}
+if(!window.__menuBound)burger.addEventListener("click",function(e){e.stopPropagation();var open=mm.classList.toggle("open");burger.setAttribute("aria-expanded",open?"true":"false");burger.setAttribute("aria-label",open?"Close menu":"Open menu");burger.innerHTML=open?BURGER_CLOSE:BURGER_ICON;if(open){var firstLink=mm.querySelector("a");if(firstLink)firstLink.focus({preventScroll:true});}});
+mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){closeMenu(false);});});
+document.addEventListener("click",function(e){if(mm.classList.contains("open")&&!mm.contains(e.target)&&!burger.contains(e.target))closeMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mm.classList.contains("open"))closeMenu(true);});
+
+/* V3: .rv reveals are owned SOLELY by js-7 (GSAP layer).
+   js-1's duplicate IntersectionObserver + 1600ms force-show removed. */
+
+/* Chart line draw */
+var line=document.getElementById("linePath");
+if(line){
+  var L=line.getTotalLength();
+  line.style.strokeDasharray=L; line.style.strokeDashoffset=reduced?0:L;
+  if(!reduced&&"IntersectionObserver" in window){
+    var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){line.style.transition="stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1)";line.style.strokeDashoffset=0;io3.disconnect();}});},{threshold:.3});
+    io3.observe(line);
+  } else { line.style.strokeDashoffset=0; }
+}
+
+/* Manifesto word fill on scroll */
+var man=document.getElementById("manifestoText");
+if(man){
+  var words=man.textContent.trim().split(/\s+/);
+  man.setAttribute("aria-label",man.textContent.trim());
+  man.innerHTML=words.map(function(w){var hl=/check|rankings|spend|dashboard/.test(w)?" hl":"";return '<span class="w'+hl+'" aria-hidden="true">'+w+'</span>';}).join(" ");
+  var spans=man.querySelectorAll(".w");
+  function fill(){
+    var r=man.getBoundingClientRect(), vh=window.innerHeight;
+    var p=(vh*0.82-r.top)/(r.height+vh*0.25); p=Math.max(0,Math.min(1,p));
+    var n=Math.floor(p*spans.length+2);
+    spans.forEach(function(s,i){s.classList.toggle("on",i<n);});
+  }
+  if(reduced){spans.forEach(function(s){s.classList.add("on");});}
+  else{window.addEventListener("scroll",fill,{passive:true});fill();}
+}
+
+/* Scenario estimator — all assumptions are set by the visitor */
+var fmt=function(n){if(typeof n!=="number"||!isFinite(n))n=0;return "$"+Math.round(n).toLocaleString("en-US");};
+var safeNum=function(v){var n=parseFloat(v);return isFinite(n)?n:0;};
+var ids=["rVis","rConv","rVal","rLift","rSpend","rRoas"];
+var els={}; ids.forEach(function(i){els[i]=document.getElementById(i);});
+var animTotal={v:4600};
+function calc(){
+  var vis=safeNum(els.rVis.value), conv=safeNum(els.rConv.value)/10, val=safeNum(els.rVal.value), lift=safeNum(els.rLift.value)/100, spend=safeNum(els.rSpend.value), roas=safeNum(els.rRoas.value)/10;
+  document.getElementById("oVis").textContent=vis.toLocaleString("en-US");
+  document.getElementById("oConv").textContent=conv.toFixed(1)+"%";
+  document.getElementById("oVal").textContent="$"+val;
+  document.getElementById("oLift").textContent="+"+els.rLift.value+"%";
+  document.getElementById("oSpend").textContent="$"+spend.toLocaleString("en-US");
+  document.getElementById("oRoas").textContent="$"+roas.toFixed(2);
+  var seoRev=vis*lift*(conv/100)*val;
+  var adsRev=spend*roas;
+  if(!isFinite(seoRev))seoRev=0;
+  if(!isFinite(adsRev))adsRev=0;
+  var total=seoRev+adsRev;
+  var aVis=document.getElementById("aVis"),aConv=document.getElementById("aConv"),aVal=document.getElementById("aVal"),aLift=document.getElementById("aLift"),aSpend=document.getElementById("aSpend"),aRoas=document.getElementById("aRoas");
+  if(aVis)aVis.textContent=vis.toLocaleString("en-US");
+  if(aConv)aConv.textContent=conv.toFixed(1)+"%";
+  if(aVal)aVal.textContent="$"+val.toLocaleString("en-US");
+  if(aLift)aLift.textContent="+"+Math.round(lift*100)+"%";
+  if(aSpend)aSpend.textContent="$"+spend.toLocaleString("en-US");
+  if(aRoas)aRoas.textContent="$"+roas.toFixed(2)+" per $1";
+  document.getElementById("calcSeo").textContent=fmt(seoRev);
+  document.getElementById("calcAds").textContent=fmt(adsRev);
+  document.getElementById("calcYear").textContent=fmt(total*12);
+  var el=document.getElementById("calcTotal"), from=animTotal.v, start=null;
+  function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/450,1);var cur=from+(total-from)*p;el.textContent=fmt(cur*0.6)+" \u2013 "+fmt(cur);if(p<1){requestAnimationFrame(tick);}else{animTotal.v=total;}}
+  if(reduced){el.textContent=fmt(total*0.6)+" \u2013 "+fmt(total);animTotal.v=total;}else{requestAnimationFrame(tick);}
+}
+if(ids.every(function(i){return els[i];})){ids.forEach(function(i){els[i].addEventListener("input",calc);});calc();}
+
+/* FAQ accordion */
+document.querySelectorAll(".faq").forEach(function(f){
+  var btn=f.querySelector(".q"), a=f.querySelector(".a");
+  btn.addEventListener("click",function(){
+    var open=f.classList.contains("open");
+    document.querySelectorAll(".faq.open").forEach(function(o){o.classList.remove("open");o.querySelector(".a").style.maxHeight="0";o.querySelector(".q").setAttribute("aria-expanded","false");});
+    if(!open){f.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";btn.setAttribute("aria-expanded","true");}
+  });
+});
+
+/* Audit form — per-field validation with inline errors and an error
+   summary; delivery stays the honest mailto pattern (opens the visitor's
+   email app; nothing is sent automatically, no fake backend) */
+var form=document.getElementById("auditForm"), ok=document.getElementById("formOk"), copyBtn=document.getElementById("copyBtn"), summary=document.getElementById("formSummary"), submitBtn=document.getElementById("auditSubmit"), lastSummary="";
+var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var errSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>';
+function setFieldError(input,errEl,msg){
+  if(msg){errEl.innerHTML=errSvg+"<span>"+msg+"</span>";errEl.hidden=false;input.setAttribute("aria-invalid","true");}
+  else{errEl.hidden=true;errEl.textContent="";input.removeAttribute("aria-invalid");}
+}
+var fNameEl=document.getElementById("fName"), fEmailEl=document.getElementById("fEmail"), fSiteEl=document.getElementById("fSite");
+var eNameEl=document.getElementById("err-fName"), eEmailEl=document.getElementById("err-fEmail"), eSiteEl=document.getElementById("err-fSite");
+function checkName(){var v=fNameEl.value.trim();return v.length>=2?"":"Please add your name.";}
+function checkEmail(){var v=fEmailEl.value.trim();if(!v)return "Please add your work email.";return emailRe.test(v)?"":"That email address doesn't look complete — check it and try again.";}
+function validSite(v){var t=v.trim();if(!t)return false;try{var u=new URL(/^https?:\/\//i.test(t)?t:"https://"+t);return u.hostname.indexOf(".")>0&&u.hostname.indexOf(" ")<0;}catch(e){return false;}}
+function checkSite(){return validSite(fSiteEl.value)?"":"Please add your website address, like yourwebsite.com.";}
+function bindLive(input,errEl,check){if(!input)return;input.addEventListener("input",function(){if(input.getAttribute("aria-invalid")==="true")setFieldError(input,errEl,check());});input.addEventListener("blur",function(){if(input.value.trim())setFieldError(input,errEl,check());});}
+bindLive(fNameEl,eNameEl,checkName); bindLive(fEmailEl,eEmailEl,checkEmail); bindLive(fSiteEl,eSiteEl,checkSite);
+if(form)form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var checks=[[fNameEl,eNameEl,checkName(),"fName"],[fEmailEl,eEmailEl,checkEmail(),"fEmail"],[fSiteEl,eSiteEl,checkSite(),"fSite"]];
+  var errs=[];
+  checks.forEach(function(c){setFieldError(c[0],c[1],c[2]);if(c[2])errs.push(c);});
+  if(errs.length){
+    summary.innerHTML="<b>Please fix "+(errs.length===1?"this field":errs.length+" fields")+" and try again:</b><ul>"+errs.map(function(c){return '<li><a href="#'+c[3]+'">'+c[2]+"</a></li>";}).join("")+"</ul>";
+    summary.classList.add("show");
+    summary.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(ev){ev.preventDefault();var t=document.getElementById(a.getAttribute("href").slice(1));if(t){t.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});t.focus({preventScroll:true});}});});
+    summary.focus();
+    return;
+  }
+  summary.classList.remove("show"); summary.innerHTML="";
+  var name=fNameEl.value.trim(), email=fEmailEl.value.trim(), site=fSiteEl.value.trim(),
+      svc=document.getElementById("fService").value, bud=document.getElementById("fBudget").value;
+  lastSummary="Free Audit Request — RANKIO\nName: "+name+"\nEmail: "+email+"\nWebsite: "+site+"\nHelp needed: "+svc+"\nMonthly budget range: "+bud;
+  ok.classList.remove("err");
+  ok.classList.add("show");
+  ok.innerHTML="<strong>Request ready, "+name.split(" ")[0]+".</strong> Your email app will open with everything pre-filled — just press send there, and your audit will be prepared within 48 hours.";
+  copyBtn.style.display="inline-flex";
+  var original=submitBtn.innerHTML;
+  submitBtn.disabled=true; submitBtn.innerHTML="Opening your email app…";
+  setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML=original;},1600);
+  var mail=document.createElement("a");
+  mail.href="mailto:hello@rankio.agency?subject="+encodeURIComponent("Free Audit Request — "+site)+"&body="+encodeURIComponent(lastSummary+"\n\nPlease send my free SEO and Meta Ads audit.");
+  mail.style.display="none";
+  document.body.appendChild(mail);
+  mail.click();
+  document.body.removeChild(mail);
+});
+if(copyBtn)copyBtn.addEventListener("click",function(){
+  if(navigator.clipboard&&lastSummary){navigator.clipboard.writeText(lastSummary).then(function(){copyBtn.textContent="Copied ✓";setTimeout(function(){copyBtn.textContent="Copy Details";},2000);});}
+});
+
+/* Newsletter form — inline field error + the same honest mailto pattern:
+   opens the visitor's email app with the subscribe request pre-filled */
+var newsForm=document.getElementById("newsForm"), newsOk=document.getElementById("newsOk"), newsEmailEl=document.getElementById("newsEmail"), newsErrEl=document.getElementById("err-newsEmail"), newsSubmit=document.getElementById("newsSubmit");
+if(newsForm&&newsOk&&newsEmailEl){
+  function checkNewsEmail(){var v=newsEmailEl.value.trim();if(!v)return "Please add your email address.";return emailRe.test(v)?"":"That email address doesn't look complete — check it and try again.";}
+  newsEmailEl.addEventListener("input",function(){if(newsEmailEl.getAttribute("aria-invalid")==="true")setFieldError(newsEmailEl,newsErrEl,checkNewsEmail());});
+  newsForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var msg=checkNewsEmail();
+    setFieldError(newsEmailEl,newsErrEl,msg);
+    if(msg){newsEmailEl.focus();return;}
+    var em=newsEmailEl.value.trim();
+    newsOk.classList.remove("err");
+    newsOk.classList.add("show");
+    newsOk.innerHTML="<strong>Almost done.</strong> Your email app will open with your subscribe request pre-filled — just press send there.";
+    
+    newsSubmit.disabled=true;
+    setTimeout(function(){newsSubmit.disabled=false;},1600);
+    var nm=document.createElement("a");
+    nm.href="mailto:hello@rankio.agency?subject="+encodeURIComponent("Newsletter subscribe")+"&body="+encodeURIComponent("Please subscribe this email address to the RANKIO newsletter:\n"+em);
+    nm.style.display="none";
+    document.body.appendChild(nm);
+    nm.click();
+    document.body.removeChild(nm);
+  });
+}
+
+
+/* === DASHBOARD C — static 3D tilt (r15 revert, 2026-12-12) ===
+   Single card, standing in a FIXED 3D tilt (rotateX/rotateY live in
+   CSS on .dash-c-wrap — no JS transform, no scroll-scrub, no settle
+   animation, no re-entry replay, no Play-replay tilt). Finished
+   static state on load; Play replays the steps/tasks/bar to the
+   finished state, then the example LOOPS (r16) — content only,
+   the card itself never moves).
+   r18 (2026-12-14): the loop NEVER started on its own — start() was
+   only called from the Play button, so the card sat finished forever
+   unless the visitor pressed Play. Now it auto-starts when the
+   dashboard scrolls into view, and a hidden tab re-arms the loop
+   instead of killing it. */
+(function(){
+  var dashEl=document.getElementById("dash"); if(!dashEl) return;
+  var steps=Array.prototype.slice.call(dashEl.querySelectorAll(".flow-step"));
+  var tasks=Array.prototype.slice.call(dashEl.querySelectorAll(".dash-c-task"));
+  var barFill=document.getElementById("dashCBarFill");
+  function setStaticDone(){
+    steps.forEach(function(s,i){s.classList.toggle("is-active",i===4);s.classList.toggle("is-done",i<4);});
+    tasks.forEach(function(t){t.classList.add("done");});
+    if(barFill)barFill.style.width="50%";
+  }
+  // Original dashboard behaviour (kept, r15): reduced-motion users get
+  // the finished static state with Play hidden; everyone else gets the
+  // original step/Play replay. The TILT itself never animates.
+  if(reduced){ setStaticDone(); var pb0=document.getElementById("flowPause"); if(pb0)pb0.style.display="none"; return; }
+  var gen=0, timers=[];
+  var userPaused=true;
+  var atEnd=false, autoStarted=false;
+  var pauseBtn=document.getElementById("flowPause"), pauseText=document.getElementById("flowPauseText"), pauseIcon=document.getElementById("flowPauseIcon");
+  var ICON_PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>', ICON_PLAY='<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
+  function syncPauseBtn(){if(!pauseBtn)return;pauseBtn.setAttribute("aria-pressed",userPaused?"true":"false");pauseBtn.setAttribute("aria-label",userPaused?"Play the animated example":"Pause the animated example");if(pauseText)pauseText.textContent=userPaused?"Play":"Pause";if(pauseIcon)pauseIcon.innerHTML=userPaused?ICON_PLAY:ICON_PAUSE;}
+  function isPaused(){return userPaused;}
+  function later(ms,fn){var g=gen;function attempt(){if(g!==gen)return;if(isPaused()){var pid=setTimeout(attempt,240);timers.push(pid);return;}fn();}var id=setTimeout(attempt,ms);timers.push(id);}
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+  function showStep(n){
+    steps.forEach(function(s,i){s.classList.toggle("is-active",i===n-1);s.classList.toggle("is-done",i<n-1);});
+    /* V3: detail card follows the active step (js-8 owns the copy). */
+    if(window.rankioDashStep) window.rankioDashStep(n);
+  }
+  function scheduleLoop(){
+    // r16: the example LOOPS — after the finished state holds briefly
+    // it starts again from step 1. Any user action (Play, pause, step
+    // click) cancels the pending restart via gen++.
+    // r18: a hidden tab must NOT swallow the restart — if the tab is
+    // hidden when the timer fires, re-arm instead of dropping it.
+    var g=gen;
+    var id=setTimeout(function(){
+      if(g!==gen)return;
+      if(document.hidden){ scheduleLoop(); return; }
+      if(atEnd && userPaused){ start(); }
+    }, 5200);
+    timers.push(id);
+  }
+  function start(){
+    gen++; clearTimers(); userPaused=false; atEnd=false; autoStarted=true; syncPauseBtn();
+    steps.forEach(function(s){s.classList.remove("is-active","is-done");});
+    tasks.forEach(function(t){t.classList.remove("done");});
+    if(barFill)barFill.style.width="0%";
+    showStep(1);
+    tasks.forEach(function(t,idx){ later(900+idx*420,function(){t.classList.add("done");}); });
+    if(barFill)later(900,function(){barFill.style.width="50%";});
+    later(1600,function(){showStep(2);});
+    later(2400,function(){showStep(3);});
+    later(3200,function(){showStep(4);});
+    later(4000,function(){showStep(5);setStaticDone();atEnd=true;userPaused=true;syncPauseBtn();scheduleLoop();});
+  }
+  function stop(){ gen++; clearTimers(); }
+  if(pauseBtn){pauseBtn.addEventListener("click",function(){if(userPaused){start();}else{userPaused=true;syncPauseBtn();stop();}});syncPauseBtn();}
+  steps.forEach(function(s){s.style.cursor="pointer";s.setAttribute("role","button");s.setAttribute("tabindex","0");s.setAttribute("aria-label","Show step "+(s.getAttribute("data-step")||"")+" of the dashboard example");function go(){userPaused=true;atEnd=false;autoStarted=true;syncPauseBtn();stop();setStaticDone();showStep(parseInt(s.getAttribute("data-step"),10)||1);}s.addEventListener("click",go);s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){ stop(); return; }
+    // r18: coming back to the tab RESUMES instead of freezing — a run
+    // that was playing restarts from step 1; a finished example
+    // re-arms its loop restart. A user-paused example stays paused.
+    if(atEnd && userPaused){ scheduleLoop(); }
+    else if(!userPaused){ start(); }
+  });
+  // r18 AUTO-START: before this, nothing ever called start() on load,
+  // so the card sat on the finished state forever unless the visitor
+  // pressed Play. Now it starts the first time the dashboard scrolls
+  // into view (reduced-motion users keep the static state — they
+  // returned early above). Once started it loops on its own.
+  if("IntersectionObserver" in window){
+    var dashIO=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        dashIO.disconnect();
+        if(!autoStarted && userPaused){ autoStarted=true; start(); }
+      });
+    },{threshold:.25});
+    dashIO.observe(dashEl);
+  } else if(userPaused){ autoStarted=true; start(); }
+  setStaticDone();
+})();
+
+
+/* === Motion system JS — scroll progress, process line, counters ===
+   (Cursor glow and card spotlight retired in the consolidation pass:
+   their markup, CSS and listeners are gone; magnetic pull and the
+   dashboard tilt were already disabled and stay off.) */
+var prog=document.getElementById("scrollProgress"), procLine=document.getElementById("procLine");
+function onScrollMotion(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  if(prog&&max>0) prog.style.width=(h.scrollTop/max*100)+"%";
+  if(procLine){
+    var pr=procLine.parentElement.getBoundingClientRect(), vh=window.innerHeight;
+    var pp=Math.max(0,Math.min(1,(vh*0.85-pr.top)/(pr.height+vh*0.3)));
+    procLine.parentElement.style.setProperty("--proc-p",pp.toFixed(4));
+  }
+}
+window.addEventListener("scroll",onScrollMotion,{passive:true}); onScrollMotion();
+/* V3: magnetic dead block removed (was if(false)). */
+/* V3: [data-count] counters are owned SOLELY by js-7 (GSAP layer).
+   js-1's duplicate counter observer removed. */
+
+/* Dashboard pointer tilt — desktop pointers only */
+var dash=document.getElementById("dash");
+/* V3: dash tilt dead block removed (was if(false)). */
+
+/* === HERO WAVE — the hero mascot actually waves, butter-smooth.
+   Three registered frames (same body, only the waving arm differs) crossfade
+   in a loop: mid → out → high → out → mid …, 600ms per step (~2.4s a wave),
+   with long 340ms ease-in-out crossfades (CSS) so the frames blend into one
+   moving arm instead of snapping. A gentle bob/sway on the whole stack
+   (waveBob, CSS) runs underneath the frame cycle. The cycler starts only
+   after all three frames are fully decoded, pauses while the hero is
+   off-screen, and reduced motion keeps the static mid frame. */
+var heroWave=document.getElementById("heroWave");
+if(heroWave&&!reduced){
+  var wImgs={}, wList=[];
+  heroWave.querySelectorAll("img.wf").forEach(function(im){
+    wImgs[im.getAttribute("data-wf")]=im;
+    wList.push(im);
+  });
+  var wSeq=["mid","out","high","out"], wIdx=0, wTimer=null, wReady=false, wVisible=false;
+  var wShow=function(name){
+    Object.keys(wImgs).forEach(function(k){wImgs[k].classList.toggle("is-on",k===name);});
+  };
+  var wStart=function(){
+    if(wTimer||!wReady||!wVisible) return;
+    wTimer=setInterval(function(){ wIdx=(wIdx+1)%wSeq.length; wShow(wSeq[wIdx]); },600);
+  };
+  var wStop=function(){
+    if(wTimer){clearInterval(wTimer); wTimer=null;}
+    wIdx=0; wShow("mid");
+  };
+  /* Preload + fully decode every frame before the cycle is allowed to run,
+     so no frame ever pops in half-decoded on a phone GPU. */
+  Promise.all(wList.map(function(im){
+    if(typeof im.decode==="function"){ return im.decode().catch(function(){ return null; }); }
+    return new Promise(function(res){
+      if(im.complete&&im.naturalWidth){ res(); return; }
+      var pre=new Image();
+      pre.onload=function(){ res(); };
+      pre.onerror=function(){ res(); };
+      pre.src=im.getAttribute("src");
+    });
+  })).then(function(){ wReady=true; wStart(); });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ wVisible=true; wStart(); }
+        else{ wVisible=false; wStop(); }
+      });
+    },{threshold:0.05}).observe(heroWave);
+  }else{ wVisible=true; wStart(); }
+}
+
+/* V3: mascot parallax dead block removed (was if(false)). */
+
+/* Scroll-spy — highlight the nav link for the section in view */
+var spyLinks=document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+function setSpy(id){
+  spyLinks.forEach(function(a){
+    var on=a.getAttribute("href")==="#"+id;
+    a.classList.toggle("active",on);
+    if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+  });
+}
+if(spyLinks.length&&"IntersectionObserver" in window){
+  var spyObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setSpy(en.target.id);});},{rootMargin:"-38% 0px -55% 0px"});
+  ["services","signals","results","process","pricing","faq"].forEach(function(id){var sec=document.getElementById(id);if(sec)spyObs.observe(sec);});
+}
+
+/* Social links: Instagram is live (@getrankio) and links out for
+   real. The remaining profiles are placeholders until they exist —
+   keep them visible but stop them navigating to the top of the page */
+document.querySelectorAll('.foot-social a[href="#"]').forEach(function(a){
+  a.setAttribute("aria-disabled","true");
+  a.addEventListener("click",function(e){e.preventDefault();});
+});
+})();
