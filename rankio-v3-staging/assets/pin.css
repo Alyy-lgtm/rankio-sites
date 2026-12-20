@@ -1,0 +1,90 @@
+/* ============================================================
+   RANKIO V3 — Pinterest-pin polish (shape + motion language)
+   Loaded AFTER site.css and hero.css on every page.
+   The pin contributes SHAPE + MOTION only: soft rounded cards,
+   pill outline buttons, eyebrow accents, wavy dividers, the
+   three-card pattern, a wavy-topped newsletter banner.
+   Palette stays RANKIO gold / ivory / espresso. No copy, price,
+   link, form or hero change lives in this file.
+   ============================================================ */
+
+/* ---- 3. Soft rounded card language (pin's soft rounded cards) ---- */
+.work-card,
+.bento-cell,
+.v3-price-card,
+.control-card,
+.v3-demo,
+.dash-mod,
+.ind-panel,
+.v3-audit-preview,
+.expect,
+.v3-sample-report,
+.v3-method-cell,
+.why-card {
+  border-radius: 28px;
+  box-shadow: 0 24px 48px -24px rgba(40, 28, 20, .20), 0 4px 14px rgba(40, 28, 20, .06);
+}
+.work-card:hover { box-shadow: 0 30px 56px -24px rgba(40, 28, 20, .28), 0 6px 16px rgba(40, 28, 20, .08); }
+
+/* ---- 4. Eyebrow labels: pin-style small gold dash before the label ----
+   (.kicker keeps its existing numbered gold "01 —" prefix, which is
+   already the pin's small coloured accent; .v3-kicker had none.) */
+.v3-kicker { display: inline-flex; align-items: center; gap: 10px; }
+.v3-kicker::before {
+  content: ""; width: 22px; height: 2px; border-radius: 2px;
+  background: var(--gold); flex: none;
+}
+
+/* ---- 3. Pill-shaped OUTLINE buttons for secondary CTAs (pin LEARN MORE) ----
+   Primary "Get My Free Audit" / "Request My Free Audit" buttons and the
+   hero CTA are NOT touched. */
+a.pin-pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .78rem 1.5rem; min-height: 48px;
+  border: 1.5px solid var(--gold); border-radius: 999px;
+  background: transparent; color: var(--gold-deep);
+  font-size: .82rem; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+a.pin-pill:hover,
+a.pin-pill:focus-visible { background: var(--champagne); border-color: var(--gold-deep); color: var(--gold-deep); }
+a.pin-pill .arr { transition: transform .2s ease; }
+a.pin-pill:hover .arr { transform: translate(2px, -2px); }
+/* Beat the site's underlined .v3-int-more a rule (same specificity, later file). */
+.v3-int-more a.pin-pill { text-decoration: none; }
+
+/* ---- 5. Wavy section dividers (RANKIO gold/ivory, not the pin's blue) ---- */
+.pin-wave { display: block; height: 28px; overflow: hidden; line-height: 0; }
+.pin-wave svg { display: block; width: 100%; height: 28px; }
+
+/* ---- 6. Plans preview: pin "Unique Characters" three-card pattern ----
+   Illustration top, bold coloured name, small text. Prices, plan names,
+   descriptions and links are untouched; only presentation changes. */
+.price-preview .v3-price-card { padding: 20px 20px 28px; }
+.pin-plan-ill {
+  display: grid; place-items: center;
+  background: var(--champagne); border-radius: 20px;
+  margin: 0 0 18px; padding: 16px 12px 8px; min-height: 132px;
+}
+.pin-plan-ill img { height: 118px; width: auto; max-width: 100%; object-fit: contain; }
+.price-preview .v3-price-plan { color: var(--gold-deep); font-weight: 800; }
+
+/* ---- 7. Newsletter banner: pin wavy-topped banner, RANKIO gold/espresso ----
+   A gold wavy ribbon crowns the dark banner. It sits in the card's own
+   top padding zone (20px desktop / 14px mobile), so nothing is clipped
+   by .lf-card's overflow:hidden and no layout shifts. Content, form,
+   validation and the honest note are untouched. */
+footer .lf-news { position: relative; }
+footer .lf-news::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px;
+  border-radius: 14px 14px 0 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%2020'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%23C78B00'/%3E%3Cstop%20offset='.5'%20stop-color='%23E6A817'/%3E%3Cstop%20offset='1'%20stop-color='%23C78B00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M0,0%20H1440%20V5%20C1200,17%20960,1%20720,7%20C480,13%20240,1%200,7%20Z'%20fill='url(%23g)'/%3E%3C/svg%3E") no-repeat center bottom / 100% 100%;
+}
+@media (max-width: 820px) {
+  footer .lf-news::before { top: -14px; height: 14px; }
+}
+
+/* Reduced motion: the wave ribbon and rounded cards are static, so they
+   stay; the glide-up reveals are owned by js-7, which already returns
+   early on prefers-reduced-motion. */

@@ -17,7 +17,7 @@
     /* ---------- Lenis buttery smooth scroll, driven by GSAP's ticker ---------- */
     var coarse = window.matchMedia("(pointer: coarse)").matches;
     var lenis = coarse ? null : new Lenis({
-      lerp: 0.09,
+      lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.4
@@ -114,8 +114,8 @@
       el.classList.add("gsx-rv");
       el.classList.remove("rv");
       var tw = gsap.fromTo(el,
-        { autoAlpha: 0, y: 26 },
-        { autoAlpha: 1, y: 0, duration: 0.95, delay: delayFor(el), ease: "power3.out",
+        { autoAlpha: 0, y: 32 },
+        { autoAlpha: 1, y: 0, duration: 1.2, delay: delayFor(el), ease: "power3.out",
           immediateRender: false,
           scrollTrigger: { trigger: el, start: "top 92%", once: true },
           onComplete: function(){
@@ -171,8 +171,8 @@
        present, harmless where not). */
     gsap.utils.toArray(".sec-head h2").forEach(function(h){
       if (h.closest(".ghero")) return;
-      gsap.fromTo(h, { y: 14 }, {
-        y: 0, duration: 1, ease: "power3.out",
+      gsap.fromTo(h, { y: 18 }, {
+        y: 0, duration: 1.2, ease: "power3.out",
         scrollTrigger: { trigger: h, start: "top 90%", once: true }
       });
     });
