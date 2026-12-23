@@ -1,0 +1,33 @@
+.rk-off{display:none!important}
+.rk-s{background:#1f140b;color:#f6ead6;padding:88px 20px;overflow:hidden}
+.rk-s h2{color:#fff;text-align:center;font:700 clamp(28px,4.5vw,46px)/1.15 Sora,sans-serif;margin:0 0 40px}
+.rk-in{max-width:980px;margin:auto}
+.rk-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rk-row:nth-of-type(even) .rk-tx{order:2}
+.rk-tx h3{color:#f0b429;font:700 24px Sora,sans-serif;margin:0 0 10px}
+.rk-tx p{color:#cdbb9e;margin:0}
+.rk-card{background:#2a1c11;border:1px solid #4a321d;border-radius:16px;padding:16px;box-shadow:0 24px 50px #0007;opacity:0;transform:perspective(900px) rotateX(14deg) translateY(40px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rk-row.on .rk-card{opacity:1;transform:none}
+.rk-card small{color:#a8957a}
+.rk-card div{background:#1f140b;border-radius:10px;padding:11px 12px;margin-top:8px;font-size:14px}
+.rk-card div::before{content:"•";color:#f0b429;margin-right:10px}
+.rk-wire{display:block;width:100%;height:90px}
+.rk-wire path{fill:none;stroke:#e3a81c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.rk-wire:has(+ .rk-row.on) path{stroke-dashoffset:0}
+.rk-mq{display:flex;gap:14px;width:max-content;margin-bottom:14px;animation:rkmq 45s linear infinite}
+.rk-mq.rev{animation-direction:reverse}
+.rk-mq:hover{animation-play-state:paused}
+.rk-mq p{width:270px;margin:0;padding:18px;border-radius:14px;background:#2a1c11;border:1px solid #4a321d}
+@keyframes rkmq{to{transform:translateX(calc(-50% - 7px))}}
+.rk-faq{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.rk-faq canvas{width:100%;height:340px}
+.rk-faq details{border-bottom:1px solid #4a321d;padding:16px 0}
+.rk-faq summary{cursor:pointer;font-weight:600}
+.rk-faq details p{color:#cdbb9e}
+@media(max-width:640px){
+ .rk-row,.rk-faq{grid-template-columns:1fr;gap:18px}
+ .rk-row:nth-of-type(even) .rk-tx{order:0}
+ .rk-wire{height:64px}
+ .rk-faq canvas{height:220px}
+}
+@media(prefers-reduced-motion:reduce){.rk-mq{animation:none}.rk-card{opacity:1;transform:none;transition:none}.rk-wire path{stroke-dashoffset:0}}
