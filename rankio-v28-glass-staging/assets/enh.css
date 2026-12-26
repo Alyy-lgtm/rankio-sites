@@ -1,0 +1,44 @@
+.kx{padding:88px 20px}.kx.dk{background:#1f140b;color:#f6ead6}
+.kx h2,.ban h2{text-align:center;font-size:clamp(34px,5vw,54px);margin:0;text-wrap:balance}
+.kx.dk h2,.ban h2{color:#fff}
+.kx h2::after{content:'';display:block;width:0;height:3px;background:#e3a81c;margin:16px auto 36px;transition:width 1s}.kx h2.on::after{width:90px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1040px;margin:auto}
+.kc{background:#fff;color:#3d2b1c;border:1px solid #eadcc0;border-radius:20px;padding:28px;transition:translate .35s,box-shadow .35s,border-color .35s}
+.kc:hover{translate:0 -8px;border-color:#e3a81c;box-shadow:0 22px 44px #8a5a0926}
+.dk .kc{background:#2a1c11;color:#f6ead6;border-color:#4a321d}
+.kc h3{font:700 20px/1.35 Manrope,sans-serif;margin:0 0 10px;color:inherit}.kc p{margin:0}
+.kl{display:block;width:max-content;max-width:100%;margin:32px auto 0;background:#e3a81c;color:#1f140b;border-radius:40px;padding:14px 28px;font-weight:700;text-decoration:none}
+.ks{list-style:none;counter-reset:s;padding:24px 0 0;max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;position:relative}
+.ks::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:#e3a81c;scale:0 1;transform-origin:left;transition:scale 1.6s}.ks.on::before{scale:1}
+.ks li{counter-increment:s}.ks li::before{content:'0' counter(s);display:block;font:400 34px Manrope,sans-serif;color:#c48a06}
+.ks b{display:block;font:700 17px Manrope,sans-serif}
+.ban{position:relative;overflow:hidden;max-width:1040px;margin:64px auto;width:calc(100% - 32px);background:#8a5a09;color:#fff;border-radius:28px;padding:60px 24px;text-align:center}
+.ban p{margin:16px 0 0}.ban .kl{background:#fff}
+.kl{position:relative;overflow:hidden}
+.gh-panel .gh-content{overflow:visible!important;clip-path:none!important}
+.gh-panel .gh-blurb-short{position:static!important;max-width:min(380px,82vw);width:auto!important;margin:14px 0 0;font-size:16px!important;line-height:1.5;text-transform:none!important;letter-spacing:0!important;transform:none!important}
+.gh-panel .gh-cta{background:#241a12!important;border-color:#241a12!important;color:#fff!important}
+html body footer .lf-social{margin-left:0!important;padding:4px 0!important;overflow:visible!important}
+html body footer .lf-social a{margin:0!important;translate:none}
+main h1 em{font-style:normal;color:#8a5a09}
+.kl{transition:translate .3s,box-shadow .3s}.kl:hover{translate:0 -3px;box-shadow:0 14px 30px #0003}
+.gh-panel .gh-chev-port{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{translate:0 14%;opacity:0}}
+.ub{max-width:640px;margin:36px auto;padding:0 20px;text-align:center}.ub label{font:800 22px Manrope,sans-serif;color:#241a12}
+.ub div{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.ub input{flex:1 1 220px;min-width:0;border:1.5px solid #c9a66b;border-radius:40px;padding:15px 22px;font:16px Manrope,sans-serif;background:#fff;color:#241a12}
+.ub button{flex:1 1 auto;border:0;border-radius:40px;background:#241a12;color:#fff;padding:15px 24px;font:700 15px Manrope,sans-serif;cursor:pointer}
+.kn{text-align:center;margin:-16px 0 28px;opacity:.8}
+.scan{position:relative;overflow:hidden;max-width:560px;margin:auto;background:#faf6ee;color:#241a12;border-radius:18px;padding:18px}
+.sb{height:14px;border-radius:7px;background:#e6dac2;margin:10px 0;width:60%}
+.sp{position:relative;display:flex;align-items:flex-end;min-height:74px;margin:14px 0;border:2px solid #e6dac2;border-radius:12px;padding:10px;transition:border-color .4s}
+.sp span{background:#8a2a12;color:#fff;border-radius:30px;padding:6px 14px;font:700 13px Manrope,sans-serif;margin-left:auto;opacity:0;translate:0 8px;transition:.45s}
+.scan.on .sp{border-color:#c48a06}.scan.on .sp span{opacity:1;translate:0}
+.scan.on .sp:nth-of-type(1),.scan.on .sp:nth-of-type(1) span{transition-delay:.5s}
+.scan.on .sp:nth-of-type(2),.scan.on .sp:nth-of-type(2) span{transition-delay:1.2s}
+.scan.on .sp:nth-of-type(3),.scan.on .sp:nth-of-type(3) span{transition-delay:1.9s}
+.beam{position:absolute;left:0;right:0;top:0;height:3px;background:#e3a81c;box-shadow:0 0 22px 7px #e3a81c88;opacity:0}
+.scan.on .beam{animation:beam 2.6s ease-in-out forwards}
+@keyframes beam{5%,90%{opacity:1}100%{top:100%;opacity:0}}
+.pv{font:800 40px Manrope,sans-serif;color:#8a5a09;margin:6px 0 10px!important}
+@media(prefers-reduced-motion:reduce){.gh-panel .gh-chev-port,.scan.on .beam{animation:none}}
