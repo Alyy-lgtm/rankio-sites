@@ -1,0 +1,25 @@
+/* RANKIO v11 — mobile hero restored to Website 5 Pro Hero geometry, same-to-same.
+   The glass line had moved the CTA + blurb INSIDE .gh-content and re-positioned
+   them with a calc() top; at 390px that put the button 147px too low, shrank the
+   headline 105px -> 74px, and crowded the mascot's face (button-to-eye gap half
+   the reference). The CTA + blurb are panel children again (see index.html),
+   so the Website 5 values below apply exactly. Desktop untouched. */
+@media (max-width:640px){
+  .gh-panel>.gh-content{top:9.5%!important;left:4%!important}
+  .gh-panel .gh-headline{font-size:27cqw!important;transform:scaleX(.82)!important;transform-origin:left top!important}
+  .gh-panel>.gh-cta{left:4%!important;top:41%!important;min-height:46px!important;padding:6px 7px 6px 20px!important;gap:12px!important;font-size:11px!important;letter-spacing:.14em!important;background:rgba(250,246,238,.07)!important;border:1.5px solid rgba(250,246,238,.9)!important;color:#FAF6EE!important}
+  .gh-panel>.gh-cta .gh-chip{width:32px!important;height:32px!important}
+  .gh-panel>.gh-blurb-short{left:79.5%!important;top:9.3%!important;width:19.5%!important;font-size:8.6px!important;line-height:1.45!important;letter-spacing:.06em!important}
+  .gh-panel>.gh-chev-port{background-size:128cqw auto,105cqw 82cqh!important;background-position:right -13cqw bottom -1cqh,left -14cqw bottom -10cqh!important}
+}
+/* Header tagline back, like Website 5. glass.css hides it with
+   `header#nav .logo-tag` (specificity 1,1,1), so this must match
+   that selector exactly to win as the later stylesheet. */
+header#nav .logo-tag{display:block!important}
+
+/* Header TRANSPARENT — Alyy's order 2026-12-28 ("Transparent wahe hoo"):
+   no solid/frosted pill. The logo + menu float directly over the hero,
+   gold showing through. Beats glass.css `header#nav` (same 1,1,1, later file)
+   and perf.css `#nav` blur (lower specificity 1,0,0) on every state. */
+header#nav,header#nav.on-hero,header#nav.on-dark{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+header#nav::after{display:none!important}
