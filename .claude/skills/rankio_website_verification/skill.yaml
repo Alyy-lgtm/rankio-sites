@@ -1,0 +1,48 @@
+name: rankio_website_verification
+title: RANKIO Website Verification
+description: Verify a RANKIO website change on the live files at the user's actual phone widths before claiming it is fixed or live, with staging first.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:e6ac82ea-faa3-4419-8133-b8b91acb7c4c
+  - message:ab8efaa4-0c95-4050-8f37-e054e910b977
+  - message:01a27495-4c95-7522-a2c1-02ca8dc411a5
+  - message:01a274b8-f2d5-75d2-8ac6-62068ffabb1d
+  - message:01a27600-ebde-7f4d-a0a5-6f3923cf84ce
+  - message:a899dc64-de7d-474e-a51f-8fa5998b988d
+  - message:3212dfb6-486a-490a-84f3-d646b8c1b4db
+  - message:01a28412-128f-7287-8219-9a8cff58e2be
+  - message:8a28004e-4af2-40fd-b335-3e447a7328d2
+  - message:01a28630-1a01-7a4a-b3a8-23c85dae9a3a
+  - message:a1d31fbc-9bb6-4879-bfda-4cc4becdaa61
+  - message:36f4f64a-3ff2-40d2-b646-bd72557ba8b1
+  - message:50ad8a54-ad84-4489-bcf0-a75afd9cc0d2
+  - message:e1c58f11-a581-438d-9115-f9b7ebc3d4b8
+  - message:2b504f12-52d1-46c0-9993-df5bcfc70130
+  - message:45b7cbc3-fe66-4844-acac-958b08e156b3
+  - message:1be2dc3c-8557-484d-855f-43224c0eaf14
+  - ~/workspace/custom-skills/rankio_website_verification/history.md
+  - ~/memory/topics/rankio-website-final.md
+  - message:03221b0c-1c9c-4889-9cc9-495378ab8aab
+  - message:162e9878-0846-4d64-9c7a-d76070b8386d
+  - message:assistant-msg-01a2ad3e-0038-7283-b425-3416c182eba4
+  - subagent-progress:01a2ad3e-0038-7283-b425-3416c182eba4:completion:365ba98f-bf27-4867-91b2-13d3c48eb6f5
+  - message:assistant-msg-177e5669-b35f-7f89-ec45-c15dfc8af02c
+  - message:0af84186-1717-4ce3-9bbe-80d94d26e8d5
+  - message:12e17c1d-4c1d-402f-aa97-ad7ed69e44b3
+  - message:2d067fe5-1f20-45ed-8117-5dbac1c30a00
+  - message:2fea428e-e730-40a8-b69a-4c902f7ae6a2
+  - message:assistant-msg-01a2b45f-9758-7dea-87fb-904bbb743016
+  - message:assistant-msg-acaa216a-82e1-483c-9011-053f89229a50
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Over the window, every RANKIO website fix is verified on the live files at 980px before it is claimed fixed, every contrast claim covers a full-element scan at 390px and 980px, every motion claim is proven with motion proof, every size change is visibly large on his phone, every loop claim is proven by timing step 1 to step 5 and back to step 1, every live claim matches its own live check output, every measurement is taken on a settled page against the runtime DOM, every duplicate claim is proven against the reference image, every same-to-same order is proven by a diff that only the ordered region changed, every logo is verified by hash against the locked r18 logo, every artifact that appears in his screenshot but in no render is reported plainly with a fresh screenshot requested, every reference font is matched by rendering candidates side by side, every interrupted push is checked live before retrying, every file collected from a chat is confirmed by two consecutive identical reads, every change reaches the user through staging first, every full-website-view PDF is built from the version the user named as current, every desktop-width capture is verified at desktop width before it is assembled, a page that looks old is hash-matched against live staging before it is re-captured, every override stylesheet is proven to win by a computed-style probe, every scroll-triggered element is proven by a jump-scroll probe rather than a full-page capture, every link audit strips query strings before counting broken links, every whole-folder removal is asked for in one approval covering the whole folder before anything is deleted, no next-oldest staging is presented as the latest after a removal until he says which interface he wants, and every binary file excluded from a staged ZIP is named to him with what it was for. If no RANKIO website change happens in the window the result is inconclusive rather than a failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'RANKIO website fixes kept failing the same way: a defect visible at the user phone width but not at the width checked, code presence mistaken for running behavior, and a sampled audit passing while unreadable text stayed on his phone. The Dec 17 staging rounds added four more forms: a live claim announced while its own check returned zero, verify scripts reporting false failures from unsettled pages and source markup, code-rebuilt panels claimed as duplicates and rejected on his phone, and a build judged from screenshots that predated its link. The Dec 19 Arena V2.0 staging added a stale chat read that returned a different plans.html variant, caught only because two consecutive reads agreed on the current version. The Dec 20 V3 round added four more forms: a build that inherited a leftover logo and fonts from an older round, an artifact in his screenshot that no clean render reproduces, a reference font matched only by rendering candidates side by side, and a push killed mid-call by a runtime restart that had to be checked live before retrying. The pin staging and the Nano Banana kit followed the same staging-first workflow. The Dec 25 PDF arc added three more forms: a full-website-view PDF built from the old live r18 when the user had asked for the current ZIP-updated site, a desktop capture rendered at 672px mobile width by the device browser, and service pages that looked old in a correct capture because the ZIP had only restyled the home page, which a hash-match proved. The Dec 25 v28 classic rebuild added three more forms: an override stylesheet linked mid-cascade that lost every tie-rule, scroll-triggered labels judged missing from a full-page capture that never reached them, and a link audit that counted query strings as broken links. The v26 and v27 stagings also confirmed a README replace-live instruction is never followed without an explicit order. The Dec 26 to 27 removals added three more forms: a whole-folder deletion that asked for approval file by file, about 61 cards across v28 and v27, until Alyy said to ask for approvals together; the next-oldest staging sent as the latest right after a removal, which he then ordered removed too; and binary files in a staged ZIP that the snapshot push rejects, excluded from v28-glass with the exclusion told to him plainly. The incident history behind each rule is in history.md beside this file. Skill search shows no website verification skill. live_page_checks covers product price and stock at a store, verification_before_completion is a generic evidence gate with no viewport or live file method, and rankio_reels covers reels only. This skill turns the proven live file download, 980px first render, timed loop proof and staging first workflow into a reusable method, so the next website fix is not misdiagnosed as cache or passed on code presence alone.'
+  review_after: 2027-01-26T02:34:00.000000+00:00
+  reviewed_at: 2026-12-27T02:34:00.000000+00:00
+  run_id: sirun_20261227_rankio_removals

@@ -1,0 +1,23 @@
+name: design_system_extraction
+title: Design System Extraction
+description: Extract a live website's full design system (colours, fonts, spacing, shadows, motion, components) with Designlang, using the system Chrome route that works on this VM.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a280d3-33c6-7fc6-af73-1f8f2986031b
+  - message:01a280d6-2cdc-7c84-9a38-2ad667b091e0
+  - message:220d5401-1449-463a-ace1-5f76e116462b
+  - ~/workspace/custom-skills/design_system_extraction/history.md
+  - ~/memory/topics/rankio-website-final.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 30 days every Designlang extraction runs with the system Chrome route, completes without an install-browser attempt, and yields token files that are read before any design is applied. If no extraction happens in the window the result is inconclusive rather than a failure.
+    window_days: 30
+  needs_review: false
+  rationale: 'Designlang was used for the first time on 2026-12-17 to extract the omnirush.ai design system for the RANKIO enhancement, and the install-browser route failed twice before the system Chrome route succeeded in 327 seconds. The extraction record is in history.md beside this file. Skill search shows no design extraction skill and the closest matches are generic UI and form skills that cover none of the Designlang flags or the VM workarounds. This skill turns the proven command and its workarounds into a reusable method, so the next extraction does not repeat the dead install route.'
+  review_after: 2027-01-16T02:47:00.000000+00:00
+  reviewed_at: 2026-12-17T02:47:00.000000+00:00
+  run_id: sirun_20261217_design_system_extraction
