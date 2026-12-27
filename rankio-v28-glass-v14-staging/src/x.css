@@ -99,10 +99,6 @@ html,body{overflow-x:clip}
 .chat .bar{margin-top:auto;font-family:var(--x-b);color:var(--x-hint);box-shadow:none}
 .ovw{margin-top:18px;padding:18px;border-radius:14px;background:var(--x-soft);font-size:1.0625rem;line-height:1.6;font-family:var(--x-b)}.ovw>b{display:block;margin-bottom:8px}.ovw .src{margin-top:16px}.ovw .src span{background:var(--x-white)}
 .shot .serp{min-height:430px}
-.land{background:var(--x-white);color:var(--x-ink);border-radius:18px;overflow:hidden;box-shadow:var(--x-shade-d);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:430px;text-align:left}
-.land .im{position:relative;background:var(--x-ink)}.land .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.land .tx{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-content:center}.land .tx b{font:700 1.0625rem var(--x-h)}.land .tx strong{font:700 clamp(1.5rem,2.4vw,2rem)/1.2 var(--x-h);letter-spacing:-.02em}
-.land .tx p{color:var(--x-mid)!important;font-size:1rem}.land .fk{padding:14px 26px;border-radius:30px;background:var(--x-ink);color:var(--x-white);font-weight:700}
 
 /* closing call: a working search bar */
 .x.gold{background:var(--x-honey);color:var(--x-white)}.x.gold h2{font-size:clamp(2.75rem,8vw,7rem);max-width:12em}
@@ -146,14 +142,13 @@ main .plan,main .audit,main .faq{border-radius:14px!important}main form.audit .f
 main .faq-list{max-width:none!important;margin-inline:0!important;display:block!important}main .faq{background:none!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--x-line)!important;border-radius:0!important;margin:0!important}main .faq .q{font:700 clamp(1.1875rem,2vw,1.5rem)/1.35 var(--x-h)!important;padding:24px 0!important;color:var(--x-ink)!important;letter-spacing:-.01em}main .faq .a p{padding:0 0 26px!important;max-width:44em;font-size:1.0625rem!important;line-height:1.65!important;color:var(--x-mid)!important}
 header#nav.on-dark .nav-audit{background:var(--x-gold)!important;color:var(--x-ink)!important}
 html body footer .lf-news-btn{background:var(--x-gold)!important}
-@media(max-width:960px){.engines{grid-template-columns:minmax(0,1fr)}.engines .ad{max-width:440px}.duo,.ans,.hold,.steps-h,.two,.op .xw,.try{grid-template-columns:minmax(0,1fr)}.two .st{position:static}.duo figure:last-child{max-width:440px}.pain{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet,.shot .serp,.chat,.land{min-height:0}}
+@media(max-width:960px){.engines{grid-template-columns:minmax(0,1fr)}.engines .ad{max-width:440px}.duo,.ans,.hold,.steps-h,.two,.op .xw,.try{grid-template-columns:minmax(0,1fr)}.two .st{position:static}.duo figure:last-child{max-width:440px}.pain{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet,.shot .serp,.chat{min-height:0}}
 @media(max-width:640px){
 .gh-panel>.gh-blurb-short{display:none!important}.x-prom .say{display:block}
 .x-prom ul{display:grid;grid-template-columns:1fr 1fr}.x-prom .xw{padding:28px 0}
 .kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px}.kinds::-webkit-scrollbar{display:none}.kinds legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rows .s{display:none}.rows .me .s{display:block}.tabs-s span:nth-child(n+4){display:none}
 .site{flex-wrap:wrap;border-radius:28px;padding:10px}.site button{width:100%}
-.land{grid-template-columns:minmax(0,1fr)}.land .im{aspect-ratio:16/10}
 .cols,.cols.c2,.kindrow{grid-template-columns:minmax(0,1fr)}.kindrow:nth-of-type(even) .pic{order:0}
 .hold [role=tablist]{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;gap:24px;border-bottom:1px solid var(--x-line)}.hold [role=tab],.hold [role=tab]:last-child{border:0;display:block;min-height:48px;padding:10px 0;width:auto}.hold [role=tab] span{display:none}.hold [aria-selected=true]{box-shadow:inset 0 -3px var(--x-honey)}.hold [aria-selected=true] b{transform:none}
 }
