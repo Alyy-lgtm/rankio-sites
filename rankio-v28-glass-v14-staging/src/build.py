@@ -3,7 +3,7 @@
 Keeps v11's header, hero, forms, plans, estimator, FAQ and legal text; moves embedded images and fonts into files;
 drops the smooth-scroll and scroll-effect libraries; replaces the sections below the hero."""
 import re,os,base64,hashlib,glob,shutil,json
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14c'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14g'
 for d in('assets','services','plans','process','faq','audit','privacy','terms','cookies','credits'):shutil.rmtree(f'{R}/{d}',ignore_errors=True)
 for d in('assets/photo','assets/file'):os.makedirs(f'{R}/{d}')
 rd=lambda p:open(p,encoding='utf8').read()
@@ -22,6 +22,10 @@ css=anton+'\n'+'\n'.join(rd(f'{O}/assets/{c}.css') for c in('fonts','site','foot
 css=files(css,'');css=re.sub(r'/\*.*?\*/','',css,flags=re.S);css=re.sub(r'\n\s*\n+','\n',css);wr(f'{R}/assets/rankio.css',css)
 face=lambda fam:re.search(r"@font-face\{[^}]*font-family:\s*['\"]?%s['\"]?[^}]*?url\(['\"]?(file/[^'\")]+)"%fam,css)
 FONT={k:face(k)[1] for k in('Anton','Manrope','Sora')};CAT=re.search(r'--hero-cheetah:url\("?([^")]+)',css)[1]
+# the hero mascot with its eye repaired, plus the two parts that let it look around (made by src/eyes.py)
+OLDCAT=CAT;CAT='hero/mascot.webp';os.makedirs(f'{R}/assets/hero',exist_ok=True)
+for f in glob.glob(f'{H}/hero/*.webp'):shutil.copy(f,f'{R}/assets/hero/')
+css=css.replace(OLDCAT,CAT);wr(f'{R}/assets/rankio.css',css);os.remove(f'{R}/assets/{OLDCAT}')
 shutil.copy(f'{H}/x.js',f'{R}/assets/x.js')
 
 I=lambda d,w=2:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -114,7 +118,9 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
     s=re.sub(r'<script[^>]*src="[^"]*"[^>]*></script>\s*','',s)
     s=s.replace('</body>',f'<script src="{b}assets/js-1.js?v={V}" defer></script><script src="{b}assets/glass.js?v={V}" defer></script><script src="{b}assets/x.js?v={V}" data-base="{b}assets/photo/" defer></script>\n</body>',1)
     a=s.index('<main id="main">')+16;z=s.index('</main>');m=s[a:z]
-    if not p:m=m[:m.index('<div class="trust-strip"')]+HOME
+    if not p:
+        m=m[:m.index('<div class="trust-strip"')]+HOME
+        m=m.replace('SEO &amp; Meta Ads — every result','SEO &amp; Meta Ads, with every result')
     elif p in MAIN:m=MAIN[p]
     elif p in('plans','faq','audit'):
         i=m.index('</section>')+10;m={'plans':PLAN,'faq':FAQ,'audit':AUD}[p]+m[i:]
@@ -130,6 +136,7 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
             nav=re.sub(r'href="((?!https?:|mailto:|#)[^"]*)"',lambda m:'href="../'+m[1]+'"',re.search(pat,q,re.S)[0]);s=re.sub(pat,lambda m:nav,s,count=1,flags=re.S)
     s=s.replace('class="nav-audit" href="'+b+'audit/">Get Your Free Audit ↗','class="nav-audit" href="'+b+'audit/">Get your free audit')
     s=re.sub(r'(<a href="[^"]*cookies/">Cookies</a>)(</div></nav></div><div class="lf-meta">)',rf'\1<a href="{b}credits/">Photo credits</a>\2',s)
+    s=s.replace('Get Your Free Audit ↗','Get your free audit').replace('>Get Your Free Audit<','>Get your free audit<').replace('>Get Your Free Audit <','>Get your free audit <')
     s=s.replace('<span class="lf-word-sm">RANKIO</span>','')
     wr(f'{R}/{p+"/" if p else ""}index.html',s)
 print('built',V,os.path.getsize(f'{R}/assets/rankio.css')//1024,'KB css',FONT,CAT)

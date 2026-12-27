@@ -53,4 +53,26 @@ const S=D.getElementById('fSite');if(S&&!S.value){const v=new URLSearchParams(lo
 if(D.fonts)D.fonts.ready.then(()=>dispatchEvent(new Event("resize")));
 /* one quiet entrance for section headings */
 if(!calm&&'IntersectionObserver'in window){const h=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){h.unobserve(e.target);e.target.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)'})}}));$('.x h2').forEach(e=>h.observe(e))}
+/* the hero mascot looks at the pointer or finger, then back to the headline. Built from the original artwork, loaded only on first use. */
+(()=>{const P=D.querySelector('.gh-panel'),M=P&&P.querySelector('.gh-chev-port');if(!M||calm)return;
+const H=D.querySelector('script[data-base]').dataset.base.replace('photo/','hero/');
+const E=[[506,300,20,24,38.2,38.2],[722,392,22,24,28,33]],Q=[415,225,384,240],R=[-.83,-.95];let L,I,k,ox,oy,on=0,raf=0,back=0,x=R[0],y=R[1],tx=x,ty=y,seen=1;
+const place=()=>{if(!L)return;const c=getComputedStyle(M),w=parseFloat(c.backgroundSize),p=c.backgroundPosition.split(',')[0],b=M.getBoundingClientRect();
+k=w/896;
+const u=p.match(/calc\([^)]+\)|\S+/g).map(t=>{const c=t.match(/(-?[\d.]+)%/),q=t.match(/([+-]?)\s*([\d.]+)px/);return [c?+c[1]:0,q?(q[1]=='-'?-1:1)*q[2]:0]});
+ox=(b.width-w)*u[0][0]/100+u[0][1];oy=(b.height-w)*u[1][0]/100+u[1][1];
+L.style.cssText+=`;left:${ox+Q[0]*k}px;top:${oy+Q[1]*k}px;width:${Q[2]*k}px;height:${Q[3]*k}px`;
+I.forEach((m,j)=>{const e=E[j];m.style.width=2*e[4]*k+'px';m.style.height=2*e[5]*k+'px'});draw()};
+const draw=()=>I.forEach((m,j)=>{const e=E[j];m.style.transform=`translate3d(${(e[0]+x*e[2]-e[4]-Q[0])*k}px,${(e[1]+y*e[3]-e[5]-Q[1])*k}px,0)`});
+const tick=()=>{x+=(tx-x)*.14;y+=(ty-y)*.14;if(Math.abs(tx-x)+Math.abs(ty-y)>.004){draw();raf=requestAnimationFrame(tick)}else{x=tx;y=ty;draw();raf=0}};
+const run=()=>{if(on==2&&!raf)raf=requestAnimationFrame(tick)};
+const load=()=>{on=1;const pic=n=>{const m=new Image;m.src=H+n;m.alt='';return m},z=pic('mascot.webp'),a=pic('eyes.webp'),i=pic('iris.webp'),j=pic('iris.webp');
+Promise.all([z,a,i,j].map(m=>m.decode())).then(()=>{L=D.createElement('div');L.className='gh-look';L.setAttribute('aria-hidden','true');I=[i,j];L.append(a,...I.map(m=>{const g=D.createElement('i');g.append(m);return g}));M.after(L);on=2;place();run()}).catch(()=>{})};
+const at=(cx,cy)=>{if(!seen)return;if(!on)load();const b=P.getBoundingClientRect();if(on<2){const w=parseFloat(getComputedStyle(M).backgroundSize);k=w/896}
+const ex=b.left+(ox??b.width*.4)+610*k,ey=b.top+(oy??b.height*.2)+340*k,dx=(cx-ex)/(b.width*.34),dy=(cy-ey)/(b.height*.42);
+tx=Math.max(-.95,Math.min(.75,dx));ty=Math.max(-.95,Math.min(.1,dy-.35));clearTimeout(back);back=setTimeout(rest,2600);run()};
+const rest=()=>{tx=R[0];ty=R[1];run()};
+P.addEventListener('pointermove',e=>at(e.clientX,e.clientY),{passive:true});P.addEventListener('pointerdown',e=>at(e.clientX,e.clientY),{passive:true});
+P.addEventListener('touchmove',e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});P.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')rest()});
+addEventListener('resize',place);new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(P)})();
 })();
