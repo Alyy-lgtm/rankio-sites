@@ -1,5 +1,0 @@
-# RANKIO staging — do not index.
-# STAGING ONLY: remove this file (and the noindex meta on every page)
-# before any production push.
-User-agent: *
-Disallow: /
