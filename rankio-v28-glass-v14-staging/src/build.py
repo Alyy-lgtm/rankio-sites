@@ -3,7 +3,7 @@
 Keeps v11's header, hero, forms, plans, estimator, FAQ and legal text; moves embedded images and fonts into files;
 drops the smooth-scroll and scroll-effect libraries; replaces the sections below the hero."""
 import re,os,base64,hashlib,glob,shutil,json
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14g'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14h'
 for d in('assets','services','plans','process','faq','audit','privacy','terms','cookies','credits'):shutil.rmtree(f'{R}/{d}',ignore_errors=True)
 for d in('assets/photo','assets/file'):os.makedirs(f'{R}/{d}')
 rd=lambda p:open(p,encoding='utf8').read()
@@ -22,10 +22,6 @@ css=anton+'\n'+'\n'.join(rd(f'{O}/assets/{c}.css') for c in('fonts','site','foot
 css=files(css,'');css=re.sub(r'/\*.*?\*/','',css,flags=re.S);css=re.sub(r'\n\s*\n+','\n',css);wr(f'{R}/assets/rankio.css',css)
 face=lambda fam:re.search(r"@font-face\{[^}]*font-family:\s*['\"]?%s['\"]?[^}]*?url\(['\"]?(file/[^'\")]+)"%fam,css)
 FONT={k:face(k)[1] for k in('Anton','Manrope','Sora')};CAT=re.search(r'--hero-cheetah:url\("?([^")]+)',css)[1]
-# the hero mascot with its eye repaired, plus the two parts that let it look around (made by src/eyes.py)
-OLDCAT=CAT;CAT='hero/mascot.webp';os.makedirs(f'{R}/assets/hero',exist_ok=True)
-for f in glob.glob(f'{H}/hero/*.webp'):shutil.copy(f,f'{R}/assets/hero/')
-css=css.replace(OLDCAT,CAT);wr(f'{R}/assets/rankio.css',css);os.remove(f'{R}/assets/{OLDCAT}')
 shutil.copy(f'{H}/x.js',f'{R}/assets/x.js')
 
 I=lambda d,w=2:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
