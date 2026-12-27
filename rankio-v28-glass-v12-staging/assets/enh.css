@@ -14,13 +14,10 @@
 .ks b{display:block;font:700 17px Sora,sans-serif}
 .ban{position:relative;overflow:hidden;max-width:1040px;margin:64px auto;width:calc(100% - 32px);background:#8a5a09;color:#fff;border-radius:28px;padding:60px 24px;text-align:center}
 .ban p{margin:16px 0 0}.ban .kl{background:#fff}
-.ban::after,.kl::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:sh 4.5s infinite}
 .kl{position:relative;overflow:hidden}
-@keyframes sh{60%,100%{left:120%}}
 .gh-panel .gh-content{overflow:visible!important;clip-path:none!important}
 .gh-panel .gh-blurb-short{position:static!important;max-width:min(380px,82vw);width:auto!important;margin:14px 0 0;font-size:16px!important;line-height:1.5;text-transform:none!important;letter-spacing:0!important;transform:none!important}
 .gh-panel .gh-cta{background:#241a12!important;border-color:#241a12!important;color:#fff!important}
 html body footer .lf-social{margin-left:0!important;padding:4px 0!important;overflow:visible!important}
 html body footer .lf-social a{margin:0!important;translate:none}
-@media(prefers-reduced-motion:reduce){.ban::after,.kl::after{display:none}}
 main h1 em{font-style:normal;color:#8a5a09}

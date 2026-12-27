@@ -1,6 +1,6 @@
 (()=>{
 const f=document.querySelector('footer'); if(!f) return;
-const c=document.createElement('canvas'); c.className='rk-sky'; c.setAttribute('aria-hidden','true'); f.appendChild(c);
+const c=document.createElement('canvas'); c.className='rk-sky'; c.setAttribute('aria-hidden','true'); f.querySelector('.rf-land')?f.querySelector('.rf-land').after(c):f.appendChild(c);
 const x=c.getContext('2d'), H=260, G=3, still=matchMedia('(prefers-reduced-motion:reduce)');
 const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 let W=0, pts=[], waves=[], raf=0, last=null;

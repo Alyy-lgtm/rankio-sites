@@ -10,7 +10,7 @@ header#nav .nav-links a::after{display:none}
 .lens{position:absolute;top:50%;height:34px;translate:0 -50%;border-radius:30px;background:#ffffff38;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px #ffffffa6,0 3px 10px #0000001a;transition:left .5s cubic-bezier(.3,1.5,.4,1),width .5s cubic-bezier(.3,1.5,.4,1);pointer-events:none}
 header#nav .burger{background:#ffffff33!important;border:0!important;border-radius:50%;box-shadow:inset 0 1px 0 #ffffffcc,inset 0 0 0 .5px #ffffff80;transition:scale .3s}
 header#nav .burger:active,header#nav .nav-audit:active{scale:.92}
-.mobile-menu{background:#faf6eeb8!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.mobile-menu{background:#faf6eeb8!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .mobile-menu a{color:#241a12!important}
 @media(min-width:1041px){header#nav.mini{left:calc(50% - 510px)!important;right:calc(50% - 510px)!important}}
 @media(max-width:1040px){

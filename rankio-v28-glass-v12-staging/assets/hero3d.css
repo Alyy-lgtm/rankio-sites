@@ -19,5 +19,3 @@ html body .page-hero.rk3 .btn{background:#1d130b!important;color:#fff!important}
 .page-hero.rk3 .page-hero-grid>div{max-width:none}
 #axStage{position:relative;inset:auto;height:92vw;max-height:560px;margin-top:-6px;flex:none}
 }
-/* same cream header the home hero uses, so the glass does not turn orange over honey */
-header#nav:not(.on-dark){background:#faf6eee6!important}

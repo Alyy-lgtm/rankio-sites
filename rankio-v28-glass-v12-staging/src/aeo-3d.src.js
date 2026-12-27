@@ -25,7 +25,7 @@ async function start(){
   const logo=new Image();logo.src=document.querySelector('.logo-mark img').src;await logo.decode().catch(()=>{});
   const small=()=>stage.clientWidth<620;
   const r=new WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__axCapture});
-  r.setPixelRatio(Math.min(devicePixelRatio,small()?1.75:2));r.shadowMap.enabled=true;r.shadowMap.type=PCFSoftShadowMap;
+  r.setPixelRatio(Math.min(devicePixelRatio,small()?1.5:1.75));r.shadowMap.enabled=true;r.shadowMap.type=PCFSoftShadowMap;
   const cv=r.domElement;cv.setAttribute('aria-hidden','true');stage.appendChild(cv);
   const sc=new Scene(),cam=new PerspectiveCamera(30,1,.1,60),world=new Group();sc.add(world);
   sc.add(new HemisphereLight(0xfff3d6,0xb27a08,1.7));
@@ -87,7 +87,13 @@ async function start(){
     world.rotation.y=(kind==='stairs'?-.3:-.42)+px*.12+s*.35;
     const m=stage.clientWidth<=820;cam.position.set(0,(m?6.6:6.1)+s*1.6-py*.3,(m?11.6:10.6)*(kind==='field'?1:.98));cam.lookAt(0,m?1.35:1.25,0);
     r.render(sc,cam)}
-  const tick=n=>{raf=0;if(!vis||document.hidden)return;draw(n);raf=requestAnimationFrame(tick)};
+  // watch real frame times and step quality down on slower devices; ease to ~30fps once the intro is over
+  let prev=0,shown=0,slow=0,cnt=0,level=0;const coarse=matchMedia('(pointer:coarse)').matches;
+  const tick=n=>{raf=0;if(!vis||document.hidden){prev=0;return}
+    const dt=prev?n-prev:16;prev=n;cnt++;if(dt>26)slow++;
+    if(cnt===45){if(slow>16&&level<3){level++;if(level===1)r.setPixelRatio(1);else if(level===2){sun.castShadow=false}else r.setPixelRatio(.75);size()}cnt=slow=0}
+    if(n-t0<4500||(!coarse&&level<2)||n-shown>30){shown=n;draw(n)}
+    raf=requestAnimationFrame(tick)};
   const go=()=>{if(!calm&&!raf&&vis&&!document.hidden)raf=requestAnimationFrame(tick)};
   new ResizeObserver(size).observe(stage);size();
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(stage);document.addEventListener('visibilitychange',go);
