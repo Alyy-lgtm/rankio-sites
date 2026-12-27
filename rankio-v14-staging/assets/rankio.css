@@ -290,3 +290,4 @@ header#nav{background:transparent!important;box-shadow:none!important;-webkit-ba
 header#nav::after{display:none!important}
 header#nav.on-hero{background:transparent!important}
 header#nav.on-dark{background:transparent!important}
+/* build nudge: retrigger Pages deploy (photo commits queued behind a stuck build) */
