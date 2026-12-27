@@ -1,7 +1,7 @@
 """Builds every page of rankio-v13-staging. Run: python3 src/build.py"""
 import os,re,html
 from PIL import Image
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V='13c'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V='13e'
 e=html.escape
 def img(up,n,alt='',cls='',sizes='100vw',lcp=False,small=True):
     w,h=Image.open(f'{R}/assets/img/{n}.webp').size
