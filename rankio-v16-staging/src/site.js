@@ -18,7 +18,7 @@ const make={
   L.forEach((l,i)=>cam(l,g,at(P[i][0],P[i][1]+Math.sin(t*.9+i*2)*.8,P[i][2])+` rotateY(${(Math.sin(t*.6+i)*14).toFixed(2)}deg)`,40+i))}},
  ai(s){const card=one('.ans',s),L=$('[data-tile]',s),O=$('.orbit',s);return(p,t,m)=>{const a=mix(-1.4,.9,p)+t*.16,nar=s.clientWidth<560,X=nar?21:25,ry=mix(26,-8,p)+m.x*6,g=`translateZ(3em) rotateX(${(mix(-8,0,p)-m.y*3).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   O.forEach((o,i)=>cam(o,g,`rotateX(47deg) scale(${X/25})`,-20));cam(card,g,at(0,Math.sin(t*.7)*.5,0)+(nar?' scale(.88)':''),0);
-  L.forEach((l,i)=>{const d=a+i*Math.PI/2,k=Math.sin(d)*X;cam(l,g,at(Math.cos(d)*X,k*.68+Math.sin(t+i)*.4,k*.73)+` rotateY(${(-ry).toFixed(1)}deg)`,k)})}}};
+  L.forEach((l,i)=>{const d=a+i*Math.PI/2,k=Math.sin(d)*X;cam(l,g,at(Math.cos(d)*X,k*.84+Math.sin(t+i)*.4,k*.73)+` rotateY(${(-ry).toFixed(1)}deg)`,k)})}}};
 const M={x:0,y:0,tx:0,ty:0};if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{M.tx=e.clientX/innerWidth*2-1;M.ty=e.clientY/innerHeight*2-1},{passive:true});
 
 if(!calm&&IO){
@@ -41,7 +41,7 @@ if(!calm&&IO){
  S.forEach(s=>io.observe(s.el));D.addEventListener('visibilitychange',()=>{if(!D.hidden&&!raf){last=0;raf=requestAnimationFrame(tick)}});
  if(st)new IntersectionObserver((x,o)=>{if(x[0].isIntersecting&&!typed){typed=true;type();o.disconnect()}},{threshold:.2}).observe(one('.pin',st));
  /* one quiet entrance: larger blocks rise a little when they first come into view */
- const up=$('.deck,.pl li,.bz>li,.plans,.kr article,.fx li,.faq,.eq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
+ const up=$('.deck,.pl li,.bz>li,.plans,.kr article,.fx li,.faq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
 }
 
 /* the deck: the chosen sheet comes forward, earlier ones slide away */
@@ -71,6 +71,16 @@ const bx=one('.nav-links',nv),ln=D.createElement('span');ln.className='lens';bx.
 $('a',bx).forEach(a=>{a.addEventListener('pointerenter',()=>go(a));a.addEventListener('focus',()=>go(a))});bx.addEventListener('pointerleave',()=>go(act));bx.addEventListener('focusout',()=>go(act));addEventListener('resize',()=>go(act));D.fonts.ready.then(()=>go(act));go(act)}
 
 /* footer: the parts rise once when it comes into view */
-/* the mascot leans in once when the audit panel arrives */
-const ms=one('.eq picture');if(ms&&!calm&&IO)new IntersectionObserver((x,o)=>{if(!x[0].isIntersecting)return;o.disconnect();ms.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:900,delay:250,easing:'cubic-bezier(.22,1.2,.36,1)',fill:'backwards'})},{threshold:.35}).observe(ms.parentNode)
+/* the dashboard: it lies flat, its parts rise as the visitor scrolls, then it turns to face them */
+const w3=one('[data-board]');if(w3&&!calm&&IO){const b=one('.bd',w3),Y=$('.ly',w3),H=$('.shd',w3),ln=one('.ln',w3),tch=!matchMedia('(hover:hover)').matches,out=t=>1-(1-t)**3;let p=-1,raf=0,last=0,t=0,still=0,on=false,mx=0,my=0;
+ const draw=()=>{const a=io3(lim(p/.55)),c=io3(lim((p-.5)/.5)),sm=innerWidth<=820;
+  T(b,`translate3d(${mix(0,-1.6,c).toFixed(2)}em,${mix(4,0,a).toFixed(2)}em,${mix(-14,0,c).toFixed(2)}em) rotateX(${(mix(mix(62,50,a),sm?16:13,c)-my*3).toFixed(2)}deg) rotateY(${(mix(0,sm?-15:-19,c)+mx*5).toFixed(2)}deg) rotateZ(${mix(mix(-44,-30,a),3,c).toFixed(2)}deg)`);
+  Y.forEach((y,i)=>{const k=out(lim((p-.12-i*.05)/.42)),z=y.dataset.z*k*mix(1.15,.62,c)+.9+Math.sin(t*.8+i*1.3)*.28*k;T(y,`translateZ(${z.toFixed(2)}em)`);T(H[i],`translate3d(${(-z*.22).toFixed(2)}em,${(z*.34).toFixed(2)}em,.1em)`);H[i].style.opacity=mix(.55,.32,k).toFixed(2)});
+  ln.style.strokeDashoffset=(1-io3(lim((p-.35)/.55))).toFixed(3)};
+ const step=now=>{const d=last?Math.min(50,now-last):16;last=now;if(!tch){t+=d/1000;mx+=(M.tx-mx)*.06;my+=(M.ty-my)*.06}const q=w3.getBoundingClientRect(),to=lim((innerHeight*1.02-q.top)/(innerHeight*(innerWidth<=820?.62:.45)+q.height*.55)),o=p;p=p<0?to:p+(to-p)*(1-Math.exp(-d/140));still=Math.abs(p-o)<.0004?still+1:0;draw();raf=on&&!D.hidden&&!(tch&&still>12)?requestAnimationFrame(step):0};
+ const go=()=>{still=0;if(on&&!raf){last=0;raf=requestAnimationFrame(step)}};
+ new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;go()},{rootMargin:'80px'}).observe(w3);addEventListener('scroll',go,{passive:true});addEventListener('resize',go);D.addEventListener('visibilitychange',go);p=0;draw()}
+/* parts skipped at first (see the end of site.css) are prepared one by one once the page is idle. A link to a part prepares all of them first, so it lands exactly */
+{const Q=$('main>section,footer'),show=e=>e.style.contentVisibility='visible',idle=window.requestIdleCallback||(f=>setTimeout(f,120)),h=location.hash.length>1&&D.getElementById(location.hash.slice(1));
+ if(h){Q.forEach(show);const y=()=>h.scrollIntoView({behavior:'instant'});y();D.fonts&&D.fonts.ready.then(y)}else{const n=()=>{const e=Q.shift();if(e){show(e);idle(n)}},s=()=>setTimeout(()=>idle(n),600);D.readyState==='complete'?s():addEventListener('load',s)}}
 })();

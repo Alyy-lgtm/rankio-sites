@@ -7,3 +7,6 @@
 - Header: clear glass pill in `src/site.css` and `src/site.js`. Chrome, Edge and Android bend the page at its rim; Safari and all iPhone browsers show frosted glass. The logo face is Sora and the links are JetBrains Mono, both cut to the letters used, in `src/font` (SIL Open Font License). On touch screens the bend pauses while the page scrolls.
 - Audit band mascot: `src/img/mascot.avif` and `.webp`. Replace both files to change the pose (548x426, transparent).
 - Ad ring on Home and Services: six square posters, `src/img/ad-*.avif` and `.webp` (720x720). Order and tags are in `ADS` in `src/build.py`; the first one ends at the front.
+- Dashboard on Home: built in code (`dash()` in `src/build.py`, last block of `src/site.js`). The rows and tags are examples; change them there.
+- Other 3D images in `src/img/` (AVIF and WebP): `biz-*` (business types on Services), `answer` and `thumb` (AEO/GEO and SEO scenes). All are original renders, not stock photos.
+- Styles: edit `src/site.css`, then run `python3 src/build.py`. The styles are written into every page so it opens without waiting for a second file; there is no `rankio.css` any more. `src/base.js` (menu, FAQ, calculator, forms) and `src/site.js` (motion) are joined into `assets/site.js`.
