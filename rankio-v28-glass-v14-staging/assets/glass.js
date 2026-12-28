@@ -1,6 +1,6 @@
 (()=>{
 const n=document.getElementById('nav'); if(!n) return;
-if(window.chrome){
+if(false){
   const NS='http://www.w3.org/2000/svg', s=document.createElementNS(NS,'svg');
   s.setAttribute('width',0);s.setAttribute('height',0);s.style.position='absolute';document.body.appendChild(s);
   const draw=()=>{const W=n.offsetWidth,H=n.offsetHeight,r=Math.min(40,H/2),bz=15,c=document.createElement('canvas');c.width=W;c.height=H;

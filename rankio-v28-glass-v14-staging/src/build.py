@@ -3,7 +3,7 @@
 Keeps v11's header, hero, forms, plans, estimator, FAQ and legal text; moves embedded images and fonts into files;
 drops the smooth-scroll and scroll-effect libraries; replaces the sections below the hero."""
 import re,os,base64,hashlib,glob,shutil,json
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14i'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v11-staging');V='14j'
 for d in('assets','services','plans','process','faq','audit','privacy','terms','cookies','credits'):shutil.rmtree(f'{R}/{d}',ignore_errors=True)
 for d in('assets/photo','assets/file'):os.makedirs(f'{R}/{d}')
 rd=lambda p:open(p,encoding='utf8').read()
@@ -15,6 +15,8 @@ def files(s,pre):
         b=base64.b64decode(m[2]);n=hashlib.sha1(b).hexdigest()[:8]+'.'+EXT[m[1]];open(f'{R}/assets/file/{n}','wb').write(b);return pre+'file/'+n
     return re.sub(r'data:([a-z]+/[a-z0-9+]+);base64,([A-Za-z0-9+/=]{800,})',f,s)
 for f in('favicon.svg','og-share.png','rankio-seo-checklist.pdf','js-1.js','glass.js'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
+# the refracting glass header loses its background on some phones, so the header is a plain solid bar
+g=rd(f'{R}/assets/glass.js');assert 'if(window.chrome){' in g;wr(f'{R}/assets/glass.js',g.replace('if(window.chrome){','if(false){',1))
 for f in glob.glob(f'{H}/photo/*.webp'):shutil.copy(f,f'{R}/assets/photo/')
 home=rd(f'{O}/index.html')
 anton=re.search(r"<style>(@font-face\{font-family:'Anton'.*?)</style>",home,re.S)[1]
