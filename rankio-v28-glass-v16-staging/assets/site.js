@@ -71,5 +71,13 @@ const bx=one('.nav-links',nv),ln=D.createElement('span');ln.className='lens';bx.
 $('a',bx).forEach(a=>{a.addEventListener('pointerenter',()=>go(a));a.addEventListener('focus',()=>go(a))});bx.addEventListener('pointerleave',()=>go(act));bx.addEventListener('focusout',()=>go(act));addEventListener('resize',()=>go(act));D.fonts.ready.then(()=>go(act));go(act)}
 
 /* footer: the parts rise once when it comes into view */
-/* the mascot leans in once when the audit panel arrives */
+/* the dashboard: it lies flat, its parts rise as the visitor scrolls, then it turns to face them */
+const w3=one('[data-board]');if(w3&&!calm&&IO){const b=one('.bd',w3),Y=$('.ly',w3),H=$('.shd',w3),ln=one('.ln',w3),tch=!matchMedia('(hover:hover)').matches,out=t=>1-(1-t)**3;let p=-1,raf=0,last=0,t=0,still=0,on=false,mx=0,my=0;
+ const draw=()=>{const a=io3(lim(p/.55)),c=io3(lim((p-.5)/.5)),sm=innerWidth<=820;
+  T(b,`translate3d(${mix(0,-1.6,c).toFixed(2)}em,${mix(4,0,a).toFixed(2)}em,${mix(-14,0,c).toFixed(2)}em) rotateX(${(mix(mix(62,50,a),sm?16:13,c)-my*3).toFixed(2)}deg) rotateY(${(mix(0,sm?-15:-19,c)+mx*5).toFixed(2)}deg) rotateZ(${mix(mix(-44,-30,a),3,c).toFixed(2)}deg)`);
+  Y.forEach((y,i)=>{const k=out(lim((p-.12-i*.05)/.42)),z=y.dataset.z*k*mix(1.15,.62,c)+.9+Math.sin(t*.8+i*1.3)*.28*k;T(y,`translateZ(${z.toFixed(2)}em)`);T(H[i],`translate3d(${(-z*.22).toFixed(2)}em,${(z*.34).toFixed(2)}em,.1em)`);H[i].style.opacity=mix(.55,.32,k).toFixed(2)});
+  ln.style.strokeDashoffset=(1-io3(lim((p-.35)/.55))).toFixed(3)};
+ const step=now=>{const d=last?Math.min(50,now-last):16;last=now;if(!tch){t+=d/1000;mx+=(M.tx-mx)*.06;my+=(M.ty-my)*.06}const q=w3.getBoundingClientRect(),to=lim((innerHeight*1.02-q.top)/(innerHeight*(innerWidth<=820?.62:.45)+q.height*.55)),o=p;p=p<0?to:p+(to-p)*(1-Math.exp(-d/140));still=Math.abs(p-o)<.0004?still+1:0;draw();raf=on&&!D.hidden&&!(tch&&still>12)?requestAnimationFrame(step):0};
+ const go=()=>{still=0;if(on&&!raf){last=0;raf=requestAnimationFrame(step)}};
+ new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;go()},{rootMargin:'80px'}).observe(w3);addEventListener('scroll',go,{passive:true});addEventListener('resize',go);D.addEventListener('visibilitychange',go);p=0;draw()}
 })();

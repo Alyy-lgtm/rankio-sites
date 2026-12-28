@@ -3,7 +3,7 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16t'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16u'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
@@ -88,8 +88,17 @@ def stage(b,on=''):
 def places(b):
     return '<section class="places"><div class="wrap"><h2>Where your customers look, we put you there</h2><ul>'+''.join(f'<li>{lg(b,n)}<span>{LG[n]}</span></li>' for n in('google','maps','instagram','facebook','openai','gemini','perplexity'))+'</ul></div></section>'
 def dash(b):
-    L=[('Search','See which pages bring visitors, and which ones need work.'),('Ads','See which design is kept, which is paused and why.'),('AI answers','See where ChatGPT, Gemini and Perplexity name you.'),('Tasks','See every fix, and whether it is done.')]
-    return f'<section class="dash" id="dashboard"><div class="wrap"><h2>Everything we do, on one screen</h2>{pic(b,"dashboard",1500,900,"",True,"A laptop showing an example RANKIO dashboard with search visits, AI answers, ads and tasks")}<ul>'+''.join(f'<li><h3>{t}</h3><p>{p}</p></li>' for t,p in L)+'</ul><p class="ex">Example data, not client results.</p></div></section>'
+    # the dashboard in 3D: one board and five parts. data-z is how high each part rises, in em
+    ck='<svg class="tk" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.500"/><path d="m8.500 14.500 3.800 3.800 7.400-8"/></svg>'
+    cv='M4 226C70 220 96 206 150 202S240 190 290 168 380 156 430 124 520 104 570 64 640 42 692 22'
+    ch=f'<svg class="ch" viewBox="0 0 700 250" aria-hidden="true"><g><path d="M0 60H700M0 122H700M0 184H700M0 246H700"/></g><path class="ar" d="{cv}V246H4Z"/><path class="ln" pathLength="1" d="{cv}"/></svg>'
+    tg=lambda t,c:f'<b class="tg {c}">{t}</b>'
+    ly=lambda c,x,y,w,h,z,t:f'<i class="shd" style="left:{x}em;top:{y}em;width:{w}em;height:{h}em"></i><div class="slb ly {c}" data-z="{z}" style="--z:{z};left:{x}em;top:{y}em;width:{w}em;height:{h}em"><div class="f">{t}</div></div>'
+    ad=lambda k,t,c:pic(b,'ad-'+k,720,720)+tg(t,c)
+    nv=''.join(f'<span{" class=on" if not i else ""}>{x}</span>' for i,x in enumerate(('Overview','SEO','Meta Ads','AI answers','Tasks')))
+    ai=''.join(f'<li>{lg(b,k)}<span>{LG[k]}</span>{tg(t,c)}</li>' for k,t,c in(('openai','Names you','k'),('gemini','Names you','k'),('perplexity','Not yet','n')))
+    ts=''.join(f'<li>{ck}<span>{t}</span></li>' for t in('Page title rewritten','Meta tracking verified','Menu page published'))
+    return f'<section class="x1" id="dashboard"><div class="wrap"><h2>Everything we do, on one screen</h2></div><div class="bx"><div class="w3" data-board role="img" aria-label="An example RANKIO dashboard in 3D: visits from search, AI tools that name you, ads kept or paused, and finished tasks."><div class="bd"><div class="slb base"><div class="f"><div class="nvb"><b>RANKIO</b>{nv}</div></div></div>'+ly('',15,4,27,20.5,7,'<p class="vt">Visits from search</p>'+ch)+ly('',44,4,20,20.5,11,f'<p class="vt">Named in AI answers</p><ul class="wh3">{ai}</ul>')+ly('po',15,27.5,12.5,12.5,13,ad('burger','Keep','k'))+ly('po',29.5,27.5,12.5,12.5,6,ad('drink','Pause','h'))+ly('jobs',44,27.5,20,12.5,8,f'<ul class="ts">{ts}</ul>')+'</div></div></div><div class="wrap"><p class="nt">Example data, not client results.</p></div></section>'
 DOC=[('Free audit','Within 48 hours','Your audit','We review your SEO, ads and tracking, and record what is broken, what is missing and what to fix first.',[('Home page title does not say what you sell','Fix first','hot'),('Purchase is counted twice in Meta','Fix first','hot'),('Service pages are slow on phones','Next',''),('Two pages compete for the same search','Later','')]),
 ('Growth plan','Week 1','Your 90-day plan','Priorities, budgets and reporting agreed with you before anything launches.',[('Technical fixes and tracking','Month 1',''),('Service pages and first ad set','Month 1',''),('Content programme and new creative','Month 2',''),('Expand what the data supports','Month 3','')]),
 ('Fix and build','Weeks 2 to 3','Your build list','Technical fixes, tracking setup, campaign builds and the first content and creative batch go live.',[('Titles and page structure corrected','Done','ok'),('Meta Pixel and Conversions API verified','Done','ok'),('First three service pages published','Done','ok'),('First ad creative batch','In review','')]),
@@ -124,7 +133,7 @@ def big(h,p,L,i=''):return f'<section class="big"{i}><div class="wrap"><div clas
 def duo(h,p,L):return f'<section class="duo"><div class="wrap"><div class="hd"><h2>{h}</h2><p class="ld">{p}</p></div><ul>'+''.join(f'<li><h3>{a}</h3><p>{z}</p></li>' for a,z in L)+'</ul></div></section>'
 def way(h,p,L,i=''):return f'<section class="wh way"{i}><div class="wrap"><div class="hd"><h2>{h}</h2><p class="ld">{p}</p></div><ol>'+''.join(f'<li><b aria-hidden="true">{n}</b><h3>{a}</h3><p>{z}</p></li>' for n,(a,z) in enumerate(L,1))+'</ol></div></section>'
 # ---- pages
-def home():return places('')+stage('')+deck('')+prices('')+faq('')+ask('')
+def home():return places('')+stage('')+dash('')+deck('')+prices('')+faq('')+ask('')
 BP=['biz-bag','biz-saas','biz-tooth']
 KR=[('leather bag online','Online stores','For stores that need product pages found on Google and ads managed against margin, not just clicks.',['Product and category page SEO','Meta prospecting and retargeting','Creative testing for best sellers','Tracking checked across checkout']),
 ('best invoicing software','SaaS and software','For software businesses that need to be found on the pages that lead to trials, demos and sign-ups.',['Content clusters around buyer intent','Comparison and alternatives pages','Technical fixes for large sites','Reporting tied to sign-up pages']),
