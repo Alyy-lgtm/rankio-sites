@@ -80,4 +80,7 @@ const w3=one('[data-board]');if(w3&&!calm&&IO){const b=one('.bd',w3),Y=$('.ly',w
  const step=now=>{const d=last?Math.min(50,now-last):16;last=now;if(!tch){t+=d/1000;mx+=(M.tx-mx)*.06;my+=(M.ty-my)*.06}const q=w3.getBoundingClientRect(),to=lim((innerHeight*1.02-q.top)/(innerHeight*(innerWidth<=820?.62:.45)+q.height*.55)),o=p;p=p<0?to:p+(to-p)*(1-Math.exp(-d/140));still=Math.abs(p-o)<.0004?still+1:0;draw();raf=on&&!D.hidden&&!(tch&&still>12)?requestAnimationFrame(step):0};
  const go=()=>{still=0;if(on&&!raf){last=0;raf=requestAnimationFrame(step)}};
  new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;go()},{rootMargin:'80px'}).observe(w3);addEventListener('scroll',go,{passive:true});addEventListener('resize',go);D.addEventListener('visibilitychange',go);p=0;draw()}
+/* parts skipped at first (see the end of site.css) are prepared one by one once the page is idle. A link to a part prepares all of them first, so it lands exactly */
+{const Q=$('main>section,footer'),show=e=>e.style.contentVisibility='visible',idle=window.requestIdleCallback||(f=>setTimeout(f,120)),h=location.hash.length>1&&D.getElementById(location.hash.slice(1));
+ if(h){Q.forEach(show);const y=()=>h.scrollIntoView({behavior:'instant'});y();D.fonts&&D.fonts.ready.then(y)}else{const n=()=>{const e=Q.shift();if(e){show(e);idle(n)}},s=()=>setTimeout(()=>idle(n),600);D.readyState==='complete'?s():addEventListener('load',s)}}
 })();

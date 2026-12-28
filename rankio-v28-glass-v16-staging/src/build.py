@@ -3,12 +3,12 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16u'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16v'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
 shutil.rmtree(f'{R}/assets',ignore_errors=True);os.makedirs(f'{R}/assets/file')
-for f in('favicon.svg','og-share.png','rankio-seo-checklist.pdf','js-1.js'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
+for f in('favicon.svg','og-share.png','rankio-seo-checklist.pdf'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
 shutil.copytree(f'{H}/logo',f'{R}/assets/logo');shutil.copytree(f'{H}/img',f'{R}/assets/img')
 
 # ---- styles: only the hero's own rules come from the old stylesheet
@@ -39,8 +39,8 @@ HC=re.search(r'--hero-cheetah:[^;}]+',old)[0];HA='--hero-cheetah:image-set(url(i
 HERO=hero(old)
 FM=re.search(r'file/[\w.]+woff2',MA)[0]
 css=rd(f'{H}/site.css').replace('/*HERO*/',f':root{{{HC};{HA};--x-ink:#1f140b;--x-white:#fffdf9;--x-honey-ink:#7d4f05}}\n{AN}\n{MA}\n{HERO}')
-css=re.sub(r'/\*.*?\*/','',css,flags=re.S);css=re.sub(r'\n\s*\n+','\n',css);wr(f'{R}/assets/rankio.css',css)
-shutil.copy(f'{H}/site.js',f'{R}/assets/site.js')
+css=re.sub(r'/\*.*?\*/','',css,flags=re.S);css=re.sub(r'\n\s*\n+','\n',css);css=re.sub(r'\s*\n\s*','',css);inl=lambda b:re.sub(r'url\(("?)(file|img)/',lambda m:f'url({m[1]}{b}assets/{m[2]}/',css)
+wr(f'{R}/assets/site.js',re.sub(r'(?m)^\s*/\*.*?\*/\s*?\n|^\s+','',rd(f'{H}/base.js')+'\n'+rd(f'{H}/site.js'),flags=re.S))
 CAT=re.search(r'file/[\w.]+',HC)[0];FA,FM=(re.search(r'file/[\w.]+',x)[0] for x in(AN,MA))
 
 # ---- small parts
@@ -69,9 +69,19 @@ def s_seo(b):
       +r('','A','<span data-f="r1">A booking app</span>','<span data-f="t1">Tables near you, sorted by time</span>','Many places on one page.',-.7,1.6)+r('','B','<span data-f="r2">The place next door</span>','<span data-f="t2">Our menu and opening times</span>','A thin page that still ranks.',8.5,1.6)+r('gh','C','Another result','&nbsp;','&nbsp;',17.7,1.6)
       +r('me','<span data-ini>Y</span>','<span data-name>Your business</span>','<span data-f="title">Book a table</span>','<span data-f="snip">Menu, wine list and free tables.</span>',-9.9,5).replace('</div></div></div>','</div>'+pic(b,'thumb',240,240,'th')+'</div></div>')+tile(b,'maps','translate3d(24em,12em,9em)'))
 ADS=[('burger','Keep','ok'),('tables','Testing',''),('drink','Pause','hot'),('cloche','Testing',''),('coffee','Pause','hot'),('skate','Testing','')]
+AH={'burger':'Tonight’s menu','drink':'Tables outside','coffee':'Fresh every morning'}
+GL={'like':'<path d="M7 11v9H3.500v-9zM7 11l4-8c1.700 0 2.800 1.200 2.500 2.900L13 9h5.500a2 2 0 0 1 2 2.400l-1.300 7A2 2 0 0 1 17.200 20H7"/>','talk':'<path d="M20.500 11.500a8.300 8.300 0 0 1-12 7.400L3.500 20.500l1.600-5a8.300 8.300 0 1 1 15.400-4z"/>','share':'<path d="M13 5l8 7-8 7v-4.200C8 14.800 5 16.300 3 19.500 3.500 13.500 7 9.700 13 9.200z"/>','heart':'<path d="M12 20.500S3 15.300 3 8.900A4.900 4.900 0 0 1 12 6.200a4.900 4.900 0 0 1 9 2.700c0 6.400-9 11.600-9 11.600z"/>','send':'<path d="M21 3.500 3 9.200l7.300 3.600 3.700 7.700zM21 3.500 10.300 12.800"/>','save':'<path d="M5.500 3.500h13v17L12 15.700l-6.500 4.800z"/>','globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>'}
+gl=lambda n:f'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true">{GL[n]}</svg>'
 def s_ads(b):
-    o=''.join(o3('adc first' if i==0 else 'adc',20,30,f'rotateY({i*60}deg) translateZ(19em)',f'<p class="ah"><b class="fv" data-ini>Y</b><span data-name>Your business</span><i class="on2">{lg(b,"facebook")}{lg(b,"instagram")}</i></p><picture class="ph"><source srcset="{b}assets/img/ad-{k}.avif" type="image/avif"><img src="{b}assets/img/ad-{k}.webp" width="720" height="720" loading="lazy" decoding="async" alt=""></picture><p class="ac">{"<span data-f=cta>Book now</span>" if i==0 else "Learn more"}{I("next",2.4)}</p><i class="vd {c}">{v}</i>',f' data-i style="z-index:{[5,3,1,1,1,3][i]}"') for i,(k,v,c) in enumerate(ADS))
-    return scene('ads','Six ad designs turning in 3D. The one that works comes to the front and is marked Keep.',o+tile(b,'meta','translate3d(-24em,-15em,2em)')+tile(b,'facebook','translate3d(-23em,14em,6em)')+tile(b,'instagram','translate3d(24em,-9em,4em)'))
+    # the ring alternates a Facebook post and an Instagram post, each drawn the way that app shows an ad
+    def card(i,k,v,c):
+        fb=i%2==0;ct='<span data-f=cta>Book now</span>' if i==0 else '<span>Learn more</span>'
+        top=f'<div class="ah"><b class="fv" data-ini>Y</b><p><span data-name>Your business</span><small>Sponsored{gl("globe") if fb else ""}</small></p>{lg(b,"facebook" if fb else "instagram")}</div>'
+        ph=f'<picture class="ph"><source srcset="{b}assets/img/ad-{k}.avif" type="image/avif"><img src="{b}assets/img/ad-{k}.webp" width="720" height="720" loading="lazy" decoding="async" alt=""></picture><i class="vd {c}">{v}</i>'
+        end=f'<div class="ac"><p><small>yourbusiness.com</small><b>{AH[k]}</b></p>{ct}</div><p class="re"><span>{gl("like")}Like</span><span>{gl("talk")}Comment</span><span>{gl("share")}Share</span></p>' if fb else f'<p class="ac">{ct}{I("next",2.4)}</p><p class="re">{gl("heart")}{gl("talk")}{gl("send")}{gl("save")}</p>'
+        return o3(('adc first ' if i==0 else 'adc ')+('fb' if fb else 'ig'),20,34,f'rotateY({i*60}deg) translateZ(19em)',top+ph+end,f' data-i style="z-index:{[5,3,1,1,1,3][i]}"')
+    o=''.join(card(i,*x) for i,x in enumerate(ADS))
+    return scene('ads','Facebook and Instagram ads turning in 3D. The one that works comes to the front and is marked Keep.',o+tile(b,'meta','translate3d(-24em,-15em,2em)')+tile(b,'facebook','translate3d(-23em,14em,6em)')+tile(b,'instagram','translate3d(24em,-9em,4em)'))
 def s_ai(b):
     T=''.join(tile(b,n,f'translate3d({x}em,{y}em,{z}em)') for n,x,y,z in(('openai',-23,-9,9),('gemini',23,-13,-6),('perplexity',23,11,9),('google',-22,13,-4)))
     return scene('ai','An AI answer that names your business, with the ChatGPT, Gemini, Perplexity and Google logos circling it.',o3('ans',37,34,'translateZ(0)',pic(b,'answer',960,420,'ap')+'<p class="aq" data-f="ask">Where should we eat tonight?</p><p class="aa"><b data-name>Your business</b> is a good place to start. <span data-f="why">Its menu, prices and opening hours are easy to check.</span></p><p class="as"><span>Sources</span><i data-name>Your business</i><i data-f="r1">A booking app</i></p>')+T)
@@ -159,7 +169,7 @@ PLAN=op('Clear plans. No surprises.','Pick the level that matches where you are 
 FAQP=op('Ask the hard questions','Contracts, ownership, results and cost, answered before you commit.',btn('../audit/',AUDIT))+faq('../',True)+ask('../')
 ag=rd(f'{O}/audit/index.html');F=ag[ag.index('<form class="audit'):ag.index('</form>',ag.index('<form class="audit'))+7];FS=re.search(r"<script>\(function\(\)\{\['fService'.*?</script>",ag,re.S)[0]
 F=re.sub(r'<h3>.*?</h3>.*?(?=<div class="form-summary")','<h2>Your request</h2><p class="nt">Takes about a minute.</p>',F,count=1,flags=re.S);F=re.sub(r'(Send My Audit Request)\s*<span class="arr".*?</span>','Send my audit request',F,flags=re.S).replace(' rv rv-d1','').replace(' — ',', ').replace('class="btn btn-green"','class="btn"').replace('class="btn btn-copy"','class="btn ln"').replace(' style="flex:1;justify-content:center"','')
-AUD=op('See what’s holding you back','A recorded review of your SEO, Meta Ads and tracking within 48 hours. Yours to keep either way.','',art('top-lens'))+f'<section id="audit"><div class="wrap split top aud"><div><h2>What you get</h2>{lst([("A recorded video","A specialist goes through your site, not an automated report."),("Fixes in order","The first things to repair, ranked by likely impact."),("No sales call","Unless you ask for one.")])}{sheet(DOC[0])}</div>{F}</div></section>{FS}'
+AUD=op('See what’s holding you back','A recorded review of your SEO, Meta Ads and tracking within 48 hours. Yours to keep either way.','')+f'<section id="audit"><div class="wrap split top aud"><div><h2>What you get</h2>{lst([("A recorded video","A specialist goes through your site, not an automated report."),("Fixes in order","The first things to repair, ranked by likely impact."),("No sales call","Unless you ask for one.")])}{sheet(DOC[0])}</div>{F}</div></section>{FS}'
 
 MAIN={'services':SERV,'services/aeo-geo':AEO,'process':PROC,'plans':PLAN,'faq':FAQP,'audit':AUD}
 NAV=[('','Home'),('services/','Services'),('plans/','Plans'),('process/','Process'),('faq/','FAQ')]
@@ -180,13 +190,13 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
     h=s[:s.index('<body')];h=re.sub(r'<link rel="preload"[^>]*>|<link rel="stylesheet"[^>]*>\s*','',h).replace('name="color-scheme" content="light"','name="color-scheme" content="light"').replace('name="theme-color" content="#C48A06"','name="theme-color" content="#ffffff"')
     pre=f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{b}assets/{FM}">'
     if not p:pre+=f'<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/{FA}"><link rel="preload" as="image" type="image/avif" href="assets/img/cheetah.avif" fetchpriority="high">'
-    h=h.replace('</head>',f'{pre}<link rel="stylesheet" href="{b}assets/rankio.css?v={V}">\n</head>')
+    h=h.replace('</head>',f'{pre}<style>{inl(b)}</style>\n</head>')
     if not p:
         a=s.index('<div class="ghero"');m=s[a:s.index('<div class="x-prom"')]+home()
     elif p in MAIN:m=MAIN[p]
     else:
         ar=re.search(r'<article class="legal-card">(.*?)</article>',s,re.S)[1];m=f'<section class="legal"><div class="wrap">{ar}</div></section>'
-    wr(f'{R}/{p+"/" if p else ""}index.html',h+f'<body{"" if p else " class=home"}>\n{head(b,p)}\n<main id="main">{m}</main>\n{foot(b)}\n<script src="{b}assets/js-1.js?v={V}" defer></script><script src="{b}assets/site.js?v={V}" defer></script><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>\n</body>\n</html>\n')
+    wr(f'{R}/{p+"/" if p else ""}index.html',h+f'<body{"" if p else " class=home"}>\n{head(b,p)}\n<main id="main">{m}</main>\n{foot(b)}\n<script src="{b}assets/site.js?v={V}" defer></script><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>\n</body>\n</html>\n')
 allc=css+''.join(rd(os.path.join(d,f)) for d,_,F in os.walk(R) for f in F if f=='index.html')
 for f in('sora-logo','jetbrains-nav'):shutil.copy(f'{H}/font/{f}.woff2',f'{R}/assets/file/')
 for f in used(allc)|{LOGO}:
