@@ -3,13 +3,13 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16f'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16g'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
 shutil.rmtree(f'{R}/assets',ignore_errors=True);os.makedirs(f'{R}/assets/file')
 for f in('favicon.svg','og-share.png','rankio-seo-checklist.pdf','js-1.js'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
-shutil.copytree(f'{H}/logo',f'{R}/assets/logo');shutil.copytree(f'{O}/assets/photo',f'{R}/assets/photo');shutil.copy(f'{H}/font/schibsted-grotesk-latin-wght-normal.woff2',f'{R}/assets/file/schibsted.woff2')
+shutil.copytree(f'{H}/logo',f'{R}/assets/logo');shutil.copytree(f'{O}/assets/photo',f'{R}/assets/photo')
 
 # ---- styles: only the hero's own rules come from the old stylesheet
 old=rd(f'{O}/assets/rankio.css')
@@ -37,6 +37,7 @@ face=lambda fam:next(m for m in re.findall(r'@font-face\{[^}]*\}',old) if fam in
 used=lambda s:set(re.findall(r'file/[\w.]+',s))
 HC=re.search(r'--hero-cheetah:[^;}]+',old)[0];AN,MA=face('Anton'),face('Manrope')
 HERO=hero(old)
+FM=re.search(r'file/[\w.]+woff2',MA)[0]
 css=rd(f'{H}/site.css').replace('/*HERO*/',f':root{{{HC};--x-ink:#1f140b;--x-white:#fffdf9;--x-honey-ink:#7d4f05}}\n{AN}\n{MA}\n{HERO}')
 css=re.sub(r'/\*.*?\*/','',css,flags=re.S);css=re.sub(r'\n\s*\n+','\n',css);wr(f'{R}/assets/rankio.css',css)
 shutil.copy(f'{H}/site.js',f'{R}/assets/site.js')
@@ -157,7 +158,7 @@ def foot(b):
 for p in('','services','services/aeo-geo','plans','process','faq','audit','privacy','terms','cookies','credits'):
     s=rd(f'{O}/{p+"/" if p else ""}index.html');b='../'*(p.count('/')+1 if p else 0)
     h=s[:s.index('<body')];h=re.sub(r'<link rel="preload"[^>]*>|<link rel="stylesheet"[^>]*>\s*','',h).replace('name="color-scheme" content="light"','name="color-scheme" content="light"').replace('name="theme-color" content="#C48A06"','name="theme-color" content="#ffffff"')
-    pre=f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{b}assets/file/schibsted.woff2">'
+    pre=f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{b}assets/{FM}">'
     if not p:pre+=f'<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/{FA}"><link rel="preload" as="image" href="assets/{CAT}" fetchpriority="high">'
     h=h.replace('</head>',f'{pre}<link rel="stylesheet" href="{b}assets/rankio.css?v={V}">\n</head>')
     if not p:
@@ -167,6 +168,6 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
         ar=re.search(r'<article class="legal-card">(.*?)</article>',s,re.S)[1];m=f'<section class="legal"><div class="wrap">{ar}</div></section>'
     wr(f'{R}/{p+"/" if p else ""}index.html',h+f'<body{"" if p else " class=home"}>\n{head(b,p)}\n<main id="main">{m}</main>\n{foot(b)}\n<script src="{b}assets/js-1.js?v={V}" defer></script><script src="{b}assets/site.js?v={V}" data-base="{b}assets/photo/" defer></script>\n</body>\n</html>\n')
 allc=css+''.join(rd(os.path.join(d,f)) for d,_,F in os.walk(R) for f in F if f=='index.html')
-for f in used(allc)|{LOGO,'file/schibsted.woff2'}:
+for f in used(allc)|{LOGO}:
     if not os.path.exists(f'{R}/assets/{f}') and os.path.exists(f'{O}/assets/{f}'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
 print('built',V,len(css)//1024,'KB css, hero rules',len(HERO)//1024,'KB')
