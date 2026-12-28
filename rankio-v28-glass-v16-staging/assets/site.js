@@ -41,7 +41,7 @@ if(!calm&&IO){
  S.forEach(s=>io.observe(s.el));D.addEventListener('visibilitychange',()=>{if(!D.hidden&&!raf){last=0;raf=requestAnimationFrame(tick)}});
  if(st)new IntersectionObserver((x,o)=>{if(x[0].isIntersecting&&!typed){typed=true;type();o.disconnect()}},{threshold:.2}).observe(one('.pin',st));
  /* one quiet entrance: larger blocks rise a little when they first come into view */
- const up=$('.deck,.pl li,.bz>li,.plans,.kr article,.fx li,.faq,.eq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
+ const up=$('.deck,.pl li,.bz>li,.plans,.kr article,.fx li,.faq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
 }
 
 /* the deck: the chosen sheet comes forward, earlier ones slide away */
@@ -72,5 +72,4 @@ $('a',bx).forEach(a=>{a.addEventListener('pointerenter',()=>go(a));a.addEventLis
 
 /* footer: the parts rise once when it comes into view */
 /* the mascot leans in once when the audit panel arrives */
-const ms=one('.eq picture');if(ms&&!calm&&IO)new IntersectionObserver((x,o)=>{if(!x[0].isIntersecting)return;o.disconnect();ms.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:900,delay:250,easing:'cubic-bezier(.22,1.2,.36,1)',fill:'backwards'})},{threshold:.35}).observe(ms.parentNode)
 })();
