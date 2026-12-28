@@ -133,6 +133,8 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
     s=re.sub(r'(<a href="[^"]*cookies/">Cookies</a>)(</div></nav></div><div class="lf-meta">)',rf'\1<a href="{b}credits/">Photo credits</a>\2',s)
     s=s.replace('Get Your Free Audit ↗','Get your free audit').replace('>Get Your Free Audit<','>Get your free audit<').replace('>Get Your Free Audit <','>Get your free audit <')
     s=s.replace('Answer Engine Optimisation, Generative Engine Optimisation and Search Experience Optimisation — so AI tools cite your brand, and the clicks they send turn into clients.','Answer Engine Optimisation and Generative Engine Optimisation: work that helps AI tools find, understand and cite your brand.').replace(',"Search Experience Optimisation"','')
+    # not offered: conversion rate optimisation
+    s=s.replace('<li>Conversion rate optimisation support</li>','').replace('a senior team across SEO, ads and conversion.','a senior team across SEO and Meta Ads.')
     s=s.replace('<span class="lf-word-sm">RANKIO</span>','')
     wr(f'{R}/{p+"/" if p else ""}index.html',s)
 print('built',V,os.path.getsize(f'{R}/assets/rankio.css')//1024,'KB css',FONT,CAT)
