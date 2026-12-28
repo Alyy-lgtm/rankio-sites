@@ -3,7 +3,7 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16n'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16p'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
@@ -109,7 +109,7 @@ def faq(b,find=False):
     L=re.split(r'(?=<div class="faq">)',L)[1:]
     return f'''<section class="wh" id="faq"><div class="wrap"><div class="hd"><h2>Questions clients ask first</h2><div><p class="ld">Contracts, ownership, results and cost. Anything else, write to <a href="mailto:hello@rankio.agency">hello@rankio.agency</a>.</p>{f}</div></div><div class="faqs"><div>{"".join(L[:3])}</div><div>{"".join(L[3:])}</div></div></div></section>'''
 def ask(b):
-    return f'''<section class="enq"><div class="wrap"><div class="eq"><picture><source srcset="{b}assets/img/mascot.avif" type="image/avif"><img src="{b}assets/img/mascot.webp" width="330" height="356" loading="lazy" decoding="async" alt=""></picture><h2>Get your free audit before your competitors do</h2><p>A recorded review of your SEO, Meta Ads and tracking, with the priority fixes for your business. Free, specific to your site, and yours to keep either way.</p><a class="btn" href="{b}audit/">{AUDIT}{I("go",2)}</a></div></div></section>'''
+    return f'''<section class="enq"><div class="wrap"><div class="eq"><picture><source srcset="{b}assets/img/mascot.avif" type="image/avif"><img src="{b}assets/img/mascot.webp" width="548" height="426" loading="lazy" decoding="async" alt=""></picture><h2>Get your free audit before your competitors do</h2><p>A recorded review of your SEO, Meta Ads and tracking, with the priority fixes for your business. Free, specific to your site, and yours to keep either way.</p><a class="btn" href="{b}audit/">{AUDIT}{I("go",2)}</a></div></div></section>'''
 def op(h,p,a,art=''):
     return f'<section class="top-h{" has" if art else ""}"><div class="wrap"><div><h1>{h}</h1><p class="ld">{p}</p><div class="acts">{a}</div></div>{art}</div></section>'
 def lst(L):return '<ul class="ls">'+''.join(f'<li><h3>{x[0]}</h3><p>{x[-1]}</p></li>' for x in L)+'</ul>'
@@ -150,7 +150,7 @@ def head(b,p):
     sec=p.split('/')[0];N=''.join(f'<a href="{b+h or "./"}"{" aria-current=page class=active" if h.strip("/")==sec else ""}>{t}</a>' for h,t in NAV)
     up='<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8.5l7-7M3.2 1.5h5.3v5.3"/></svg>'
     lg=f'<a class="logo" href="{b or "./"}" aria-label="RANKIO home"><img src="{b}assets/{LOGO}" width="40" height="40" alt=""><span><b>RANKIO</b><small>Be Seen. Be Chosen.</small></span></a>'
-    return f'''<a class="skip" href="#main">Skip to content</a><header id="nav"><div class="nav-in glass"><i class="gl"></i>{lg}<nav class="nav-links" aria-label="Main navigation">{N}</nav></div><div class="mb glass"><i class="gl"></i><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">{I("menu",2)}</button></div></header><div class="menu" id="mobileMenu"><nav aria-label="Mobile navigation">{N}<a href="{b}audit/">{AUDIT}{up}</a></nav><p class="m-mail">Questions? <a href="mailto:hello@rankio.agency">hello@rankio.agency</a></p></div>'''
+    return f'''<a class="skip" href="#main">Skip to content</a><header id="nav"><div class="nav-in">{lg}<nav class="nav-links" aria-label="Main navigation">{N}</nav><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">{I("menu",2)}</button></div></header><div class="menu" id="mobileMenu"><nav aria-label="Mobile navigation">{N}<a href="{b}audit/">{AUDIT}{up}</a></nav><p class="m-mail">Questions? <a href="mailto:hello@rankio.agency">hello@rankio.agency</a></p></div>'''
 def foot(b):
     C=[('Pages',[(b+h or './',t) for h,t in NAV]),('Services',[(b+'services/','SEO'),(b+'services/#ads','Meta Ads'),(b+'services/aeo-geo/','AEO and GEO'),(b+'audit/','Free audit')]),('Support',[(b+'process/','How we work'),('mailto:hello@rankio.agency','Contact'),('https://www.instagram.com/getrankio/','Instagram')]),('Legal',[(b+'privacy/','Privacy'),(b+'terms/','Terms'),(b+'cookies/','Cookies')])]
     x=lambda h:' target="_blank" rel="noopener"' if h.startswith('http') else ''
@@ -170,7 +170,7 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
         ar=re.search(r'<article class="legal-card">(.*?)</article>',s,re.S)[1];m=f'<section class="legal"><div class="wrap">{ar}</div></section>'
     wr(f'{R}/{p+"/" if p else ""}index.html',h+f'<body{"" if p else " class=home"}>\n{head(b,p)}\n<main id="main">{m}</main>\n{foot(b)}\n<script src="{b}assets/js-1.js?v={V}" defer></script><script src="{b}assets/site.js?v={V}" defer></script><script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>\n</body>\n</html>\n')
 allc=css+''.join(rd(os.path.join(d,f)) for d,_,F in os.walk(R) for f in F if f=='index.html')
-for f in('sora-logo',):shutil.copy(f'{H}/font/{f}.woff2',f'{R}/assets/file/')
+for f in('sora-logo','jetbrains-nav'):shutil.copy(f'{H}/font/{f}.woff2',f'{R}/assets/file/')
 for f in used(allc)|{LOGO}:
     if not os.path.exists(f'{R}/assets/{f}') and os.path.exists(f'{O}/assets/{f}'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
 print('built',V,len(css)//1024,'KB css, hero rules',len(HERO)//1024,'KB')

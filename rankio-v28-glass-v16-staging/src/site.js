@@ -54,22 +54,20 @@ const fi=D.getElementById('faqFind');if(fi){const H=D.getElementById('faqHits'),
 /* the hero's text and button follow the real height of its headline */
 const hp=one('.gh-panel'),hc=hp&&one('.gh-content',hp);if(hc){const fit=()=>hp.style.setProperty('--cb',Math.round(hc.getBoundingClientRect().bottom-hp.getBoundingClientRect().top+4)+'px');new ResizeObserver(fit).observe(hc);addEventListener('resize',fit);D.fonts.ready.then(fit);fit()}
 
-/* header glass. Chrome bends the page at the rim through a map drawn to each piece's size; other browsers get plain frosted glass */
+/* header glass. Chrome bends the page at the rim through a map drawn to the pill's size; other browsers get plain frosted glass */
 const nv=one('#nav'),ghx=one('.ghero');if(nv){
-if(window.chrome||navigator.userAgentData){const NS='http://www.w3.org/2000/svg',g=D.createElementNS(NS,'svg');for(const[k,v]of[['width',0],['height',0],['aria-hidden','true']])g.setAttribute(k,v);g.style.position='absolute';D.body.appendChild(g);const PAD=16;
- $('.gl',nv).forEach((l,n)=>{const f=D.createElementNS(NS,'filter');f.id='lg'+n;g.appendChild(f);let was='',t;
-  const draw=()=>{const W=l.offsetWidth,H=l.offsetHeight;if(!W||was===W+'x'+H)return;was=W+'x'+H;const w=W-2*PAD,h=H-2*PAD,r=h/2,bz=h*.36,c=D.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),p=d.data;
-   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=i+.5-W/2,Y=j+.5-H/2,cx=Math.max(Math.abs(X)-(w/2-r),0)*Math.sign(X),o=Math.hypot(cx,Y)||1,e=r-o;let k=e<bz?Math.pow(1-Math.max(e,0)/bz,1.8):0;const a=(j*W+i)*4;p[a]=128+cx/o*k*127;p[a+1]=128+Y/o*k*127;p[a+2]=128;p[a+3]=255}
-   x.putImageData(d,0,0);for(const[k,v]of[['x',0],['y',0],['width',W],['height',H],['filterUnits','userSpaceOnUse'],['color-interpolation-filters','sRGB']])f.setAttribute(k,v);
-   f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="b"/><feDisplacementMap in="b" in2="m" scale="${PAD*2}" xChannelSelector="R" yChannelSelector="G"/>`;nv.style.setProperty('--bend'+n,`url(#lg${n}) blur(8px) saturate(1.2)`)};
-  new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,was?120:0)}).observe(l)})}
-const mid=()=>{const b=nv.getBoundingClientRect();return[b.left+80,b.top+b.height/2]},dark=()=>{for(const e of D.elementsFromPoint(...mid())){if(nv.contains(e)||e.closest('#mobileMenu')||e.offsetWidth<innerWidth*.6)continue;const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.5))return .21*m[0]+.72*m[1]+.07*m[2]<80}return false};
-let q=0;const look=()=>{q=0;const h=!!ghx&&ghx.getBoundingClientRect().bottom>mid()[1];nv.classList.toggle('on-dark',!h&&dark());nv.style.setProperty('--sx',(18+scrollY/8%70)+'%')},ask=()=>{q=q||requestAnimationFrame(look)};
+if(window.chrome||navigator.userAgentData){const NS='http://www.w3.org/2000/svg',g=D.createElementNS(NS,'svg');for(const[k,v]of[['width',0],['height',0],['aria-hidden','true']])g.setAttribute(k,v);g.style.position='absolute';D.body.appendChild(g);let was='',t;
+ const draw=()=>{const W=nv.offsetWidth,H=nv.offsetHeight;if(!W||was===W+'x'+H)return;was=W+'x'+H;const r=Math.min(40,H/2),bz=15,c=D.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),p=d.data;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=i+.5-W/2,Y=j+.5-H/2,cx=Math.max(Math.abs(X)-(W/2-r),0)*Math.sign(X),o=Math.hypot(cx,Y)||1,e=r-o,k=e<bz?Math.pow(1-Math.max(e,0)/bz,2):0,a=(j*W+i)*4;p[a]=128-cx/o*k*127;p[a+1]=128-Y/o*k*127;p[a+2]=128;p[a+3]=255}
+  x.putImageData(d,0,0);g.innerHTML=`<filter id="lg" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feDisplacementMap in="b" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter>`;nv.style.setProperty('--bend','url(#lg) saturate(1.8)')};
+ new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,was?120:0)}).observe(nv)}
+const mid=()=>{const b=nv.getBoundingClientRect();return[b.left+80,b.top+b.height/2]},dark=()=>{for(const e of D.elementsFromPoint(...mid())){if(nv.contains(e)||e.closest('#mobileMenu')||e.offsetWidth<innerWidth*.6)continue;const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.5))return .21*m[0]+.72*m[1]+.07*m[2]<95}return false};
+let q=0;const look=()=>{q=0;const h=!!ghx&&ghx.getBoundingClientRect().bottom>mid()[1];nv.classList.toggle('mini',scrollY>80);nv.classList.toggle('on-hero',h);nv.classList.toggle('on-dark',!h&&dark());nv.style.setProperty('--sx',(20+scrollY/8%70)+'%')},ask=()=>{q=q||requestAnimationFrame(look)};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);look();
 /* phones: the glass bends only while the page rests, so scrolling stays light */
 if(matchMedia('(pointer:coarse)').matches){let z;addEventListener('scroll',()=>{if(!z)nv.classList.add('go');clearTimeout(z);z=setTimeout(()=>{z=0;nv.classList.remove('go')},160)},{passive:true})}nv.addEventListener('pointermove',e=>nv.style.setProperty('--sx',e.clientX-nv.getBoundingClientRect().left+'px'));
-/* the drop of glass slides between links and swells on the way */
-const bx=one('.nav-links',nv),ln=D.createElement('span');ln.className='lens';bx.appendChild(ln);const act=one('a.active',bx);let on;const go=a=>{ln.style.opacity=a?1:0;if(!a){on=a;return}ln.style.left=a.offsetLeft+'px';ln.style.width=a.offsetWidth+'px';if(!calm&&on&&on!==a)ln.animate([{scale:'1 1'},{scale:'1.14 1.3',offset:.4},{scale:'1 1'}],{duration:560,easing:'ease-in-out'});on=a};
+/* the lens slides between links */
+const bx=one('.nav-links',nv),ln=D.createElement('span');ln.className='lens';bx.appendChild(ln);const act=one('a.active',bx);const go=a=>{ln.style.opacity=a?1:0;if(!a)return;ln.style.left=a.offsetLeft+'px';ln.style.width=a.offsetWidth+'px';};
 $('a',bx).forEach(a=>{a.addEventListener('pointerenter',()=>go(a));a.addEventListener('focus',()=>go(a))});bx.addEventListener('pointerleave',()=>go(act));bx.addEventListener('focusout',()=>go(act));addEventListener('resize',()=>go(act));D.fonts.ready.then(()=>go(act));go(act)}
 
 /* footer: the parts rise once when it comes into view */
