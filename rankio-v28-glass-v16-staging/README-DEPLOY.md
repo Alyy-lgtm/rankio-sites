@@ -4,4 +4,5 @@
 - Platform logos: `src/logo`, from the Iconify "logos" and "skill-icons" sets. The marks belong to their owners.
 - Fonts: Anton for headings, Manrope for text, the same as the hero.
 - To upload: everything except `src` and this file.
-- Header: clear glass pill in `src/site.css` and `src/site.js`. Chrome, Edge and Android bend the page at its rim; Safari and all iPhone browsers show frosted glass. The logo face is Sora, cut to the letters used, in `src/font` (SIL Open Font License).
+- Header: clear glass pill in `src/site.css` and `src/site.js`. Chrome, Edge and Android bend the page at its rim; Safari and all iPhone browsers show frosted glass. The logo face is Sora, cut to the letters used, in `src/font` (SIL Open Font License). On touch screens the bend pauses while the page scrolls.
+- Audit band mascot: `src/img/mascot.avif` and `.webp`. Replace both files to change the pose (330x356, transparent).
