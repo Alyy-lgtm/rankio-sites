@@ -3,7 +3,7 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16g'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16i'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
@@ -147,8 +147,9 @@ NAV=[('','Home'),('services/','Services'),('plans/','Plans'),('process/','Proces
 LOGO=re.search(r'file/[\w.]+',re.search(r'logo-mark.*?src="([^"]+)',rd(f'{O}/index.html'),re.S)[1])[0]
 def head(b,p):
     sec=p.split('/')[0];N=''.join(f'<a href="{b+h or "./"}"{" aria-current=page class=active" if h.strip("/")==sec else ""}>{t}</a>' for h,t in NAV)
-    lg=f'<a class="logo" href="{b or "./"}" aria-label="RANKIO home"><img src="{b}assets/{LOGO}" width="34" height="34" alt=""><span>RANKIO<small>Be Seen. Be Chosen.</small></span></a>'
-    return f'''<a class="skip" href="#main">Skip to content</a><header id="nav">{lg}<nav aria-label="Main navigation">{N}</nav><a class="btn sm" href="{b}audit/"{" aria-current=page" if p=="audit" else ""}><span class="lg">{AUDIT}</span><span class="mn">Free audit</span></a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">{I("menu",2)}</button></header><div class="menu" id="mobileMenu"><nav aria-label="Mobile navigation">{N}<a href="{b}audit/">{AUDIT}</a></nav></div>'''
+    up='<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8.5l7-7M3.2 1.5h5.3v5.3"/></svg>'
+    lg=f'<a class="logo" href="{b or "./"}" aria-label="RANKIO home"><img src="{b}assets/{LOGO}" width="40" height="40" alt=""><span><b>RANKIO</b><small>Be Seen. Be Chosen.</small></span></a>'
+    return f'''<a class="skip" href="#main">Skip to content</a><header id="nav"><div class="nav-in">{lg}<nav class="nav-links" aria-label="Main navigation">{N}</nav><a class="nav-audit" href="{b}audit/"{" aria-current=page" if p=="audit" else ""}>{AUDIT}{up}</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">{I("menu",2)}</button></div></header><div class="menu" id="mobileMenu"><nav aria-label="Mobile navigation">{N}<a href="{b}audit/">{AUDIT}{up}</a></nav></div>'''
 def foot(b):
     C=[('Pages',[(b or './','Home'),(b+'services/','Services'),(b+'plans/','Plans'),(b+'process/','Process'),(b+'faq/','FAQ')]),('Services',[(b+'services/','SEO'),(b+'services/#ads','Meta Ads'),(b+'services/aeo-geo/','AEO and GEO'),(b+'audit/','Free audit')]),('Support',[(b+'faq/','Questions'),('mailto:hello@rankio.agency','Email us'),('https://www.instagram.com/getrankio/','Instagram')]),('Legal',[(b+'privacy/','Privacy'),(b+'terms/','Terms'),(b+'cookies/','Cookies'),(b+'credits/','Photo credits')])]
     x=lambda h:' target="_blank" rel="noopener"' if h.startswith('http') else ''
@@ -168,6 +169,7 @@ for p in('','services','services/aeo-geo','plans','process','faq','audit','priva
         ar=re.search(r'<article class="legal-card">(.*?)</article>',s,re.S)[1];m=f'<section class="legal"><div class="wrap">{ar}</div></section>'
     wr(f'{R}/{p+"/" if p else ""}index.html',h+f'<body{"" if p else " class=home"}>\n{head(b,p)}\n<main id="main">{m}</main>\n{foot(b)}\n<script src="{b}assets/js-1.js?v={V}" defer></script><script src="{b}assets/site.js?v={V}" data-base="{b}assets/photo/" defer></script>\n</body>\n</html>\n')
 allc=css+''.join(rd(os.path.join(d,f)) for d,_,F in os.walk(R) for f in F if f=='index.html')
+for f in('sora-logo','jetbrains-nav'):shutil.copy(f'{H}/font/{f}.woff2',f'{R}/assets/file/')
 for f in used(allc)|{LOGO}:
     if not os.path.exists(f'{R}/assets/{f}') and os.path.exists(f'{O}/assets/{f}'):shutil.copy(f'{O}/assets/{f}',f'{R}/assets/{f}')
 print('built',V,len(css)//1024,'KB css, hero rules',len(HERO)//1024,'KB')

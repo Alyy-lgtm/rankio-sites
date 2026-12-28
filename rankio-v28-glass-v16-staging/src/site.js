@@ -74,4 +74,17 @@ const f1=one('#faq .q');if(f1&&!fi)f1.click();
 
 /* the hero's text and button follow the real height of its headline */
 const hp=one('.gh-panel'),hc=hp&&one('.gh-content',hp);if(hc){const fit=()=>hp.style.setProperty('--cb',Math.round(hc.getBoundingClientRect().bottom-hp.getBoundingClientRect().top+4)+'px');new ResizeObserver(fit).observe(hc);addEventListener('resize',fit);D.fonts.ready.then(fit);fit()}
+
+/* header glass: bent edges in Chrome, a lens that follows the links, dark or light text by what is behind it */
+const nv=one('#nav'),ghx=one('.ghero');if(nv){
+if(window.chrome){const NS='http://www.w3.org/2000/svg',g=D.createElementNS(NS,'svg');g.setAttribute('width',0);g.setAttribute('height',0);g.setAttribute('aria-hidden','true');g.style.position='absolute';D.body.appendChild(g);
+ const draw=()=>{const W=nv.offsetWidth,H=nv.offsetHeight,r=Math.min(40,H/2),bz=15,c=D.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),p=d.data;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const dx=i+.5-W/2,dy=j+.5-H/2,qx=Math.abs(dx)-W/2+r,qy=Math.abs(dy)-H/2+r,o=Math.hypot(Math.max(qx,0),Math.max(qy,0)),e=r-o-Math.min(Math.max(qx,qy),0);let nx=0,ny=0;if(e<bz){const k=Math.pow(1-Math.max(e,0)/bz,2);if(qx>0&&qy>0){nx=qx/o;ny=qy/o}else if(qx>qy)nx=1;else ny=1;nx*=Math.sign(dx)*k;ny*=Math.sign(dy)*k}const a=(j*W+i)*4;p[a]=128-nx*127;p[a+1]=128-ny*127;p[a+2]=128;p[a+3]=255}
+  x.putImageData(d,0,0);g.innerHTML=`<filter id="lg" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feDisplacementMap in="b" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter>`;nv.style.backdropFilter='url(#lg) saturate(1.8)'};
+ let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,120)}).observe(nv)}
+const mid=()=>{const b=nv.getBoundingClientRect();return[b.left+80,b.top+b.height/2]},dark=()=>{for(const e of D.elementsFromPoint(...mid())){if(nv.contains(e)||e.closest('#mobileMenu'))continue;const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.5))return .21*m[0]+.72*m[1]+.07*m[2]<80}return false};
+let q=0;const look=()=>{q=0;const h=!!ghx&&ghx.getBoundingClientRect().bottom>mid()[1];nv.classList.toggle('mini',scrollY>80);nv.classList.toggle('on-hero',h);nv.classList.toggle('on-dark',!h&&dark());nv.style.setProperty('--sx',(20+scrollY/8%70)+'%')},ask=()=>{q=q||requestAnimationFrame(look)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);look();nv.addEventListener('pointermove',e=>nv.style.setProperty('--sx',e.clientX-nv.getBoundingClientRect().left+'px'));
+const bx=one('.nav-links',nv),ln=D.createElement('span');ln.className='lens';bx.appendChild(ln);const act=one('a.active',bx),go=a=>{ln.style.opacity=a?1:0;if(a){ln.style.left=a.offsetLeft+'px';ln.style.width=a.offsetWidth+'px'}};
+$('a',bx).forEach(a=>{a.addEventListener('pointerenter',()=>go(a));a.addEventListener('focus',()=>go(a))});bx.addEventListener('pointerleave',()=>go(act));bx.addEventListener('focusout',()=>go(act));addEventListener('resize',()=>go(act));D.fonts.ready.then(()=>go(act));go(act)}
 })();
