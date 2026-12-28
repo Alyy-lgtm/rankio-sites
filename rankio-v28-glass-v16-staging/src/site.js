@@ -18,7 +18,7 @@ const make={
   L.forEach((l,i)=>cam(l,g,at(P[i][0],P[i][1]+Math.sin(t*.9+i*2)*.8,P[i][2])+` rotateY(${(Math.sin(t*.6+i)*14).toFixed(2)}deg)`,40+i))}},
  ai(s){const card=one('.ans',s),L=$('[data-tile]',s),O=$('.orbit',s);return(p,t,m)=>{const a=mix(-1.4,.9,p)+t*.16,nar=s.clientWidth<560,X=nar?21:25,ry=mix(26,-8,p)+m.x*6,g=`translateZ(3em) rotateX(${(mix(-8,0,p)-m.y*3).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   O.forEach((o,i)=>cam(o,g,`rotateX(47deg) scale(${X/25})`,-20));cam(card,g,at(0,Math.sin(t*.7)*.5,0)+(nar?' scale(.88)':''),0);
-  L.forEach((l,i)=>{const d=a+i*Math.PI/2,k=Math.sin(d)*X;cam(l,g,at(Math.cos(d)*X,k*.68+Math.sin(t+i)*.4,k*.73)+` rotateY(${(-ry).toFixed(1)}deg)`,k)})}}};
+  L.forEach((l,i)=>{const d=a+i*Math.PI/2,k=Math.sin(d)*X;cam(l,g,at(Math.cos(d)*X,k*.84+Math.sin(t+i)*.4,k*.73)+` rotateY(${(-ry).toFixed(1)}deg)`,k)})}}};
 const M={x:0,y:0,tx:0,ty:0};if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{M.tx=e.clientX/innerWidth*2-1;M.ty=e.clientY/innerHeight*2-1},{passive:true});
 
 if(!calm&&IO){
