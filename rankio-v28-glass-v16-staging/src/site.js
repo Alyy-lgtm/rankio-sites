@@ -13,8 +13,8 @@ const make={
   g=`rotateX(${(mix(24,9,p)+m.y*3).toFixed(2)}deg) rotateY(${(mix(-36,-15,p)+m.x*5).toFixed(2)}deg) rotateZ(${mix(6,1.5,p).toFixed(2)}deg)`;
   cam(board,g,'',0);cam(bar,g,at(0,-19,mix(1.6,4,a)),6);cam(me,g,at(0,mix(17.7,-9.9,q),1.6+h*10+q*3.4)+` rotateX(${(h*-10).toFixed(2)}deg)`,12);
   R.forEach((r,i)=>{const k=io3(lim(q*2.2-(2-i)*.55));cam(r,g,at(0,-9.9+(i+k)*9.2,1.6-Math.sin(Math.PI*k)*.8),4)});cam(tile,g,at(23+Math.sin(t*.7)*.5,mix(18,12,p)+Math.sin(t)*.7,9)+` rotateY(${(Math.sin(t*.6)*12).toFixed(2)}deg)`,20)}},
- ads(s){const C=$('.adc',s),L=$('[data-tile]',s),P=[[-23,-15,8],[-22,14,10],[23,-9,9]];return(p,t,m)=>{const a=mix(-216,0,io3(lim(p/.86)))+Math.sin(t*.5)*2.5,
-  g=`translateZ(-8em) rotateX(${(mix(-13,-6,p)-m.y*3).toFixed(2)}deg) rotateY(${(m.x*7).toFixed(2)}deg)`;C.forEach((c,i)=>{const d=a+i*72;cam(c,g,`rotateY(${d.toFixed(2)}deg) translateZ(${(18+(i?0:lim((p-.75)/.2)*3)).toFixed(2)}em)`,Math.cos(d*Math.PI/180)*18)});
+ ads(s){const C=$('.adc',s),L=$('[data-tile]',s),P=[[-23,-15,8],[-22,14,10],[23,-9,9]];return(p,t,m)=>{const a=mix(-300,0,io3(lim(p/.86)))+Math.sin(t*.5)*2.5,
+  g=`translateZ(-8em) rotateX(${(mix(-13,-6,p)-m.y*3).toFixed(2)}deg) rotateY(${(m.x*7).toFixed(2)}deg)`;C.forEach((c,i)=>{const d=a+i*60;cam(c,g,`rotateY(${d.toFixed(2)}deg) translateZ(${(19+(i?0:lim((p-.75)/.2)*3)).toFixed(2)}em)`,Math.cos(d*Math.PI/180)*19)});
   L.forEach((l,i)=>cam(l,g,at(P[i][0],P[i][1]+Math.sin(t*.9+i*2)*.8,P[i][2])+` rotateY(${(Math.sin(t*.6+i)*14).toFixed(2)}deg)`,40+i))}},
  ai(s){const card=one('.ans',s),L=$('[data-tile]',s),O=$('.orbit',s);return(p,t,m)=>{const a=mix(-1.4,.9,p)+t*.16,nar=s.clientWidth<560,X=nar?21:25,ry=mix(26,-8,p)+m.x*6,g=`translateZ(3em) rotateX(${(mix(-8,0,p)-m.y*3).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   O.forEach((o,i)=>cam(o,g,`rotateX(47deg) scale(${X/25})`,-20));cam(card,g,at(0,Math.sin(t*.7)*.5,0)+(nar?' scale(.88)':''),0);

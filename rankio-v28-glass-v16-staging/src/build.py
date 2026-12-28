@@ -3,7 +3,7 @@
 From v14: the page heads, the hero, the audit form, the plans, the estimator, the FAQ and the legal text.
 Everything else (header, sections, footer, styles, demos) is written here, in site.css and in site.js."""
 import re,os,shutil,json,math
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16p'
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);O=os.path.join(os.path.dirname(R),'rankio-v28-glass-v14-staging');V='16q'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf-8').write(s)
@@ -66,10 +66,10 @@ def s_seo(b):
       o3('board',42,50,'translateZ(0)','')+o3('gbar',35,6,'translate3d(0,-19em,3em)',lg(b,'google')+'<span class="q" data-f="q">dinner for two tonight</span><em></em>'+I('search',2.2))
       +r('','A','<span data-f="r1">A booking app</span>','<span data-f="t1">Tables near you, sorted by time</span>','Many places on one page.',-.7,1.6)+r('','B','<span data-f="r2">The place next door</span>','<span data-f="t2">Our menu and opening times</span>','A thin page that still ranks.',8.5,1.6)+r('gh','C','Another result','&nbsp;','&nbsp;',17.7,1.6)
       +r('me','<span data-ini>Y</span>','<span data-name>Your business</span>','<span data-f="title">Book a table</span>','<span data-f="snip">See the menu, the wine list and tonight’s free tables.</span>',-9.9,5)+tile(b,'maps','translate3d(24em,12em,9em)'))
-ADS=[('Table for two?','Keep','ok'),('New menu, out now','Testing',''),('Eat early, sit outside','Pause','hot'),('Ask for the corner table','Testing',''),('Fresh every morning','Pause','hot')]
+ADS=[('burger','Keep','ok'),('tables','Testing',''),('drink','Pause','hot'),('cloche','Testing',''),('coffee','Pause','hot'),('skate','Testing','')]
 def s_ads(b):
-    o=''.join(o3('adc first' if i==0 else 'adc',20,30,f'rotateY({i*72}deg) translateZ(18em)',f'<p class="ah"><b class="fv" data-ini>Y</b><span data-name>Your business</span>{lg(b,"instagram")}</p><div class="ph p{i}"><p>{k}</p></div><p class="ac">{"<span data-f=cta>Book now</span>" if i==0 else "Learn more"}{I("next",2.4)}</p><i class="vd {c}">{v}</i>',f' data-i style="z-index:{[5,3,1,1,3][i]}"') for i,(k,v,c) in enumerate(ADS))
-    return scene('ads','Five ad designs turning in 3D. The one that works comes to the front and is marked Keep.',o+tile(b,'meta','translate3d(-24em,-15em,2em)')+tile(b,'facebook','translate3d(-23em,14em,6em)')+tile(b,'instagram','translate3d(24em,-9em,4em)'))
+    o=''.join(o3('adc first' if i==0 else 'adc',20,30,f'rotateY({i*60}deg) translateZ(19em)',f'<p class="ah"><b class="fv" data-ini>Y</b><span data-name>Your business</span>{lg(b,"instagram")}</p><picture class="ph"><source srcset="{b}assets/img/ad-{k}.avif" type="image/avif"><img src="{b}assets/img/ad-{k}.webp" width="720" height="720" loading="lazy" decoding="async" alt=""></picture><p class="ac">{"<span data-f=cta>Book now</span>" if i==0 else "Learn more"}{I("next",2.4)}</p><i class="vd {c}">{v}</i>',f' data-i style="z-index:{[5,3,1,1,1,3][i]}"') for i,(k,v,c) in enumerate(ADS))
+    return scene('ads','Six ad designs turning in 3D. The one that works comes to the front and is marked Keep.',o+tile(b,'meta','translate3d(-24em,-15em,2em)')+tile(b,'facebook','translate3d(-23em,14em,6em)')+tile(b,'instagram','translate3d(24em,-9em,4em)'))
 def s_ai(b):
     T=''.join(tile(b,n,f'translate3d({x}em,{y}em,{z}em)') for n,x,y,z in(('openai',-23,-9,9),('gemini',23,-13,-6),('perplexity',23,11,9),('google',-22,13,-4)))
     return scene('ai','An AI answer that names your business, with the ChatGPT, Gemini, Perplexity and Google logos circling it.',o3('ans',37,27,'translateZ(0)','<p class="aq" data-f="ask">Where should we eat tonight?</p><p class="aa"><b data-name>Your business</b> is a good place to start. <span data-f="why">Its menu, prices and opening hours are easy to check.</span></p><p class="as"><span>Sources</span><i data-name>Your business</i><i data-f="r1">A booking app</i></p>')+T)
