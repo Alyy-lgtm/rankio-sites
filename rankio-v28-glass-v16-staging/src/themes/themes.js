@@ -1,0 +1,7 @@
+/* preview only: switch between theme options, and keep the choice on every page */
+(()=>{const D=document,H=D.documentElement,N=['Hero Gold','Cheetah Brown','Black & Gold','Cream Classic'],C=['#c48a05 50%,#fbf4e4 50%','#5a3519 50%,#e0a21a 50%','#1d1812 50%,#e0a21a 50%','#f1dcae 50%,#fff 50%'];
+let t=new URLSearchParams(location.search).get('t');try{t=t||localStorage.getItem('rk-t')}catch(e){}if(!/^[1-4]$/.test(t))t='1';
+const set=v=>{t=v;H.dataset.theme=v;try{localStorage.setItem('rk-t',v)}catch(e){}D.querySelectorAll('#tsw button').forEach((b,i)=>{const on=i+1==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});dispatchEvent(new Event('resize'))};H.dataset.theme=t;
+addEventListener('DOMContentLoaded',()=>{const n=D.createElement('div');n.id='tsw';n.setAttribute('role','group');n.setAttribute('aria-label','Theme options');n.innerHTML=N.map((x,i)=>`<button type="button" aria-label="Theme ${i+1}: ${x}"><i style="background:linear-gradient(135deg,${C[i]})"></i><span>${i+1}. ${x}</span></button>`).join('');D.body.append(n);[...n.children].forEach((b,i)=>b.onclick=()=>set(String(i+1)));set(t);
+D.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||/^(#|mailto:|https?:)/.test(a.getAttribute('href')))return;const u=new URL(a.href);u.searchParams.set('t',t);a.href=u.href},true);
+D.querySelectorAll('form[action*="audit"]').forEach(f=>{const i=D.createElement('input');i.type='hidden';i.name='t';f.append(i);f.addEventListener('submit',()=>i.value=t)})})})();
