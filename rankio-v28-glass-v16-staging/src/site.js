@@ -1,24 +1,8 @@
 /* RANKIO v16: the 3D services, the deck and the demos. Without this file every scene rests in its finished position. */
 (()=>{
-/* search, snippet, button, question, reason, title, rival 1, rival 2, rival title 1, rival title 2 */
-const K={
-food:['dinner for two tonight','See the menu, the wine list and tonight’s free tables.','Book now','Where should we eat tonight?','Its menu, prices and opening hours are easy to check.','Book a table','A booking app','The place next door','Tables near you, sorted by time','Our menu and opening times'],
-store:['leather bag online','Handmade bags, shipped to your door. See the full range.','Shop now','Where can I buy a good leather bag?','Its product pages list the materials, the sizes and the returns policy.','Leather bags','A marketplace','A bigger shop','Leather bags from many sellers','Bags and accessories, all brands'],
-fashion:['black evening heels','New arrivals, a size guide and free returns.','Shop now','Where can I find classic black heels?','Its size guide and product pages answer the usual questions.','Evening shoes','A marketplace','A high-street chain','Black heels from many sellers','Women’s shoes, new season'],
-clinic:['dentist near me','Opening hours, prices and online booking for new patients.','Book now','Can you suggest a dentist for a nervous patient?','Its site explains each treatment and what it costs.','New patients welcome','A directory','The clinic down the road','Dentists in your area, listed','Meet our dental team'],
-estate:['homes for sale near me','New listings with floor plans, prices and viewing times.','Learn more','Who should I talk to about buying a house here?','Its area guides cover prices, schools and viewing times.','Homes for sale','A property portal','A national agency','Every listing near you, by price','Find your nearest branch'],
-saas:['best invoicing software','Plans, pricing and a side-by-side comparison on one page.','Sign up','Which invoicing tool suits a small team?','Its comparison page explains who each plan is for.','Invoicing software','A review site','A bigger rival','Invoicing tools, compared','Accounting for large teams'],
-coach:['personal trainer near me','Programmes, prices and a first session you can book today.','Book now','How do I find a trainer for a beginner?','Its programme pages explain the first four weeks.','Personal training','A directory','The gym in town','Trainers in your area, listed','Classes and opening times'],
-home:['electrician near me','Call-out times, prices and areas covered.','Get quote','Who can fix my lights today?','Its site lists areas covered, call-out times and prices.','Electrician','A directory','A bigger firm','Local trades, listed by area','Commercial electrical work']};
-const F=['q','snip','cta','ask','why','title','r1','r2','t1','t2'],D=document,$=(s,r=D)=>[...r.querySelectorAll(s)],one=(s,r=D)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,IO='IntersectionObserver'in window;
-const mem={get:k=>{try{return sessionStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
-let name=mem.get('rk-name'),kind=K[mem.get('rk-kind')]?mem.get('rk-kind'):'food';
-const base=one('script[data-base]').dataset.base,wait=ms=>new Promise(r=>setTimeout(r,ms));
-const words=()=>{const n=name||'Your business';$('[data-name]').forEach(e=>e.textContent=n);$('[data-ini]').forEach(e=>e.textContent=n[0].toUpperCase())};
-function paint(){F.forEach((f,i)=>$(`[data-f=${f}]`).forEach(e=>e.textContent=K[kind][i]));words();
- $('[data-photo]').forEach(im=>{const src=base+kind+'.webp';if(im.getAttribute('src')===src)return;im.style.opacity=0;const n=new Image;n.onload=n.onerror=()=>{if(src!==base+kind+'.webp')return;im.src=src;im.style.opacity=1};n.src=src})}
-let run=0;async function type(){const r=++run;for(const b of $('.gbar')){const q=one('.q',b);b.classList.add('typing');q.textContent='';for(const c of K[kind][0]){if(r!==run)return;q.textContent+=c;await wait(38)}await wait(500);if(r!==run)return;b.classList.remove('typing')}}
-paint();
+const D=document,$=(s,r=D)=>[...r.querySelectorAll(s)],one=(s,r=D)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,IO='IntersectionObserver'in window;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let run=0;async function type(){const r=++run;for(const b of $('.gbar')){const q=one('.q',b),t=q.textContent;b.classList.add('typing');q.textContent='';for(const c of t){if(r!==run)return;q.textContent+=c;await wait(38)}await wait(500);if(r!==run)return;b.classList.remove('typing')}}
 
 /* ---- the 3D engine: every part has one position for a progress p from 0 to 1. Only transform and opacity change */
 const lim=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,io3=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,T=(e,v)=>e.style.transform=v,at=(x,y,z)=>`translate3d(${x.toFixed(2)}em,${y.toFixed(2)}em,${z.toFixed(2)}em)`;
@@ -57,10 +41,8 @@ if(!calm&&IO){
  S.forEach(s=>io.observe(s.el));D.addEventListener('visibilitychange',()=>{if(!D.hidden&&!raf){last=0;raf=requestAnimationFrame(tick)}});
  if(st)new IntersectionObserver((x,o)=>{if(x[0].isIntersecting&&!typed){typed=true;type();o.disconnect()}},{threshold:.2}).observe(one('.pin',st));
  /* one quiet entrance: larger blocks rise a little when they first come into view */
- const up=$('.deck,.pcs .pc,.plan,.kr article,.fx li,.faq,.eq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
+ const up=$('.deck,.pl li,.bz>li,.plans,.kr article,.fx li,.faq,.eq').filter(e=>e.getBoundingClientRect().top>innerHeight);up.forEach(e=>e.style.opacity=0);const o2=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;o2.unobserve(e);e.style.opacity='';e.animate([{opacity:0,transform:'perspective(1200px) translateY(56px) rotateX(-10deg)'},{opacity:1,transform:'none'}],{duration:950,delay:innerWidth>820&&!e.matches('.deck,.fx li,.faq')?[...e.parentNode.children].indexOf(e)*110:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}),{rootMargin:'0px 0px -8% 0px'});up.forEach(e=>o2.observe(e))
 }
-$('[name=rk-kind]').forEach(r=>{r.checked=r.value===kind;r.addEventListener('change',()=>{kind=r.value;mem.set('rk-kind',kind);run++;$('.typing').forEach(e=>e.classList.remove('typing'));paint();const f=r.closest('.kinds');f.scrollTo({left:r.parentNode.offsetLeft-f.clientWidth/2+50,behavior:calm?'auto':'smooth'})})});
-$('[data-in-name]').forEach(i=>{i.value=name;i.addEventListener('input',()=>{name=i.value.replace(/\s+/g,' ').trim();mem.set('rk-name',name);words()})});
 
 /* the deck: the chosen sheet comes forward, earlier ones slide away */
 const dk=one('[data-deck]');if(dk){const H=$('.sheet',dk),B=$('[role=tab]');dk.classList.add('on');
@@ -70,7 +52,7 @@ const dk=one('[data-deck]');if(dk){const H=$('.sheet',dk),B=$('[role=tab]');dk.c
 const A=new URLSearchParams(location.search),fs=D.getElementById('fSite');
 if(fs){const v=(A.get('site')||'').trim().slice(0,200);if(v)fs.value=/^https?:\/\//i.test(v)?v:'https://'+v;const r=$('[name=fServiceOpt]').find(x=>x.value===A.get('help'));if(r){r.checked=true;r.dispatchEvent(new Event('change'))}if(v)D.getElementById('audit').scrollIntoView()}
 const fi=D.getElementById('faqFind');if(fi){const H=D.getElementById('faqHits'),Q=$('.faq');fi.form.addEventListener('submit',e=>e.preventDefault());fi.addEventListener('input',()=>{const t=fi.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;Q.forEach(f=>{const y=t.every(w=>f.textContent.toLowerCase().includes(w));f.hidden=!y;n+=y});H.textContent=!t.length?'':n?`${n} answer${n>1?'s':''}`:'No match. Email hello@rankio.agency and we will answer it.'})}
-const f1=one('#faq .q');if(f1&&!fi)f1.click();
+
 
 /* the hero's text and button follow the real height of its headline */
 const hp=one('.gh-panel'),hc=hp&&one('.gh-content',hp);if(hc){const fit=()=>hp.style.setProperty('--cb',Math.round(hc.getBoundingClientRect().bottom-hp.getBoundingClientRect().top+4)+'px');new ResizeObserver(fit).observe(hc);addEventListener('resize',fit);D.fonts.ready.then(fit);fit()}
@@ -82,7 +64,7 @@ if(window.chrome||navigator.userAgentData){const NS='http://www.w3.org/2000/svg'
   const draw=()=>{const W=l.offsetWidth,H=l.offsetHeight;if(!W||was===W+'x'+H)return;was=W+'x'+H;const w=W-2*PAD,h=H-2*PAD,r=h/2,bz=h*.36,c=D.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H),p=d.data;
    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=i+.5-W/2,Y=j+.5-H/2,cx=Math.max(Math.abs(X)-(w/2-r),0)*Math.sign(X),o=Math.hypot(cx,Y)||1,e=r-o;let k=e<bz?Math.pow(1-Math.max(e,0)/bz,1.8):0;const a=(j*W+i)*4;p[a]=128+cx/o*k*127;p[a+1]=128+Y/o*k*127;p[a+2]=128;p[a+3]=255}
    x.putImageData(d,0,0);for(const[k,v]of[['x',0],['y',0],['width',W],['height',H],['filterUnits','userSpaceOnUse'],['color-interpolation-filters','sRGB']])f.setAttribute(k,v);
-   f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="b"/><feDisplacementMap in="b" in2="m" scale="${PAD*2}" xChannelSelector="R" yChannelSelector="G"/>`;l.style.backdropFilter=l.style.webkitBackdropFilter=`url(#lg${n}) blur(7px) saturate(1.9) brightness(1.04)`};
+   f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="b"/><feDisplacementMap in="b" in2="m" scale="${PAD*2}" xChannelSelector="R" yChannelSelector="G"/>`;l.style.backdropFilter=l.style.webkitBackdropFilter=`url(#lg${n}) blur(8px) saturate(1.2)`};
   new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,was?120:0)}).observe(l)})}
 const mid=()=>{const b=nv.getBoundingClientRect();return[b.left+80,b.top+b.height/2]},dark=()=>{for(const e of D.elementsFromPoint(...mid())){if(nv.contains(e)||e.closest('#mobileMenu')||e.offsetWidth<innerWidth*.6)continue;const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>.5))return .21*m[0]+.72*m[1]+.07*m[2]<80}return false};
 let q=0;const look=()=>{q=0;const h=!!ghx&&ghx.getBoundingClientRect().bottom>mid()[1];nv.classList.toggle('on-dark',!h&&dark());nv.style.setProperty('--sx',(18+scrollY/8%70)+'%')},ask=()=>{q=q||requestAnimationFrame(look)};
